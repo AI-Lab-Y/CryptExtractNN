@@ -134,6 +134,10 @@ const GEMMA_CATALOG_BASE =
   'https://github.com/CangXiXi/cipherextract/blob/main/catalog/gemma-attacks/scenarios'
 const GEMMA_SOURCE = 'Gemma Attacks Catalog (Scenario 1)'
 
+const BERT_CATALOG_BASE =
+  'https://github.com/CangXiXi/cipherextract/blob/main/catalog/bert-attacks/scenarios'
+const BERT_SOURCE = 'BERT Attacks Catalog'
+
 export const extractionResults: ExtractionResult[] = [
   {
     id: 'gemma-s01-linear-head',
@@ -661,6 +665,254 @@ export const extractionResults: ExtractionResult[] = [
     source: GEMMA_SOURCE,
     sourceShort: 'S17',
     paperUrl: `${GEMMA_CATALOG_BASE}/S17_public_base_finetuning_shift.md`,
+  },
+  {
+    id: 'bert-b01-preln-continuous-e2e',
+    category: 'encoder-only',
+    scenario: 'scenario-3',
+    status: 'experiment',
+    model: 'Pre-LN BERT (L=1,2, d=16)',
+    title: {
+      zh: 'B01：Pre-LN 双向 BERT 连续残差状态端到端主干提取',
+      en: 'B01: Pre-LN Bidirectional BERT Continuous Residual-State End-to-End Extraction',
+    },
+    component: { zh: '完整等效主干参数 (Attn + FFN + 层序)', en: 'Full effective backbone (Attn + FFN + order)' },
+    metric: { zh: 'L=1: 2.09e-7 / L=2: 7.25e-7 (参数误差)', en: 'L=1: 2.09e-7 / L=2: 7.25e-7 (param err)' },
+    condition: { zh: '连续输入黑盒 FP64 · 查询 Θ(d²q_θ + d³)，受限于 m ≤ d−2', en: 'Continuous FP64 oracle · Θ(d²q_θ + d³) queries, m ≤ d−2' },
+    summary: {
+      zh: '在允许直接输入任意连续嵌入矩阵并观测核心网络最终 FP64 残差表示（场景 3）的条件下，在中心化坐标下端到端恢复注意力、FFN、子层顺序与常数参数。',
+      en: 'Under arbitrary continuous post-embedding inputs and full FP64 final residual outputs (Scenario 3), recovers functionally equivalent attention, FFN, sublayer order, and constants in centered coordinates.',
+    },
+    evidence: {
+      zh: [
+        'L=1 (d=16, H=4, d_ff=8) 最大对齐参数误差 2.088e-7、输出误差 5.462e-7；L=2 (d=16, H=2, d_ff=4) 参数误差 7.246e-7、输出误差 1.074e-6。',
+        '存在明确边界：硬约束 m = L·d_ff ≤ d−2，时间复杂度 O(d⁷ + H_tot d⁶)，在 L=3、d=20 或 ≥6 头处停滞。',
+      ],
+      en: [
+        'L=1 (d=16, H=4, d_ff=8): max param error 2.088e-7, output 5.462e-7; L=2 (d=16, H=2, d_ff=4): param 7.246e-7, output 1.074e-6.',
+        'Explicit failure boundaries: hard cap m = L·d_ff ≤ d−2, O(d⁷ + H_tot d⁶) time, stalling at L=3, d=20, or ≥6 heads.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B01',
+    paperUrl: `${BERT_CATALOG_BASE}/B01_preln_continuous_end_to_end.md`,
+  },
+  {
+    id: 'bert-b02-postln-toy-mlm-head',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'experiment',
+    model: 'Synthetic Post-LN BERT (2/12, V=32)',
+    title: {
+      zh: 'B02：Post-LN BERT 离散 Token 仿射 MLM 输出头恢复（K0）',
+      en: 'B02: Post-LN BERT Discrete-Token Base Affine MLM Head Recovery (K0)',
+    },
+    component: { zh: '融合仿射 MLM 输出头与偏移', en: 'Fused affine MLM head & offset' },
+    metric: { zh: '对齐误差 1.08–1.85e-15 (秩 12/11)', en: 'Aligned 1.08–1.85e-15 (ranks 12/11)' },
+    condition: { zh: '纯离散黑盒 (K0) · N = 64 训练 / 16 测试 (3 seeds)', en: 'Pure Discrete Black-Box (K0) · N = 64 train / 16 test (3 seeds)' },
+    summary: {
+      zh: '对原始 Post-LN BERT 原型发起离散 [MASK] 提示查询（返回完整 FP64 原始 MLM logit），精确恢复融合仿射头 B = EΓ_m T (mod GL(d−1)) 与偏移补空间。',
+      en: 'Pure discrete [MASK] prompts returning full FP64 raw MLM logits recover the fused affine head B = EΓ_m T mod GL(d−1), offset complement, and exact raw/centered ranks (12/11).',
+    },
+    evidence: {
+      zh: [
+        '3 个随机种子均精确识别原始秩 12 与中心化秩 11（谱间隔 6.45e12–8.19e13）。',
+        '对齐头误差 1.082e-15–1.847e-15，正交偏移误差 4.747e-15–5.519e-15，留出投影残差 3.716e-16–7.329e-16。',
+      ],
+      en: [
+        'Across 3 seeds: exact raw rank 12 and centered rank 11 with spectral gap 6.45e12–8.19e13.',
+        'Aligned head error 1.082e-15–1.847e-15, orthogonal offset error 4.747e-15–5.519e-15, held-out residual 3.716e-16–7.329e-16.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B02',
+    paperUrl: `${BERT_CATALOG_BASE}/B02_postln_toy_affine_mlm_head.md`,
+  },
+  {
+    id: 'bert-b03-tiny-real-fp64-raw',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'experiment',
+    model: 'google/bert_uncased_L-2_H-128_A-2 (BERT-Tiny)',
+    title: {
+      zh: 'B03：真实开源 BERT-Tiny FP64 原始 MLM 分数输出头恢复',
+      en: 'B03: Real Pretrained BERT-Tiny FP64 Full Raw Scores MLM Head Recovery',
+    },
+    component: { zh: '复合 MLM 输出头 B (30522×127)', en: 'Composite MLM head B (30522×127)' },
+    metric: { zh: '等效误差 4.58e-15 (秩 127/127)', en: 'Equiv. error 4.58e-15 (rank 127/127)' },
+    condition: { zh: '纯离散黑盒 · 192 次训练查询 (SVD 1.00s)', en: 'Pure Discrete Black-Box · 192 train queries (1.00s SVD)' },
+    summary: {
+      zh: '在官方预训练 BERT-Tiny（443 万参数、V = 30,522）上使用 192 条随机离散 [MASK] 提示恢复 30,522×127 复合 MLM 输出头（权重仅事后验证加载）。',
+      en: 'Recovers the 30,522×127 composite MLM head B = EΓ_m T mod GL(127) on official google/bert_uncased_L-2_H-128_A-2 from 192 random discrete [MASK] prompts.',
+    },
+    evidence: {
+      zh: [
+        '精确识别数值秩 127/127（谱间隔 1.10e11），事后等效误差 4.58e-15，留出相对残差 3.29e-15，偏移补误差 1.29e-13。',
+        '训练分数矩阵仅占 44.71 MiB，CPU 瘦 SVD 耗时 1.00 秒（总计 2.93 秒）。',
+      ],
+      en: [
+        'Exact numerical rank 127/127 (spectral gap 1.10e11), equivalence error 4.58e-15, held-out residual 3.29e-15, offset error 1.29e-13.',
+        'Training score matrix is 44.71 MiB; CPU thin SVD completes in 1.00 s (2.93 s total).',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B03',
+    paperUrl: `${BERT_CATALOG_BASE}/B03_bert_tiny_real_fp64_raw.md`,
+  },
+  {
+    id: 'bert-b04-tiny-real-fp64-probs',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'experiment',
+    model: 'google/bert_uncased_L-2_H-128_A-2 (BERT-Tiny)',
+    title: {
+      zh: 'B04：真实开源 BERT-Tiny FP64 完整概率输出头恢复',
+      en: 'B04: Real Pretrained BERT-Tiny FP64 Full Probabilities MLM Head Recovery',
+    },
+    component: { zh: '词表中心化复合 MLM 头 P_V B', en: 'Vocab-centered MLM head P_V B' },
+    metric: { zh: '等效误差 3.31e-15 (秩 127/127)', en: 'Equiv. error 3.31e-15 (rank 127/127)' },
+    condition: { zh: '纯离散黑盒 · 192 次查询 (0 概率下溢)', en: 'Pure Discrete Black-Box · 192 queries (0 underflows)' },
+    summary: {
+      zh: '当 BERT-Tiny 仅返回完整 FP64 概率分布（softmax 抹除每条查询的词表公共常数）时，精确恢复词表中心化复合 MLM 头 P_V B (mod GL(127))。',
+      en: 'From complete FP64 probabilities on official BERT-Tiny (where softmax erases per-query vocabulary-common scalars), recovers vocab-centered P_V B mod GL(127).',
+    },
+    evidence: {
+      zh: [
+        '精确识别中心化秩 127/127（谱间隔 2.49e11，0 次 FP64 下溢），事后等效误差 3.31e-15，留出残差 3.39e-15。',
+        '沿全 1 向量 1_V 的词表公共偏移在概率接口下被严格抹除且不可恢复。',
+      ],
+      en: [
+        'Exact centered rank 127/127 (gap 2.49e11, 0 underflows), equivalence error 3.31e-15, held-out residual 3.39e-15, offset error 1.17e-13.',
+        'Vocabulary-common shifts along 1_V are strictly erased by softmax and unrecoverable.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B04',
+    paperUrl: `${BERT_CATALOG_BASE}/B04_bert_tiny_real_fp64_probs.md`,
+  },
+  {
+    id: 'bert-b05-tiny-real-fp32-bf16',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'experiment',
+    model: 'google/bert_uncased_L-2_H-128_A-2 (BERT-Tiny)',
+    title: {
+      zh: 'B05：真实开源 BERT-Tiny FP32 与 BF16 输出精度舍入消融',
+      en: 'B05: Real Pretrained BERT-Tiny FP32 & BF16 Output-Precision Rounding Ablation',
+    },
+    component: { zh: '量化输出下的复合 MLM 头边界', en: 'Quantized-output MLM head boundary' },
+    metric: { zh: 'FP32 通过 (4.68e-8) / BF16 泄漏 0.31%', en: 'FP32 PASS (4.68e-8) / BF16 leaks 0.31%' },
+    condition: { zh: '纯离散黑盒 · 192 次查询 (定秩 r = 127)', en: 'Pure Discrete Black-Box · 192 queries (fixed rank 127)' },
+    summary: {
+      zh: '隔离测试 IEEE FP32 与 BF16 输出舍入对 BERT-Tiny 输出头恢复的影响：FP32 通过严格 <1e-6 门槛，BF16 虽破坏谱间隔但仍泄漏 0.31% 近似头。',
+      en: 'Isolates IEEE FP32 and BF16 output rounding on BERT-Tiny: FP32 passes the strict <1e-6 bar, while BF16 collapses the spectral gap yet still leaks a 0.31% approximate head.',
+    },
+    evidence: {
+      zh: [
+        'FP32 RNE 通过严格阈值（E = 4.68e-8，H = 1.00e-7，谱间隔 1.81e4，偏移误差 4.61e-6）。',
+        'BF16 RNE 未通过 <1e-6 门槛（谱间隔塌缩至 1.007），但定秩仍以 E = 3.08e-3（0.31%）、H = 6.27e-3 保留 99.9995% 能量。',
+      ],
+      en: [
+        'FP32 RNE passes (<1e-6): E = 4.68e-8, H = 1.00e-7, spectral gap 1.81e4, offset error 4.61e-6.',
+        'BF16 RNE fails <1e-6 (gap collapses to 1.007) yet still leaks E = 3.08e-3 (0.31%), H = 6.27e-3, retaining 99.9995% energy.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B05',
+    paperUrl: `${BERT_CATALOG_BASE}/B05_bert_tiny_real_fp32_bf16_rounding.md`,
+  },
+  {
+    id: 'bert-b06-postln-ffn-bias-update',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'experiment',
+    model: 'Synthetic Post-LN BERT (2/12, V=32)',
+    title: {
+      zh: 'B06：Post-LN BERT 冻结底座末层 FFN 偏置更新恢复（K1 灰盒）',
+      en: 'B06: Post-LN BERT Frozen-Baseline Final-FFN Bias Update Recovery (K1)',
+    },
+    component: { zh: '末层 FFN 中心化偏置更新 Pδ', en: 'Centered final-FFN bias update Pδ' },
+    metric: { zh: '相对误差 6.31e-15–2.81e-14 (12 次查询)', en: 'Rel. err 6.31e-15–2.81e-14 (12 queries)' },
+    condition: { zh: '强先验灰盒 (K1) · 12 次查询 / 6 次 LM 评估', en: 'Strong-Prior Grey-Box (K1) · 12 queries / 6 LM evals' },
+    summary: {
+      zh: '在已知完整冻结底座与 MLM 头的前提下，仅通过 12 条离散 MLM 查询即可机器精度恢复末层 FFN 偏置的零均值更新 Pδ，而公共均值被紧随其后的 LN_2 严格湮灭。',
+      en: 'Given the full frozen baseline and MLM head, 12 discrete MLM queries recover the centered final-FFN bias update Pδ to machine precision, while its common mean is annihilated by trailing LN_2.',
+    },
+    evidence: {
+      zh: [
+        '3 个随机种子均在 6 次 LM 评估内收敛：中心化更新相对误差 6.305e-15–2.813e-14，恢复后 logit 误差 ≤ 3.514e-16。',
+        '真实均值分量（0.193–0.222）因紧随的 Post-LN 严格不可恢复。',
+      ],
+      en: [
+        'Converges in 6 LM evaluations across 3 seeds: centered rel. error 6.305e-15–2.813e-14, post-recovery logit error ≤ 3.514e-16.',
+        'True mean components (0.193–0.222) remain strictly unrecoverable due to trailing Post-LN.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B06',
+    paperUrl: `${BERT_CATALOG_BASE}/B06_postln_frozen_baseline_ffn_bias_update.md`,
+  },
+  {
+    id: 'bert-b07-postln-dual-readout-cls',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'experiment',
+    model: 'Synthetic Post-LN BERT (2/12, V=32)',
+    title: {
+      zh: 'B07：借助冻结 [CLS] 读出头打破 MLM 盲区恢复完整编码器 LN 偏移（K2）',
+      en: 'B07: Recovering MLM-Blind Final Encoder LN Shift via Frozen [CLS] Head (K2)',
+    },
+    component: { zh: '完整编码器 LN 偏移 δ（含均值）', en: 'Full encoder LN shift δ (incl. mean)' },
+    metric: { zh: '相对误差 9.25e-14–1.05e-12 (MLM 差 ~1.5e-15)', en: 'Rel. err 9.25e-14–1.05e-12 (MLM blind)' },
+    condition: { zh: '双读出强先验灰盒 (K2) · 16 次查询', en: 'Dual-Readout Grey-Box (K2) · 16 queries' },
+    summary: {
+      zh: '针对经跨模块精确补偿而对 MLM 保持数学不变的末层编码器 LN 偏移 δ，利用并行暴露的冻结 [CLS] 分类头在 16 次查询内恢复完整 d 维向量（含公共均值）。',
+      en: 'Breaks exact MLM invariance (diff ~1.5e-15) by querying an auxiliary frozen [CLS] sentence-classifier readout over 16 prompts, recovering full δ including its common mean.',
+    },
+    evidence: {
+      zh: [
+        'MLM 最大绝对差异保持机器零（1.33e-15–1.55e-15），[CLS] 拟合（7–10 次评估）将完整 δ 恢复至 9.251e-14–1.052e-12。',
+        '均值分量绝对误差仅 7.618e-16–1.585e-14，揭示多任务共享底座并行暴露多个读出头的隐私风险。',
+      ],
+      en: [
+        'While MLM max abs diff stays at machine zero (1.33e-15–1.55e-15), [CLS] fitting recovers full δ to 9.251e-14–1.052e-12.',
+        'Mean-component abs error is 7.618e-16–1.585e-14, showing dual-readout endpoints break single-head blind spots.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B07',
+    paperUrl: `${BERT_CATALOG_BASE}/B07_postln_dual_readout_cls_encoder_beta.md`,
+  },
+  {
+    id: 'bert-b08-preln-vs-postln-controls',
+    category: 'encoder-only',
+    scenario: 'scenario-1',
+    status: 'theory',
+    model: 'Pre-LN vs. Post-LN BERT (2/12, V=32)',
+    title: {
+      zh: 'B08：Pre-LN vs. Post-LN 精确不可辨识对称性、双向探测与条件特征反演',
+      en: 'B08: Pre-LN vs. Post-LN Exact Symmetries, Context Probes & Feature Inversion',
+    },
+    component: { zh: '7 类精确对称性与结构边界', en: '7 exact symmetries & structural bounds' },
+    metric: { zh: '7 类对称 ≤ 2.67e-15 / Pre vs Post 0.584 vs 2.2e-15', en: '7 symmetries ≤ 2.67e-15 / 0.584 vs 2.2e-15' },
+    condition: { zh: '模型方结构审计与条件数学边界', en: 'Owner structural audit & conditional bounds' },
+    summary: {
+      zh: '系统验证 BERT 中的 7 类精确不可辨识对称性、双向右上下文 TV 距离泄漏、Pre-LN 与 Post-LN 对均匀 FFN 偏置的分化，以及已知输出头下的后 GELU 特征反演边界。',
+      en: 'Verifies 7 exact non-identifiability symmetries, bidirectional cross-sentence TV leakage, Pre-LN vs. Post-LN divergence on uniform FFN bias shifts, and conditional post-GELU feature inversion.',
+    },
+    evidence: {
+      zh: [
+        '7 类精确对称性全部验证至机器零（0 到 2.67e-15）；双向跨句 TV 达 0.00153–0.25934 (Post-LN) 与 0.11301–0.75104 (Pre-LN)。',
+        '均匀末层 FFN 偏置偏移在 Pre-LN 引发 0.584 logit 变化，而在 Post-LN 仅 2.22e-15；绑定词/位置迁移仅在原始 logit 可见（0.249–0.306），对 logp 不可见。',
+      ],
+      en: [
+        'All 7 exact symmetries hold to machine zero (≤ 2.67e-15); bidirectional cross-sentence TV reaches 0.0015–0.259 (Post-LN) and 0.113–0.751 (Pre-LN).',
+        'Uniform final-FFN shift changes Pre-LN logits by 0.584 vs. 2.22e-15 in Post-LN; tied word-position transfer is visible in raw logits (0.249–0.306) but invisible to logprobs.',
+      ],
+    },
+    source: BERT_SOURCE,
+    sourceShort: 'B08',
+    paperUrl: `${BERT_CATALOG_BASE}/B08_preln_vs_postln_structural_controls.md`,
   },
 ]
 
