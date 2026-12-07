@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUp,
-  BookOpen,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -563,24 +562,7 @@ function App() {
                 {t.browse}
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="button button-dark" href="#scenarios">
-                {t.workflowNav}
-              </a>
             </div>
-            <a className="hero-source" href={siteConfig.paperUrl} target="_blank" rel="noreferrer">
-              <BookOpen size={15} aria-hidden="true" />
-              {t.sourceData}
-              <ExternalLink size={13} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="container hero-protocol" aria-label={t.method}>
-            {[t.oracle, t.queries, t.recovery, t.evidence].map((item, index) => (
-              <div className="protocol-item" key={item}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <strong>{item}</strong>
-                {index < 3 && <ChevronRight size={15} aria-hidden="true" />}
-              </div>
-            ))}
           </div>
         </section>
 
