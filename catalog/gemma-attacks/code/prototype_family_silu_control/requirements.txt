@@ -1,0 +1,3 @@
+numpy>=1.26
+scipy>=1.11
+torch>=2.2  # exp06 的 autograd 交叉验证；其余实验不依赖 torch

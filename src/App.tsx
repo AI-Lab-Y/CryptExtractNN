@@ -58,7 +58,7 @@ const copy = {
     kicker: 'CRYPTANALYTIC EXTRACTION OF NEURAL NETWORKS',
     heroSubtitle: '面向神经网络的密码分析提取',
     heroDescription:
-      '以密码分析的方式研究黑盒神经网络模型（涵盖 Transformer 架构，并持续扩展 FCN 与 CNN 方向）：记录 Oracle 能力、查询复杂度与参数恢复精度，让每一个公开结果都可定位、可比较、可复核。',
+      '以密码分析的方式研究黑盒神经网络模型（涵盖 FCN、CNN 以及各类 Transformer 架构）：记录 Oracle 能力、查询复杂度与参数恢复精度，让每一个公开结果都可定位、可比较、可复核。',
     browse: '浏览研究结果',
     learn: '了解提取方法',
     sourceData: '查看示例数据来源',
@@ -100,6 +100,7 @@ const copy = {
     exported: 'CSV 文件已生成',
     experiment: '实验结果',
     estimate: '成本估算',
+    theory: '理论刻画',
     methodLabel: 'METHODOLOGY',
     methodTitle: '从 Oracle 到可验证参数',
     methodIntro:
@@ -147,6 +148,7 @@ const copy = {
     detailLabel: 'RESULT RECORD',
     detailExperiment: '公开文献 · 实验结果',
     detailEstimate: '公开文献 · 成本估算',
+    detailTheory: '公开研究 · 理论刻画',
     detailSummary: '结果摘要',
     detailEvidence: '证据与边界',
     detailCondition: '实验条件',
@@ -167,7 +169,7 @@ const copy = {
     kicker: 'CRYPTANALYTIC EXTRACTION OF NEURAL NETWORKS',
     heroSubtitle: 'Cryptanalytic extraction of neural networks',
     heroDescription:
-      'A cryptanalytic view of black-box neural networks—spanning Transformer architectures alongside upcoming FCN and CNN tracks: document oracle capabilities, query complexity, and parameter-recovery precision in one comparable, verifiable research index.',
+      'A cryptanalytic view of black-box neural networks—covering FCN, CNN, and diverse Transformer architectures: document oracle capabilities, query complexity, and parameter-recovery precision in one comparable, verifiable research index.',
     browse: 'Browse research results',
     learn: 'Explore the methodology',
     sourceData: 'View the demo data source',
@@ -209,6 +211,7 @@ const copy = {
     exported: 'CSV file generated',
     experiment: 'Experiment',
     estimate: 'Cost estimate',
+    theory: 'Algebraic bound',
     methodLabel: 'METHODOLOGY',
     methodTitle: 'From oracle responses to verifiable parameters',
     methodIntro:
@@ -256,6 +259,7 @@ const copy = {
     detailLabel: 'RESULT RECORD',
     detailExperiment: 'Published research · experiment',
     detailEstimate: 'Published research · cost estimate',
+    detailTheory: 'Published research · algebraic bound',
     detailSummary: 'Result summary',
     detailEvidence: 'Evidence and boundaries',
     detailCondition: 'Experimental conditions',
@@ -726,7 +730,11 @@ function App() {
                                   <td data-label={t.metric}>
                                     <strong className="result-metric">{result.metric[lang]}</strong>
                                     <span className={`status-text status-${result.status}`}>
-                                      {result.status === 'experiment' ? t.experiment : t.estimate}
+                                      {result.status === 'experiment'
+                                        ? t.experiment
+                                        : result.status === 'theory'
+                                          ? t.theory
+                                          : t.estimate}
                                     </span>
                                   </td>
                                   <td data-label={t.condition} className="condition-cell">
@@ -982,7 +990,11 @@ function App() {
               <div>
                 <span className="dialog-label">{t.detailLabel}</span>
                 <span className={`dialog-status status-${selected.status}`}>
-                  {selected.status === 'experiment' ? t.detailExperiment : t.detailEstimate}
+                  {selected.status === 'experiment'
+                    ? t.detailExperiment
+                    : selected.status === 'theory'
+                      ? t.detailTheory
+                      : t.detailEstimate}
                 </span>
               </div>
               <button type="button" className="dialog-close" onClick={() => setSelected(null)} aria-label={t.close}>
