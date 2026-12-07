@@ -6,8 +6,8 @@ import {
   Braces,
   Check,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
-  CircleAlert,
   Copy,
   Database,
   Download,
@@ -36,6 +36,8 @@ import './App.css'
 
 type CategoryFilter = 'all' | ArchitectureCategory
 
+const PAGE_SIZE = 10
+
 const copy = {
   zh: {
     title: 'CipherExtract · 神经网络密码分析提取研究索引',
@@ -60,9 +62,6 @@ const copy = {
     evidence: '证据归档',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: '提取结果',
-    resultsIntro:
-      '按 Decoder-only、Encoder-only、Encoder–decoder、Prefix-decoder 四个架构类别整理提取目标、核心指标与实验边界，后续将持续补充 FCN 与 CNN 方向。',
-    demo: '演示索引：当前 Decoder-only 条目整理自 Carlini 等人的 ICML 2024 公开论文，其余类别已按架构预留，便于后续补充与扩展至 FCN / CNN。',
     all: '全部',
     category: '架构类别',
     search: '搜索模型、类别、指标或提取目标…',
@@ -81,6 +80,12 @@ const copy = {
     reset: '重置筛选',
     showing: '当前显示',
     records: '条记录',
+    perPage: '每页 10 条',
+    prevPage: '上一页',
+    nextPage: '下一页',
+    pageNav: '分页导航',
+    pageLabel: '第',
+    pageUnit: '页',
     export: '导出当前结果',
     exported: 'CSV 文件已生成',
     experiment: '实验结果',
@@ -161,9 +166,6 @@ const copy = {
     evidence: 'Evidence archive',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: 'Extraction results',
-    resultsIntro:
-      'Organized across four categories—Decoder-only, Encoder-only, Encoder–decoder, and Prefix-decoder—separating completed experiments from estimates, with FCN and CNN tracks planned next.',
-    demo: 'Demo index: current Decoder-only entries are drawn from Carlini et al., ICML 2024. Other categories are structured and reserved for upcoming records, with FCN and CNN extensions planned.',
     all: 'All',
     category: 'Architecture',
     search: 'Search models, categories, metrics, or targets…',
@@ -182,6 +184,12 @@ const copy = {
     reset: 'Reset filters',
     showing: 'Showing',
     records: 'records',
+    perPage: '10 per page',
+    prevPage: 'Prev',
+    nextPage: 'Next',
+    pageNav: 'Pagination',
+    pageLabel: 'Page',
+    pageUnit: '',
     export: 'Export current results',
     exported: 'CSV file generated',
     experiment: 'Experiment',
@@ -298,6 +306,7 @@ function App() {
   )
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<ExtractionResult | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
@@ -347,7 +356,7 @@ function App() {
 
   const filteredResults = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase()
-    return extractionResults.filter((result) => {
+    const matched = extractionResults.filter((result) => {
       const inCategory = category === 'all' || result.category === category
       if (!inCategory) return false
       if (!needle) return true
@@ -364,7 +373,20 @@ function App() {
         .toLocaleLowerCase()
       return haystack.includes(needle)
     })
+    return matched.sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
   }, [category, lang, query])
+
+  const totalPages = Math.max(1, Math.ceil(filteredResults.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const pageStart = (safePage - 1) * PAGE_SIZE
+  const paginatedResults = useMemo(
+    () => filteredResults.slice(pageStart, pageStart + PAGE_SIZE),
+    [filteredResults, pageStart],
+  )
+
+  useEffect(() => {
+    setPage(1)
+  }, [category, query])
 
   const categoryCount = (value: CategoryFilter) =>
     value === 'all'
@@ -373,9 +395,17 @@ function App() {
 
   const visibleCategories = useMemo(() => {
     const base = category === 'all' ? categoryOrder : [category]
-    if (!query.trim()) return base
-    return base.filter((item) => filteredResults.some((result) => result.category === item))
-  }, [category, filteredResults, query])
+    if (query.trim() || totalPages > 1) {
+      return base.filter((item) => paginatedResults.some((result) => result.category === item))
+    }
+    return base
+  }, [category, paginatedResults, query, totalPages])
+
+  const changePage = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage))
+    setPage(clamped)
+    document.getElementById('results')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   const copyCitation = async () => {
     try {
@@ -422,6 +452,7 @@ function App() {
   const resetFilters = () => {
     setCategory('all')
     setQuery('')
+    setPage(1)
   }
 
   const filters: CategoryFilter[] = ['all', ...categoryOrder]
@@ -533,18 +564,12 @@ function App() {
               <div>
                 <span className="section-label">{t.indexLabel}</span>
                 <h2 id="results-title">{t.resultsTitle}</h2>
-                <p>{t.resultsIntro}</p>
               </div>
               <div className="index-stamp" aria-label={`${extractionResults.length} ${t.records}`}>
                 <Database size={20} aria-hidden="true" />
                 <strong>{String(extractionResults.length).padStart(2, '0')}</strong>
                 <span>{t.records}</span>
               </div>
-            </div>
-
-            <div className="data-notice" role="note">
-              <CircleAlert size={18} aria-hidden="true" />
-              <p>{t.demo}</p>
             </div>
 
             <div className="results-toolbar">
@@ -578,7 +603,8 @@ function App() {
               <div className="category-stack">
                 {visibleCategories.map((catId) => {
                   const meta = categoryMeta[catId]
-                  const items = filteredResults.filter((result) => result.category === catId)
+                  const items = paginatedResults.filter((result) => result.category === catId)
+                  const totalInCategory = filteredResults.filter((result) => result.category === catId).length
                   return (
                     <section key={catId} className={`results-panel category-panel tone-${catId}`} aria-labelledby={`cat-${catId}`}>
                       <header className="category-panel-header">
@@ -590,7 +616,7 @@ function App() {
                           </div>
                         </div>
                         <span className="category-panel-count">
-                          {items.length} {t.records}
+                          {totalInCategory} {t.records}
                         </span>
                       </header>
 
@@ -686,8 +712,56 @@ function App() {
 
             <div className="results-footer">
               <p aria-live="polite">
-                {t.showing} <strong>{filteredResults.length}</strong> / {extractionResults.length} {t.records}
+                {filteredResults.length > 0 ? (
+                  <>
+                    {t.showing}{' '}
+                    <strong>
+                      {pageStart + 1}–{pageStart + paginatedResults.length}
+                    </strong>{' '}
+                    / {filteredResults.length} {t.records} · {t.perPage}
+                  </>
+                ) : (
+                  <>
+                    {t.showing} <strong>0</strong> / {extractionResults.length} {t.records} · {t.perPage}
+                  </>
+                )}
               </p>
+
+              <nav className="pagination" aria-label={t.pageNav}>
+                <button
+                  type="button"
+                  className="page-button"
+                  disabled={safePage <= 1}
+                  onClick={() => changePage(safePage - 1)}
+                >
+                  <ChevronLeft size={15} aria-hidden="true" />
+                  <span>{t.prevPage}</span>
+                </button>
+                <div className="page-numbers">
+                  {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                    <button
+                      key={pageNumber}
+                      type="button"
+                      className={`page-button page-number ${pageNumber === safePage ? 'is-active' : ''}`}
+                      aria-current={pageNumber === safePage ? 'page' : undefined}
+                      aria-label={`${t.pageLabel} ${pageNumber} ${t.pageUnit}`.trim()}
+                      onClick={() => changePage(pageNumber)}
+                    >
+                      {pageNumber}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="page-button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => changePage(safePage + 1)}
+                >
+                  <span>{t.nextPage}</span>
+                  <ChevronRight size={15} aria-hidden="true" />
+                </button>
+              </nav>
+
               <button type="button" className="export-button" onClick={exportCsv} disabled={filteredResults.length === 0}>
                 <Download size={16} aria-hidden="true" />
                 {t.export}

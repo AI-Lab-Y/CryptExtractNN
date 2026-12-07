@@ -922,6 +922,7 @@
 
 .results-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -937,6 +938,56 @@
 .results-footer p strong {
   color: var(--ink);
   font-family: var(--mono);
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 650;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.page-button.page-number {
+  min-width: 44px;
+  padding-inline: 8px;
+  font-family: var(--mono);
+}
+
+.page-button:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.page-button.is-active {
+  color: var(--surface);
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.page-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }
 
 .export-button {
@@ -1722,8 +1773,13 @@
   }
 
   .results-footer {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
+  }
+
+  .pagination {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .export-button {
