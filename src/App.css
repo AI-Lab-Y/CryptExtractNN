@@ -445,6 +445,179 @@
   padding-block: clamp(68px, 8vw, 104px);
 }
 
+.workflow-section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.workflow-heading {
+  margin-bottom: 28px;
+}
+
+.workflow-card {
+  overflow-x: auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  box-shadow: var(--shadow-panel);
+}
+
+.workflow-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.wf-title {
+  fill: #0f172a;
+  font-size: 24px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.wf-guide {
+  stroke: #cbd5e1;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.wf-blackbox {
+  fill: #f8fafc;
+  stroke: #475569;
+  stroke-width: 1.6;
+  stroke-dasharray: 8 5;
+}
+
+.wf-blackbox-label {
+  fill: #334155;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.wf-node {
+  fill: #ffffff;
+  stroke: #182234;
+  stroke-width: 2;
+}
+
+.wf-node-core {
+  fill: #eef2f6;
+}
+
+.wf-node-title {
+  fill: #0f172a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wf-node-sub {
+  fill: #475569;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wf-pill {
+  fill: #ffffff;
+  stroke: #475569;
+  stroke-width: 1.4;
+}
+
+.wf-pill-text {
+  fill: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wf-arrow {
+  stroke: #182234;
+  stroke-width: 2.2;
+}
+
+.wf-arrow-dashed {
+  stroke-dasharray: 8 6;
+}
+
+.wf-divider {
+  stroke: #cbd5e1;
+  stroke-width: 1.2;
+}
+
+.wf-section-title {
+  fill: #0f172a;
+  font-size: 18px;
+  font-weight: 720;
+}
+
+.wf-baseline-main {
+  fill: #1e293b;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.wf-baseline-sub {
+  fill: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wf-sc-box {
+  stroke: #182234;
+  stroke-width: 1.8;
+}
+
+.wf-sc-1 {
+  fill: #f1f5f9;
+}
+
+.wf-sc-2 {
+  fill: #cbd5e1;
+}
+
+.wf-sc-3 {
+  fill: #2d3748;
+}
+
+.wf-sc-title {
+  fill: #0f172a;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.wf-sc-sub {
+  fill: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.wf-sc-title-dark {
+  fill: #ffffff;
+}
+
+.wf-sc-sub-dark {
+  fill: #e2e8f0;
+}
+
+.wf-desc {
+  fill: #1e293b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.wf-legend {
+  fill: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.wf-legend-note {
+  fill: #475569;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
 .results-band {
   background: var(--page);
   border-bottom: 1px solid var(--line);
@@ -538,10 +711,16 @@
 
 .results-toolbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 18px;
+}
+
+.filter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .filter-group {
@@ -682,11 +861,12 @@
   line-height: 1.4;
 }
 
-.results-table thead th:nth-child(1) { width: 29%; }
-.results-table thead th:nth-child(2) { width: 15%; }
-.results-table thead th:nth-child(3) { width: 17%; }
-.results-table thead th:nth-child(4) { width: 27%; }
-.results-table thead th:nth-child(5) { width: 12%; }
+.results-table thead th:nth-child(1) { width: 26%; }
+.results-table thead th:nth-child(2) { width: 11%; }
+.results-table thead th:nth-child(3) { width: 14%; }
+.results-table thead th:nth-child(4) { width: 16%; }
+.results-table thead th:nth-child(5) { width: 22%; }
+.results-table thead th:nth-child(6) { width: 11%; }
 
 .results-table tbody th,
 .results-table tbody td {
@@ -827,6 +1007,37 @@
   font-size: 11px;
   font-weight: 650;
   line-height: 1.35;
+}
+
+.scenario-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.scenario-badge.scenario-1 {
+  color: #1e293b;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.scenario-badge.scenario-2 {
+  color: #0f172a;
+  background: #cbd5e1;
+  border-color: #94a3b8;
+}
+
+.scenario-badge.scenario-3 {
+  color: #f8fafc;
+  background: #2d3748;
+  border-color: #1e293b;
 }
 
 .model-name {
@@ -1750,8 +1961,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filter-button.tone-all {
+  .filter-button.tone-all,
+  .filter-button.scenario-filter-all {
     grid-column: 1 / -1;
+  }
+
+  .workflow-card {
+    padding: 12px;
   }
 
   .filter-button {

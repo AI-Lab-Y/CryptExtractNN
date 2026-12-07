@@ -4,6 +4,7 @@ export type ArchitectureCategory =
   | 'encoder-only'
   | 'encoder-decoder'
   | 'prefix-decoder'
+export type ThreatScenario = 'scenario-1' | 'scenario-2' | 'scenario-3'
 export type ResultStatus = 'experiment' | 'estimate'
 
 export type LocalizedText = {
@@ -17,9 +18,17 @@ export interface CategoryMeta {
   description: LocalizedText
 }
 
+export interface ScenarioMeta {
+  id: ThreatScenario
+  label: LocalizedText
+  short: LocalizedText
+  subtitle: LocalizedText
+}
+
 export interface ExtractionResult {
   id: string
   category: ArchitectureCategory
+  scenario: ThreatScenario
   status: ResultStatus
   model: string
   title: LocalizedText
@@ -78,6 +87,29 @@ export const categoryMeta: Record<ArchitectureCategory, CategoryMeta> = {
   },
 }
 
+export const scenarioOrder: ThreatScenario[] = ['scenario-1', 'scenario-2', 'scenario-3']
+
+export const scenarioMeta: Record<ThreatScenario, ScenarioMeta> = {
+  'scenario-1': {
+    id: 'scenario-1',
+    label: { zh: '场景 1', en: 'Scenario 1' },
+    short: { zh: '场景 1', en: 'Scenario 1' },
+    subtitle: { zh: '贴近现实 API', en: 'Realistic API' },
+  },
+  'scenario-2': {
+    id: 'scenario-2',
+    label: { zh: '场景 2', en: 'Scenario 2' },
+    short: { zh: '场景 2', en: 'Scenario 2' },
+    subtitle: { zh: '强输入 + 输出分数', en: 'Strong Input + Logits' },
+  },
+  'scenario-3': {
+    id: 'scenario-3',
+    label: { zh: '场景 3', en: 'Scenario 3' },
+    short: { zh: '场景 3', en: 'Scenario 3' },
+    subtitle: { zh: '强输入 + 内部输出', en: 'Strong Input + Internal Rep.' },
+  },
+}
+
 const PAPER_URL = 'https://arxiv.org/abs/2403.06634'
 const SOURCE = 'Carlini et al. · ICML 2024'
 const SOURCE_SHORT = 'CPC+24'
@@ -86,6 +118,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'pythia-14b-hidden-dimension',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'experiment',
     model: 'Pythia-1.4B',
     title: {
@@ -116,6 +149,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'gpt2-small-effective-dimension',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'experiment',
     model: 'GPT-2 Small',
     title: {
@@ -146,6 +180,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'ada-output-projection',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'experiment',
     model: 'OpenAI ada',
     title: {
@@ -176,6 +211,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'babbage-output-projection',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'experiment',
     model: 'OpenAI babbage',
     title: {
@@ -206,6 +242,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'gpt35-hidden-dimension',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'experiment',
     model: 'GPT-3.5-turbo',
     title: {
@@ -236,6 +273,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'gpt35-projection-estimate',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'estimate',
     model: 'GPT-3.5-turbo',
     title: {
@@ -266,6 +304,7 @@ export const extractionResults: ExtractionResult[] = [
   {
     id: 'logprob-free-logit-recovery',
     category: 'decoder-only',
+    scenario: 'scenario-1',
     status: 'experiment',
     model: 'Black-box LLM API',
     title: {

@@ -23,18 +23,23 @@ import {
   X,
 } from 'lucide-react'
 import { siteConfig } from './config'
+import { InferenceWorkflowDiagram } from './components/InferenceWorkflowDiagram'
 import {
   bibtex,
   categoryMeta,
   categoryOrder,
   extractionResults,
+  scenarioMeta,
+  scenarioOrder,
   type ArchitectureCategory,
   type ExtractionResult,
   type Language,
+  type ThreatScenario,
 } from './data/results'
 import './App.css'
 
 type CategoryFilter = 'all' | ArchitectureCategory
+type ScenarioFilter = 'all' | ThreatScenario
 
 const PAGE_SIZE = 10
 
@@ -43,6 +48,7 @@ const copy = {
     title: 'CipherExtract · 神经网络密码分析提取研究索引',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
+    workflowNav: '推理流程与场景',
     results: '研究结果',
     method: '提取方法',
     verification: '验证规范',
@@ -60,11 +66,15 @@ const copy = {
     queries: '区分性查询',
     recovery: '参数恢复',
     evidence: '证据归档',
+    workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
+    workflowTitle: '大模型通用推理流程与威胁场景',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: '提取结果',
     all: '全部',
+    allScenarios: '全部场景',
     category: '架构类别',
-    search: '搜索模型、类别、指标或提取目标…',
+    scenario: '威胁场景',
+    search: '搜索模型、类别、场景、指标或提取目标…',
     searchLabel: '搜索结果',
     target: '研究目标',
     component: '提取内容',
@@ -147,6 +157,7 @@ const copy = {
     title: 'CipherExtract · Cryptanalytic Extraction of Neural Networks',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
+    workflowNav: 'Workflow & Scenarios',
     results: 'Results',
     method: 'Methodology',
     verification: 'Verification',
@@ -164,11 +175,15 @@ const copy = {
     queries: 'Differential queries',
     recovery: 'Parameter recovery',
     evidence: 'Evidence archive',
+    workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
+    workflowTitle: 'General LLM Inference Workflow & Threat Scenarios',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: 'Extraction results',
     all: 'All',
+    allScenarios: 'All scenarios',
     category: 'Architecture',
-    search: 'Search models, categories, metrics, or targets…',
+    scenario: 'Scenario',
+    search: 'Search models, categories, scenarios, metrics, or targets…',
     searchLabel: 'Search results',
     target: 'Research target',
     component: 'Extracted component',
@@ -305,6 +320,7 @@ function App() {
     new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'zh',
   )
   const [category, setCategory] = useState<CategoryFilter>('all')
+  const [scenario, setScenario] = useState<ScenarioFilter>('all')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<ExtractionResult | null>(null)
@@ -358,10 +374,13 @@ function App() {
     const needle = query.trim().toLocaleLowerCase()
     const matched = extractionResults.filter((result) => {
       const inCategory = category === 'all' || result.category === category
-      if (!inCategory) return false
+      const inScenario = scenario === 'all' || result.scenario === scenario
+      if (!inCategory || !inScenario) return false
       if (!needle) return true
       const haystack = [
         categoryMeta[result.category].label[lang],
+        scenarioMeta[result.scenario].label[lang],
+        scenarioMeta[result.scenario].subtitle[lang],
         result.model,
         result.title[lang],
         result.component[lang],
@@ -374,7 +393,7 @@ function App() {
       return haystack.includes(needle)
     })
     return matched.sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
-  }, [category, lang, query])
+  }, [category, lang, query, scenario])
 
   const totalPages = Math.max(1, Math.ceil(filteredResults.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
@@ -386,20 +405,29 @@ function App() {
 
   useEffect(() => {
     setPage(1)
-  }, [category, query])
+  }, [category, query, scenario])
 
   const categoryCount = (value: CategoryFilter) =>
-    value === 'all'
-      ? extractionResults.length
-      : extractionResults.filter((result) => result.category === value).length
+    extractionResults.filter(
+      (result) =>
+        (value === 'all' || result.category === value) &&
+        (scenario === 'all' || result.scenario === scenario),
+    ).length
+
+  const scenarioCount = (value: ScenarioFilter) =>
+    extractionResults.filter(
+      (result) =>
+        (category === 'all' || result.category === category) &&
+        (value === 'all' || result.scenario === value),
+    ).length
 
   const visibleCategories = useMemo(() => {
     const base = category === 'all' ? categoryOrder : [category]
-    if (query.trim() || totalPages > 1) {
+    if (query.trim() || totalPages > 1 || scenario !== 'all') {
       return base.filter((item) => paginatedResults.some((result) => result.category === item))
     }
     return base
-  }, [category, paginatedResults, query, totalPages])
+  }, [category, paginatedResults, query, scenario, totalPages])
 
   const changePage = (nextPage: number) => {
     const clamped = Math.max(1, Math.min(totalPages, nextPage))
@@ -425,9 +453,10 @@ function App() {
   }
 
   const exportCsv = () => {
-    const headers = [t.category, t.target, t.component, t.metric, t.condition, t.source, 'URL']
+    const headers = [t.category, t.scenario, t.target, t.component, t.metric, t.condition, t.source, 'URL']
     const rows = filteredResults.map((result) => [
       categoryMeta[result.category].label[lang],
+      `${scenarioMeta[result.scenario].label[lang]} (${scenarioMeta[result.scenario].subtitle[lang]})`,
       `${result.model} — ${result.title[lang]}`,
       result.component[lang],
       result.metric[lang],
@@ -451,11 +480,13 @@ function App() {
 
   const resetFilters = () => {
     setCategory('all')
+    setScenario('all')
     setQuery('')
     setPage(1)
   }
 
   const filters: CategoryFilter[] = ['all', ...categoryOrder]
+  const scenarioFilters: ScenarioFilter[] = ['all', ...scenarioOrder]
   const methodIcons = [ScanSearch, Braces, Sigma, ShieldCheck]
 
   return (
@@ -477,6 +508,9 @@ function App() {
           </a>
 
           <nav className={`topnav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary">
+            <a href="#scenarios" onClick={() => setMenuOpen(false)}>
+              {t.workflowNav}
+            </a>
             <a href="#results" onClick={() => setMenuOpen(false)}>
               {t.results}
             </a>
@@ -558,6 +592,18 @@ function App() {
           </div>
         </section>
 
+        <section className="section workflow-section" id="scenarios" aria-labelledby="workflow-title">
+          <div className="container">
+            <div className="section-heading workflow-heading">
+              <span className="section-label">{t.workflowLabel}</span>
+              <h2 id="workflow-title">{t.workflowTitle}</h2>
+            </div>
+            <div className="workflow-card">
+              <InferenceWorkflowDiagram />
+            </div>
+          </div>
+        </section>
+
         <section className="section results-band" id="results" aria-labelledby="results-title">
           <div className="container">
             <div className="section-heading heading-split">
@@ -573,19 +619,36 @@ function App() {
             </div>
 
             <div className="results-toolbar">
-              <div className="filter-group" role="group" aria-label={t.category}>
-                {filters.map((value) => (
-                  <button
-                    type="button"
-                    key={value}
-                    className={`filter-button tone-${value}`}
-                    aria-pressed={category === value}
-                    onClick={() => setCategory(value)}
-                  >
-                    <span>{value === 'all' ? t.all : categoryMeta[value].label[lang]}</span>
-                    <span className="filter-count">{categoryCount(value)}</span>
-                  </button>
-                ))}
+              <div className="filter-stack">
+                <div className="filter-group" role="group" aria-label={t.category}>
+                  {filters.map((value) => (
+                    <button
+                      type="button"
+                      key={value}
+                      className={`filter-button tone-${value}`}
+                      aria-pressed={category === value}
+                      onClick={() => setCategory(value)}
+                    >
+                      <span>{value === 'all' ? t.all : categoryMeta[value].label[lang]}</span>
+                      <span className="filter-count">{categoryCount(value)}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="filter-group scenario-filter-group" role="group" aria-label={t.scenario}>
+                  {scenarioFilters.map((value) => (
+                    <button
+                      type="button"
+                      key={value}
+                      className={`filter-button scenario-filter-${value}`}
+                      aria-pressed={scenario === value}
+                      onClick={() => setScenario(value)}
+                      title={value === 'all' ? t.allScenarios : scenarioMeta[value].subtitle[lang]}
+                    >
+                      <span>{value === 'all' ? t.allScenarios : scenarioMeta[value].label[lang]}</span>
+                      <span className="filter-count">{scenarioCount(value)}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
               <label className="search-box">
                 <Search size={18} aria-hidden="true" />
@@ -627,6 +690,7 @@ function App() {
                             <thead>
                               <tr>
                                 <th scope="col">{t.target}</th>
+                                <th scope="col">{t.scenario}</th>
                                 <th scope="col">{t.component}</th>
                                 <th scope="col">{t.metric}</th>
                                 <th scope="col">{t.condition}</th>
@@ -648,6 +712,14 @@ function App() {
                                       </div>
                                     </div>
                                   </th>
+                                  <td data-label={t.scenario}>
+                                    <span
+                                      className={`scenario-badge ${result.scenario}`}
+                                      title={scenarioMeta[result.scenario].subtitle[lang]}
+                                    >
+                                      {scenarioMeta[result.scenario].short[lang]}
+                                    </span>
+                                  </td>
                                   <td data-label={t.component}>
                                     <span className={`family-badge tone-${result.category}`}>{result.component[lang]}</span>
                                   </td>
@@ -862,6 +934,7 @@ function App() {
             <p>{t.footerText}</p>
           </div>
           <nav className="footer-links" aria-label="Footer">
+            <a href="#scenarios">{t.workflowNav}</a>
             <a href="#results">{t.results}</a>
             <a href="#method">{t.method}</a>
             <a href={siteConfig.paperUrl} target="_blank" rel="noreferrer">
@@ -919,6 +992,9 @@ function App() {
             <div className="dialog-body">
               <div className="dialog-badges">
                 <span className={`family-badge tone-${selected.category}`}>{categoryMeta[selected.category].label[lang]}</span>
+                <span className={`scenario-badge ${selected.scenario}`}>
+                  {scenarioMeta[selected.scenario].label[lang]} · {scenarioMeta[selected.scenario].subtitle[lang]}
+                </span>
                 <span className="component-tag">{selected.component[lang]}</span>
               </div>
               <p className="dialog-model">{selected.model}</p>
