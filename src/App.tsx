@@ -38,7 +38,7 @@ const PAGE_SIZE = 10
 
 const copy = {
   zh: {
-    title: 'CryptModelExtraction · 神经网络密码分析提取研究索引',
+    title: 'CryptModelExtraction · 神经网络密码分析提取研究',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
     affiliationUniv: '清华大学',
@@ -158,7 +158,7 @@ const copy = {
     close: '关闭详情',
   },
   en: {
-    title: 'CryptModelExtraction · Neural Network Extraction Index',
+    title: 'CryptModelExtraction · Neural Network Extraction',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
     affiliationUniv: 'Tsinghua University',
@@ -554,10 +554,6 @@ function App() {
             </a>
           </div>
           <div className="container hero-inner">
-            <div className="hero-kicker">
-              <span aria-hidden="true" />
-              {t.kicker}
-            </div>
             <h1 id="site-title">
               Crypt<span>Model</span>Extraction
             </h1>
