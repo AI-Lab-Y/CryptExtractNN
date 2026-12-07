@@ -13,6 +13,7 @@ import {
   Menu,
   RotateCcw,
   Search,
+  Star,
   X,
 } from 'lucide-react'
 import { siteConfig } from './config'
@@ -331,6 +332,7 @@ function App() {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [showTop, setShowTop] = useState(false)
   const [toast, setToast] = useState('')
+  const [stars, setStars] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const toastTimer = useRef<number | undefined>(undefined)
   const t = copy[lang]
@@ -366,6 +368,21 @@ function App() {
   }, [selected])
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), [])
+
+  useEffect(() => {
+    const match = siteConfig.githubUrl.match(/github\.com\/([^/]+\/[^/]+)/)
+    if (!match) return
+    const controller = new AbortController()
+    fetch(`https://api.github.com/repos/${match[1]}`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.stargazers_count === 'number') {
+          setStars(data.stargazers_count)
+        }
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [])
 
   const notify = (message: string) => {
     setToast(message)
@@ -490,9 +507,16 @@ function App() {
               {t.results}
             </a>
             {siteConfig.githubUrl && (
-              <a className="nav-github" href={siteConfig.githubUrl} target="_blank" rel="noreferrer">
-                <Github size={16} aria-hidden="true" />
-                {t.repository}
+              <a
+                className="nav-star"
+                href={siteConfig.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Star ${siteConfig.name} on GitHub`}
+              >
+                <Star size={14} className="nav-star-icon" aria-hidden="true" />
+                <span>Star</span>
+                {stars !== null && <span className="nav-star-count">{stars.toLocaleString()}</span>}
               </a>
             )}
           </nav>

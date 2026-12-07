@@ -165,9 +165,40 @@
   background: oklch(0.95 0.01 250 / 0.07);
 }
 
-.topnav .nav-github {
+.topnav .nav-star {
   margin-left: 8px;
-  border: 1px solid oklch(0.8 0.03 255 / 0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid oklch(0.8 0.05 230 / 0.28);
+  border-radius: 999px;
+  color: var(--hero-ink);
+  background: oklch(0.95 0.01 250 / 0.06);
+  font-size: 13px;
+  font-weight: 650;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.topnav .nav-star:hover {
+  border-color: var(--cyan-500);
+  background: oklch(0.77 0.14 220 / 0.14);
+  transform: translateY(-1px);
+}
+
+.nav-star-icon {
+  color: #fbbf24;
+  fill: #fbbf24;
+}
+
+.nav-star-count {
+  padding-left: 7px;
+  margin-left: 1px;
+  border-left: 1px solid oklch(0.8 0.03 255 / 0.24);
+  color: var(--cyan-500);
+  font: 700 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .topbar-actions {
@@ -1814,7 +1845,7 @@
     padding-inline: 14px;
   }
 
-  .topnav .nav-github {
+  .topnav .nav-star {
     margin-left: 0;
   }
 
