@@ -132,19 +132,19 @@ export const scenarioMeta: Record<ThreatScenario, ScenarioMeta> = {
 }
 
 const GEMMA_CATALOG_BASE =
-  'https://github.com/CangXiXi/CryptExtraction-NN/blob/main/catalog/gemma-attacks/scenarios'
+  'https://github.com/CangXiXi/CryptExtract-NN/blob/main/catalog/gemma-attacks/scenarios'
 const GEMMA_SOURCE = 'Gemma Attacks Catalog (Scenario 1)'
 
 const BERT_CATALOG_BASE =
-  'https://github.com/CangXiXi/CryptExtraction-NN/blob/main/catalog/bert-attacks/scenarios'
+  'https://github.com/CangXiXi/CryptExtract-NN/blob/main/catalog/bert-attacks/scenarios'
 const BERT_SOURCE = 'BERT Attacks Catalog'
 
 const MULTILAYER_REPORT_URL =
-  'https://github.com/CangXiXi/CryptExtraction-NN/blob/main/catalog/multilayer-transformers/README.md'
+  'https://github.com/CangXiXi/CryptExtract-NN/blob/main/catalog/multilayer-transformers/README.md'
 const MULTILAYER_SOURCE = 'Lin et al. · Cryptology ePrint 2026/3082'
 
 const DEEP_FP64_REPORT_URL =
-  'https://github.com/CangXiXi/CryptExtraction-NN/blob/main/catalog/deep-transformers-fp64/README.md'
+  'https://github.com/CangXiXi/CryptExtract-NN/blob/main/catalog/deep-transformers-fp64/README.md'
 const DEEP_FP64_SOURCE = 'Lin et al. · Deep Transformers (Float64)'
 
 export const extractionResults: ExtractionResult[] = [

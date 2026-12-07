@@ -1,4 +1,4 @@
-# CryptExtraction-NN
+# CryptExtract-NN
 
 面向神经网络（涵盖 FCN、CNN 以及各类 Transformer 架构）密码分析提取（Cryptanalytic Extraction of Neural Networks）研究的中英双语结果索引。按 `Decoder-only`、`Encoder-only`、`Encoder–decoder`、`Prefix-decoder`、`FCN`、`CNN` 六大架构类别与 `Scenario 1 / 2 / 3` 威胁场景整理。页面使用 React、TypeScript 与 Vite 构建。
 
