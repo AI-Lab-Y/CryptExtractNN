@@ -41,6 +41,8 @@ const copy = {
     title: 'CryptModelExtraction · 神经网络密码分析提取研究索引',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
+    affiliation: '清华大学-杨振宁高等研究院',
+    affiliationAlt: '清华大学校徽',
     workflowNav: '推理流程与场景',
     results: '研究结果',
     method: '提取方法',
@@ -155,6 +157,8 @@ const copy = {
     title: 'CryptModelExtraction · Neural Network Extraction Index',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
+    affiliation: 'Tsinghua Univ. - C. N. Yang IAS',
+    affiliationAlt: 'Tsinghua University Emblem',
     workflowNav: 'Workflow & Scenarios',
     results: 'Results',
     method: 'Methodology',
@@ -505,6 +509,10 @@ function App() {
               <button type="button" aria-pressed={lang === 'zh'} onClick={() => setLang('zh')}>
                 中文
               </button>
+            </div>
+            <div className="inst-badge" title={t.affiliation}>
+              <img src="./tsinghua-logo.svg" alt={t.affiliationAlt} className="inst-logo" />
+              <span className="inst-name">{t.affiliation}</span>
             </div>
             <button
               type="button"

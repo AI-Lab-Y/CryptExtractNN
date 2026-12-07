@@ -173,7 +173,37 @@
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.inst-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px 4px 5px;
+  border: 1px solid oklch(0.8 0.04 290 / 0.28);
+  border-radius: 999px;
+  background: oklch(0.95 0.01 250 / 0.06);
+  color: var(--hero-ink);
+  white-space: nowrap;
+}
+
+.inst-logo {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.inst-name {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: oklch(0.92 0.015 250);
 }
 
 .lang-toggle {
@@ -2084,6 +2114,14 @@
 @media (max-width: 380px) {
   .brand-copy strong {
     font-size: 13px;
+  }
+
+  .inst-name {
+    display: none;
+  }
+
+  .inst-badge {
+    padding: 4px;
   }
 
   .brand-mark {
