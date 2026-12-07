@@ -40,7 +40,7 @@ const PAGE_SIZE = 10
 
 const copy = {
   zh: {
-    title: 'ModelExtraction · 神经网络密码分析提取研究索引',
+    title: 'Cryptanalytic ModelExtraction · 神经网络密码分析提取研究索引',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
     workflowNav: '推理流程与场景',
@@ -151,7 +151,7 @@ const copy = {
     close: '关闭详情',
   },
   en: {
-    title: 'ModelExtraction · Cryptanalytic Extraction of Neural Networks',
+    title: 'Cryptanalytic ModelExtraction · Neural Network Extraction Index',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
     workflowNav: 'Workflow & Scenarios',
@@ -554,7 +554,7 @@ function App() {
               {t.kicker}
             </div>
             <h1 id="site-title">
-              Model<span>Extraction</span>
+              Cryptanalytic Model<span>Extraction</span>
             </h1>
             <p className="hero-subtitle">{t.heroSubtitle}</p>
             <p className="hero-description">{t.heroDescription}</p>
