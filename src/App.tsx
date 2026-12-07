@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUp,
   BookOpen,
-  Braces,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -12,14 +11,10 @@ import {
   Database,
   Download,
   ExternalLink,
-  FileText,
   Github,
   Menu,
   RotateCcw,
-  ScanSearch,
   Search,
-  ShieldCheck,
-  Sigma,
   X,
 } from 'lucide-react'
 import { siteConfig } from './config'
@@ -491,7 +486,6 @@ function App() {
 
   const filters: CategoryFilter[] = ['all', ...categoryOrder]
   const scenarioFilters: ScenarioFilter[] = ['all', ...scenarioOrder]
-  const methodIcons = [ScanSearch, Braces, Sigma, ShieldCheck]
 
   return (
     <>
@@ -517,12 +511,6 @@ function App() {
             </a>
             <a href="#results" onClick={() => setMenuOpen(false)}>
               {t.results}
-            </a>
-            <a href="#method" onClick={() => setMenuOpen(false)}>
-              {t.method}
-            </a>
-            <a href="#verification" onClick={() => setMenuOpen(false)}>
-              {t.verification}
             </a>
             {siteConfig.githubUrl && (
               <a className="nav-github" href={siteConfig.githubUrl} target="_blank" rel="noreferrer">
@@ -575,8 +563,8 @@ function App() {
                 {t.browse}
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a className="button button-dark" href="#method">
-                {t.learn}
+              <a className="button button-dark" href="#scenarios">
+                {t.workflowNav}
               </a>
             </div>
             <a className="hero-source" href={siteConfig.paperUrl} target="_blank" rel="noreferrer">
@@ -849,85 +837,6 @@ function App() {
             </div>
           </div>
         </section>
-
-        <section className="section method-section" id="method" aria-labelledby="method-title">
-          <div className="container">
-            <div className="section-heading method-heading">
-              <span className="section-label">{t.methodLabel}</span>
-              <h2 id="method-title">{t.methodTitle}</h2>
-              <p>{t.methodIntro}</p>
-            </div>
-            <div className="method-grid">
-              {t.steps.map((step, index) => {
-                const Icon = methodIcons[index]
-                return (
-                  <article className="method-step" key={step.title}>
-                    <div className="method-icon">
-                      <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                      <span>{String(index + 1).padStart(2, '0')}</span>
-                    </div>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                  </article>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="section verification-section" id="verification" aria-labelledby="verification-title">
-          <div className="container">
-            <div className="verification-panel">
-              <div className="verification-copy">
-                <span className="section-label on-dark">{t.verificationLabel}</span>
-                <h2 id="verification-title">{t.verificationTitle}</h2>
-                <p>{t.verificationText}</p>
-                <ul>
-                  {t.checks.map((item) => (
-                    <li key={item}>
-                      <CheckCircle2 size={18} aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="schema-panel">
-                <div className="schema-heading">
-                  <FileText size={18} aria-hidden="true" />
-                  <span>{t.schema}</span>
-                </div>
-                <dl>
-                  <div>
-                    <dt>target</dt>
-                    <dd>{t.schemaTarget}</dd>
-                  </div>
-                  <div>
-                    <dt>metric</dt>
-                    <dd>{t.schemaMetric}</dd>
-                  </div>
-                  <div>
-                    <dt>complexity</dt>
-                    <dd>{t.schemaCost}</dd>
-                  </div>
-                  <div>
-                    <dt>evidence</dt>
-                    <dd>{t.schemaEvidence}</dd>
-                  </div>
-                </dl>
-                <div className="schema-actions">
-                  <a className="button button-primary" href={siteConfig.paperUrl} target="_blank" rel="noreferrer">
-                    {t.readPaper}
-                    <ExternalLink size={16} aria-hidden="true" />
-                  </a>
-                  <button type="button" className="button button-dark" onClick={copyCitation}>
-                    <Copy size={16} aria-hidden="true" />
-                    {t.copyBibtex}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="footer">
@@ -944,7 +853,6 @@ function App() {
           <nav className="footer-links" aria-label="Footer">
             <a href="#scenarios">{t.workflowNav}</a>
             <a href="#results">{t.results}</a>
-            <a href="#method">{t.method}</a>
             <a href={siteConfig.paperUrl} target="_blank" rel="noreferrer">
               {t.footerData}
               <ExternalLink size={12} aria-hidden="true" />
