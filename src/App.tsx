@@ -531,7 +531,7 @@ function App() {
               {t.kicker}
             </div>
             <h1 id="site-title">
-              CryptModel<span>Extraction</span>
+              Crypt<span>Model</span>Extraction
             </h1>
             <p className="hero-subtitle">{t.heroSubtitle}</p>
             <p className="hero-description">{t.heroDescription}</p>
