@@ -38,7 +38,7 @@ const PAGE_SIZE = 10
 
 const copy = {
   zh: {
-    title: 'CryptExtract-NN · 神经网络密码分析提取研究',
+    title: 'CryptExtractNN · 神经网络密码分析提取研究',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
     workflowNav: '推理流程与场景',
@@ -154,7 +154,7 @@ const copy = {
     close: '关闭详情',
   },
   en: {
-    title: 'CryptExtract-NN · Neural Network Extraction',
+    title: 'CryptExtractNN · Neural Network Extraction',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
     workflowNav: 'Workflow & Scenarios',
@@ -477,12 +477,12 @@ function App() {
 
       <header className="topbar">
         <div className="container topbar-inner">
-          <a className="brand" href="#main" aria-label="CryptExtract-NN">
+          <a className="brand" href="#main" aria-label="CryptExtractNN">
             <span className="brand-mark" aria-hidden="true">
               CEN
             </span>
             <span className="brand-copy">
-              <strong>CryptExtract-NN</strong>
+              <strong>CryptExtractNN</strong>
             </span>
           </a>
 
@@ -531,7 +531,7 @@ function App() {
           <StateGrid />
           <div className="container hero-inner">
             <h1 id="site-title">
-              Crypt<span>Extract</span>-NN
+              Crypt<span>Extract</span>NN
             </h1>
             <p className="hero-subtitle">{t.heroSubtitle}</p>
             <p className="hero-description">{t.heroDescription}</p>
@@ -819,7 +819,7 @@ function App() {
               <span className="brand-mark" aria-hidden="true">
                 CEN
               </span>
-              <strong>CryptExtract-NN</strong>
+              <strong>CryptExtractNN</strong>
             </a>
             <p>{t.footerText}</p>
           </div>
