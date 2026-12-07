@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Copy,
   Database,
-  Download,
   ExternalLink,
   Github,
   Menu,
@@ -450,32 +449,6 @@ function App() {
     }
   }
 
-  const exportCsv = () => {
-    const headers = [t.category, t.scenario, t.target, t.component, t.metric, t.condition, t.source, 'URL']
-    const rows = filteredResults.map((result) => [
-      categoryMeta[result.category].label[lang],
-      `${scenarioMeta[result.scenario].label[lang]} (${scenarioMeta[result.scenario].subtitle[lang]})`,
-      `${result.model} — ${result.title[lang]}`,
-      result.component[lang],
-      result.metric[lang],
-      result.condition[lang],
-      result.source,
-      result.paperUrl,
-    ])
-    const escape = (value: string) => `"${value.replaceAll('"', '""')}"`
-    const csv = [headers, ...rows].map((row) => row.map(escape).join(',')).join('\r\n')
-    const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = `cryptmodelextraction-results-${lang}.csv`
-    document.body.appendChild(anchor)
-    anchor.click()
-    anchor.remove()
-    URL.revokeObjectURL(url)
-    notify(t.exported)
-  }
-
   const resetFilters = () => {
     setCategory('all')
     setScenario('all')
@@ -810,11 +783,6 @@ function App() {
                   <ChevronRight size={15} aria-hidden="true" />
                 </button>
               </nav>
-
-              <button type="button" className="export-button" onClick={exportCsv} disabled={filteredResults.length === 0}>
-                <Download size={16} aria-hidden="true" />
-                {t.export}
-              </button>
             </div>
           </div>
         </section>
