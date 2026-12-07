@@ -1466,13 +1466,24 @@
 
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
   padding-block: 18px 26px;
   border-top: 1px solid oklch(0.8 0.03 255 / 0.12);
   color: var(--slate-500);
-  font: 500 10px/1.5 var(--mono);
-  letter-spacing: 0.04em;
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: 0.03em;
+}
+
+.footer-license a {
+  color: var(--cyan-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-license a:hover {
+  color: var(--hero-ink);
 }
 
 .back-to-top {

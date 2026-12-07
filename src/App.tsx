@@ -136,6 +136,9 @@ const copy = {
     copyFailed: '复制失败，请手动复制',
     footerText: '面向神经网络（Transformer / FCN / CNN）密码分析提取研究的公开结果索引。',
     footerData: '攻击目录索引',
+    licensePrefix: '本项目基于',
+    licenseName: 'MIT 许可证',
+    licenseSuffix: '开源发布，允许自由使用、修改与分发。',
     repoPending: 'GitHub 仓库待关联',
     backTop: '回到顶部',
     detailLabel: 'RESULT RECORD',
@@ -247,6 +250,9 @@ const copy = {
     copyFailed: 'Copy failed; please copy it manually',
     footerText: 'A public results index for cryptanalytic extraction research across neural networks (Transformer, FCN, and CNN).',
     footerData: 'Attack catalog index',
+    licensePrefix: 'Open-sourced under the',
+    licenseName: 'MIT License',
+    licenseSuffix: '— free to use, modify, and distribute.',
     repoPending: 'GitHub repository not linked yet',
     backTop: 'Back to top',
     detailLabel: 'RESULT RECORD',
@@ -818,7 +824,17 @@ function App() {
         </div>
         <div className="container footer-bottom">
           <span>© 2026 {siteConfig.name}</span>
-          <span>Research · Measure · Verify</span>
+          <span className="footer-license">
+            {t.licensePrefix}{' '}
+            <a
+              href={`${siteConfig.githubUrl}/blob/main/LICENSE`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.licenseName}
+            </a>{' '}
+            {t.licenseSuffix}
+          </span>
         </div>
       </footer>
 
