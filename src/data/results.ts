@@ -138,6 +138,14 @@ const BERT_CATALOG_BASE =
   'https://github.com/CangXiXi/cipherextract/blob/main/catalog/bert-attacks/scenarios'
 const BERT_SOURCE = 'BERT Attacks Catalog'
 
+const MULTILAYER_REPORT_URL =
+  'https://github.com/CangXiXi/cipherextract/blob/main/catalog/multilayer-transformers/README.md'
+const MULTILAYER_SOURCE = 'Lin et al. · Cryptology ePrint 2026/3082'
+
+const DEEP_FP64_REPORT_URL =
+  'https://github.com/CangXiXi/cipherextract/blob/main/catalog/deep-transformers-fp64/README.md'
+const DEEP_FP64_SOURCE = 'Lin et al. · Deep Transformers (Float64)'
+
 export const extractionResults: ExtractionResult[] = [
   {
     id: 'gemma-s01-linear-head',
@@ -913,6 +921,130 @@ export const extractionResults: ExtractionResult[] = [
     source: BERT_SOURCE,
     sourceShort: 'B08',
     paperUrl: `${BERT_CATALOG_BASE}/B08_preln_vs_postln_structural_controls.md`,
+  },
+  {
+    id: 'multilayer-m01-2-to-5-layers',
+    category: 'decoder-only',
+    scenario: 'scenario-3',
+    status: 'experiment',
+    model: 'Causal Transformer (2–5L, d=12–20, RoPE+SwiGLU)',
+    title: {
+      zh: 'M01：2–5 层无偏置因果 Transformer 全层投影权重黑盒恢复',
+      en: 'M01: Full-Layer Black-Box Recovery of 2–5-Layer Bias-Free Causal Transformers',
+    },
+    component: { zh: '全层 7 类投影矩阵 (Q/K/V/O + Gate/Up/Down)', en: 'All 7 projection families across all layers' },
+    metric: { zh: '最大权重误差 3.51e-9–3.50e-7', en: 'Max weight err 3.51e-9–3.50e-7' },
+    condition: { zh: '连续输入 + 最终残差 (binary128) · 0.67M–2.74M 次查询', en: 'Continuous input + final residual (binary128) · 0.67M–2.74M queries' },
+    summary: {
+      zh: '首次针对带 pre-RMSNorm、RoPE 因果多头注意力与 SwiGLU FFN 的多层无偏置因果 Transformer 实现全层全部 7 类投影矩阵黑盒提取，核心基于尺度缩放层解耦与次阶交互重建。',
+      en: 'First black-box recovery of all seven projection families across multiple layers of a bias-free causal Transformer (pre-RMSNorm, RoPE, SwiGLU) via input-scaling layer decoupling and next-order interaction reconstruction.',
+    },
+    evidence: {
+      zh: [
+        'Table 5 覆盖 6 组 2–5 层合成配置：2L/d=12 (668k 查询，权重误差 3.508e-9)、2L/d=16 (1.31M，1.181e-8)、3L/d=12 (944k/929k，3.955e-9/1.467e-8)、4L/d=16 (1.65M，1.556e-8)、5L/d=20 (2.74M，3.504e-7)。',
+        '1,220 条长度 ≤ 11 独立测试序列的最大输出残差为 5.293e-9 至 5.513e-7；前向与差分采用 binary128，插值与矩阵分解采用 binary64。',
+      ],
+      en: [
+        'Table 5 across six 2–5-layer synthetic targets: 2L/d=12 (668k queries, 3.508e-9), 2L/d=16 (1.31M, 1.181e-8), 3L/d=12 (944k/929k, 3.955e-9/1.467e-8), 4L/d=16 (1.65M, 1.556e-8), 5L/d=20 (2.74M, 3.504e-7).',
+        'Max output error over 1,220 test sequences (len ≤ 11) is 5.293e-9 to 5.513e-7; forward evaluations use binary128 and linear algebra uses binary64.',
+      ],
+    },
+    source: MULTILAYER_SOURCE,
+    sourceShort: 'M01',
+    paperUrl: MULTILAYER_REPORT_URL,
+  },
+  {
+    id: 'multilayer-m02-6-layers',
+    category: 'decoder-only',
+    scenario: 'scenario-3',
+    status: 'experiment',
+    model: 'Causal Transformer (6L, d=20, 2×10, FFN=40)',
+    title: {
+      zh: 'M02：6 层因果 Transformer 全层 24,000 投影权重恢复（ePrint 2026/3082）',
+      en: 'M02: 6-Layer Causal Transformer Full Recovery of 24,000 Weights (ePrint 2026/3082)',
+    },
+    component: { zh: '全 6 层 7 类投影权重 (24,000 参数)', en: 'All 6-layer projections (24,000 weights)' },
+    metric: { zh: '权重误差 2.16e-4 / 输出误差 2.39e-5', en: 'Weight err 2.16e-4 / Output err 2.39e-5' },
+    condition: { zh: '连续输入 + 最终残差 (binary128) · 4.99M 次序列查询', en: 'Continuous input + final residual (binary128) · 4.99M queries' },
+    summary: {
+      zh: '在层解耦框架下实现最深 6 层（隐层宽度 20、每层 2 头 × 10 维、FFN 宽度 40）无偏置因果 Transformer 的端到端等价网络重建。',
+      en: 'Deepest target recovered under the layer-decoupling framework: a 6-layer bias-free causal Transformer (d=20, 2×10 heads, FFN=40, 24,000 projection weights) reconstructed end-to-end.',
+    },
+    evidence: {
+      zh: [
+        '使用 4,994,322 次完整序列查询恢复全部 24,000 个投影权重（至多相差函数保持对称变换）。',
+        '对齐后最大权重绝对误差 2.164 × 10⁻⁴，1,220 条测试序列最大最终残差误差 2.392 × 10⁻⁵；查询与算术预算对维度呈多项式级。',
+      ],
+      en: [
+        'Recovers all 24,000 projection weights up to function-preserving symmetries using 4,994,322 complete sequence queries.',
+        'Max aligned weight error 2.164 × 10⁻⁴ and max output error 2.392 × 10⁻⁵ over 1,220 test sequences, with polynomial query and arithmetic complexity.',
+      ],
+    },
+    source: MULTILAYER_SOURCE,
+    sourceShort: 'M02',
+    paperUrl: MULTILAYER_REPORT_URL,
+  },
+  {
+    id: 'deep-fp64-d01-12-to-24-layers-d32',
+    category: 'decoder-only',
+    scenario: 'scenario-3',
+    status: 'experiment',
+    model: 'Deep Causal Transformer (12–24L, d=32, 4×8, FFN=48)',
+    title: {
+      zh: 'D01：12–24 层深度因果 Transformer Float64 端到端全层恢复（最高 208.9k 权重）',
+      en: 'D01: Float64 End-to-End Recovery of 12–24-Layer Deep Causal Transformers (d=32)',
+    },
+    component: { zh: '全 12–24 层投影权重与层级归属', en: 'All 12–24-layer projections & layer order' },
+    metric: { zh: '24L 权重误差 8.10e-6 / 输出 4.99e-7', en: '24L weight err 8.10e-6 / Output 4.99e-7' },
+    condition: { zh: '纯 Float64 前向 · 4.49M–15.69M 次序列查询', en: 'Float64 forward · 4.49M–15.69M sequence queries' },
+    summary: {
+      zh: '无需 binary128 高精度，仅用标准 float64 前向评估结合低秩值-输出映射分离注意力头、一/二阶变分识别 SwiGLU 神经元与无矩阵层序求解，将全层恢复推进至 24 层深度。',
+      en: 'Using standard float64 forward evaluations only, separates attention heads via low-rank value-output maps, identifies SwiGLU neurons via 1st/2nd-order variation, and assigns layers matrix-free up to 24 layers.',
+    },
+    evidence: {
+      zh: [
+        'Table 6（d=32，4 头×8 维，48 FFN 神经元）：12L (104k 权重，4.49M 查询，权重 1.21e-6)、16L (139k，7.51M，1.92e-6)、20L (174k，11.18M，3.66e-6)、24L (208,896 权重，15.69M 查询，权重 8.10e-6 / 输出 4.99e-7)。',
+        '所有配置均通过结构校验与 10⁻⁵ 误差门槛；评估对象为随机高斯初始化权重，训练后权重表现仍待开放研究。',
+      ],
+      en: [
+        'Table 6 (d=32, 4×8 heads, 48 FFN): 12L (104k weights, 4.49M queries, 1.21e-6), 16L (139k, 7.51M, 1.92e-6), 20L (174k, 11.18M, 3.66e-6), 24L (208,896 weights, 15.69M queries, 8.10e-6 weight / 4.99e-7 output).',
+        'Every target meets structural checks and the 10⁻⁵ criterion under random Gaussian weights; trained checkpoints remain open.',
+      ],
+    },
+    source: DEEP_FP64_SOURCE,
+    sourceShort: 'D01',
+    paperUrl: DEEP_FP64_REPORT_URL,
+  },
+  {
+    id: 'deep-fp64-d02-8-to-12-layers-d128',
+    category: 'decoder-only',
+    scenario: 'scenario-3',
+    status: 'experiment',
+    model: 'Deep Causal Transformer (8–12L, d=128, 8×16, FFN=256)',
+    title: {
+      zh: 'D02：8–12 层宽深度因果 Transformer Float64 全层恢复（最高 197 万参数）',
+      en: 'D02: Float64 End-to-End Recovery of 8–12-Layer Wide Transformers (up to 1.97M Weights)',
+    },
+    component: { zh: '全 8–12 层投影权重（最高 1,966,080 参数）', en: 'All 8–12-layer projections (up to 1.97M weights)' },
+    metric: { zh: '12L 权重误差 3.93e-7 / 输出 1.04e-6', en: '12L weight err 3.93e-7 / Output 1.04e-6' },
+    condition: { zh: '纯 Float64 前向 · 6.99M–13.72M 次序列查询', en: 'Float64 forward · 6.99M–13.72M sequence queries' },
+    summary: {
+      zh: '在标准 float64 下将全层参数恢复扩展至隐层宽度 128、每层 8 注意力头与 256 FFN 神经元规模，完整恢复 12 层共 1,966,080 个投影权重并将全部头与神经元准确归层。',
+      en: 'Scales float64 end-to-end parameter recovery to hidden width 128 (8×16 heads, 256 FFN neurons), recovering all 1,966,080 projection weights across 12 layers with exact layer assignment.',
+    },
+    evidence: {
+      zh: [
+        'Table 6（d=128）：8 层（1,310,720 权重，6.99M 查询）最大权重误差 1.31 × 10⁻⁷、输出误差 2.01 × 10⁻⁷；12 层（1,966,080 权重，13.72M 查询）最大权重误差 3.93 × 10⁻⁷、输出误差 1.04 × 10⁻⁶。',
+        'd = 128 配置跳过组件层序前的联合预拟合，仅在组装后执行最终微调，全部满足 10⁻⁵ 误差标准。',
+      ],
+      en: [
+        'Table 6 (d=128): 8L (1,310,720 weights, 6.99M queries) reaches 1.31e-7 weight / 2.01e-7 output error; 12L (1,966,080 weights, 13.72M queries) reaches 3.93e-7 weight / 1.04e-6 output error.',
+        'Width-128 runs skip pre-assembly joint refinement and use a single final fit, satisfying the 10⁻⁵ criterion across 1,220 held-out sequences.',
+      ],
+    },
+    source: DEEP_FP64_SOURCE,
+    sourceShort: 'D02',
+    paperUrl: DEEP_FP64_REPORT_URL,
   },
 ]
 
