@@ -39,7 +39,7 @@ const PAGE_SIZE = 10
 
 const copy = {
   zh: {
-    title: 'Cryptanalytic ModelExtraction · 神经网络密码分析提取研究索引',
+    title: 'CryptModelExtraction · 神经网络密码分析提取研究索引',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
     workflowNav: '推理流程与场景',
@@ -150,7 +150,7 @@ const copy = {
     close: '关闭详情',
   },
   en: {
-    title: 'Cryptanalytic ModelExtraction · Neural Network Extraction Index',
+    title: 'CryptModelExtraction · Neural Network Extraction Index',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
     workflowNav: 'Workflow & Scenarios',
@@ -468,7 +468,7 @@ function App() {
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
     anchor.href = url
-    anchor.download = `modelextraction-results-${lang}.csv`
+    anchor.download = `cryptmodelextraction-results-${lang}.csv`
     document.body.appendChild(anchor)
     anchor.click()
     anchor.remove()
@@ -496,7 +496,7 @@ function App() {
         <div className="container topbar-inner">
           <a className="brand" href="#main" aria-label={siteConfig.name}>
             <span className="brand-mark" aria-hidden="true">
-              ME
+              CM
             </span>
             <span className="brand-copy">
               <strong>{siteConfig.name}</strong>
@@ -553,7 +553,7 @@ function App() {
               {t.kicker}
             </div>
             <h1 id="site-title">
-              Cryptanalytic Model<span>Extraction</span>
+              CryptModel<span>Extraction</span>
             </h1>
             <p className="hero-subtitle">{t.heroSubtitle}</p>
             <p className="hero-description">{t.heroDescription}</p>
@@ -826,7 +826,7 @@ function App() {
           <div>
             <a className="brand footer-brand" href="#main">
               <span className="brand-mark" aria-hidden="true">
-                ME
+                CM
               </span>
               <strong>{siteConfig.name}</strong>
             </a>
