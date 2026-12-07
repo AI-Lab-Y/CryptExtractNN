@@ -52,7 +52,7 @@ const copy = {
     kicker: 'CRYPTANALYTIC EXTRACTION OF NEURAL NETWORKS',
     heroSubtitle: '面向神经网络的密码分析提取',
     heroDescription:
-      '以密码分析的方式研究黑盒神经网络模型（涵盖 FCN、CNN 以及各类 Transformer 架构）：记录 Oracle 能力、查询复杂度与参数恢复精度，让每一个公开结果都可定位、可比较、可复核。',
+      '从密码分析视角研究各类神经网络模型机密性（涵盖 FCN、CNN 以及各类 Transformer 架构）：收录前沿攻击，让每一个公开结果都可定位、可比较、可复核。',
     browse: '浏览研究结果',
     learn: '了解提取方法',
     sourceData: '查看完整攻击目录',
@@ -163,7 +163,7 @@ const copy = {
     kicker: 'CRYPTANALYTIC EXTRACTION OF NEURAL NETWORKS',
     heroSubtitle: 'Cryptanalytic extraction of neural networks',
     heroDescription:
-      'A cryptanalytic view of black-box neural networks—covering FCN, CNN, and diverse Transformer architectures: document oracle capabilities, query complexity, and parameter-recovery precision in one comparable, verifiable research index.',
+      'Studying the confidentiality of diverse neural network models from a cryptanalytic perspective—covering FCN, CNN, and Transformer architectures: curating frontier attacks so every published result is traceable, comparable, and verifiable.',
     browse: 'Browse research results',
     learn: 'Explore the methodology',
     sourceData: 'View full attack catalog',
