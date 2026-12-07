@@ -1,5 +1,9 @@
 export type Language = 'zh' | 'en'
-export type ResultFamily = 'dimension' | 'projection' | 'logits'
+export type ArchitectureCategory =
+  | 'decoder-only'
+  | 'encoder-only'
+  | 'encoder-decoder'
+  | 'prefix-decoder'
 export type ResultStatus = 'experiment' | 'estimate'
 
 export type LocalizedText = {
@@ -7,9 +11,15 @@ export type LocalizedText = {
   en: string
 }
 
+export interface CategoryMeta {
+  id: ArchitectureCategory
+  label: LocalizedText
+  description: LocalizedText
+}
+
 export interface ExtractionResult {
   id: string
-  family: ResultFamily
+  category: ArchitectureCategory
   status: ResultStatus
   model: string
   title: LocalizedText
@@ -26,6 +36,48 @@ export interface ExtractionResult {
   paperUrl: string
 }
 
+export const categoryOrder: ArchitectureCategory[] = [
+  'decoder-only',
+  'encoder-only',
+  'encoder-decoder',
+  'prefix-decoder',
+]
+
+export const categoryMeta: Record<ArchitectureCategory, CategoryMeta> = {
+  'decoder-only': {
+    id: 'decoder-only',
+    label: { zh: 'Decoder-only', en: 'Decoder-only' },
+    description: {
+      zh: '因果自回归解码器架构（如 GPT 系列、Pythia、LLaMA 等）',
+      en: 'Causal autoregressive decoder architectures (e.g., GPT family, Pythia, LLaMA)',
+    },
+  },
+  'encoder-only': {
+    id: 'encoder-only',
+    label: { zh: 'Encoder-only', en: 'Encoder-only' },
+    description: {
+      zh: '双向注意力编码器架构（如 BERT、RoBERTa、DeBERTa 等）',
+      en: 'Bidirectional encoder architectures (e.g., BERT, RoBERTa, DeBERTa)',
+    },
+  },
+  'encoder-decoder': {
+    id: 'encoder-decoder',
+    label: { zh: 'Encoder–decoder', en: 'Encoder–decoder' },
+    description: {
+      zh: '序列到序列编解码架构（如 T5、BART、Flan-T5 等）',
+      en: 'Sequence-to-sequence encoder–decoder architectures (e.g., T5, BART, Flan-T5)',
+    },
+  },
+  'prefix-decoder': {
+    id: 'prefix-decoder',
+    label: { zh: 'Prefix-decoder', en: 'Prefix-decoder' },
+    description: {
+      zh: '前缀双向 + 后缀因果解码器架构（如 GLM、UniLM、U-PaLM 等）',
+      en: 'Prefix-bidirectional, target-causal decoder architectures (e.g., GLM, UniLM, U-PaLM)',
+    },
+  },
+}
+
 const PAPER_URL = 'https://arxiv.org/abs/2403.06634'
 const SOURCE = 'Carlini et al. · ICML 2024'
 const SOURCE_SHORT = 'CPC+24'
@@ -33,7 +85,7 @@ const SOURCE_SHORT = 'CPC+24'
 export const extractionResults: ExtractionResult[] = [
   {
     id: 'pythia-14b-hidden-dimension',
-    family: 'dimension',
+    category: 'decoder-only',
     status: 'experiment',
     model: 'Pythia-1.4B',
     title: {
@@ -63,7 +115,7 @@ export const extractionResults: ExtractionResult[] = [
   },
   {
     id: 'gpt2-small-effective-dimension',
-    family: 'dimension',
+    category: 'decoder-only',
     status: 'experiment',
     model: 'GPT-2 Small',
     title: {
@@ -93,7 +145,7 @@ export const extractionResults: ExtractionResult[] = [
   },
   {
     id: 'ada-output-projection',
-    family: 'projection',
+    category: 'decoder-only',
     status: 'experiment',
     model: 'OpenAI ada',
     title: {
@@ -123,7 +175,7 @@ export const extractionResults: ExtractionResult[] = [
   },
   {
     id: 'babbage-output-projection',
-    family: 'projection',
+    category: 'decoder-only',
     status: 'experiment',
     model: 'OpenAI babbage',
     title: {
@@ -153,7 +205,7 @@ export const extractionResults: ExtractionResult[] = [
   },
   {
     id: 'gpt35-hidden-dimension',
-    family: 'dimension',
+    category: 'decoder-only',
     status: 'experiment',
     model: 'GPT-3.5-turbo',
     title: {
@@ -183,7 +235,7 @@ export const extractionResults: ExtractionResult[] = [
   },
   {
     id: 'gpt35-projection-estimate',
-    family: 'projection',
+    category: 'decoder-only',
     status: 'estimate',
     model: 'GPT-3.5-turbo',
     title: {
@@ -213,7 +265,7 @@ export const extractionResults: ExtractionResult[] = [
   },
   {
     id: 'logprob-free-logit-recovery',
-    family: 'logits',
+    category: 'decoder-only',
     status: 'experiment',
     model: 'Black-box LLM API',
     title: {
@@ -242,12 +294,6 @@ export const extractionResults: ExtractionResult[] = [
     paperUrl: PAPER_URL,
   },
 ]
-
-export const familyLabels: Record<ResultFamily, LocalizedText> = {
-  dimension: { zh: '隐层维度', en: 'Hidden dimension' },
-  projection: { zh: '投影矩阵', en: 'Projection matrix' },
-  logits: { zh: 'Logit 重建', en: 'Logit recovery' },
-}
 
 export const bibtex = `@inproceedings{carlini2024stealing,
   title     = {Stealing Part of a Production Language Model},

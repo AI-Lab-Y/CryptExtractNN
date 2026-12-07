@@ -25,31 +25,32 @@ import {
 import { siteConfig } from './config'
 import {
   bibtex,
+  categoryMeta,
+  categoryOrder,
   extractionResults,
-  familyLabels,
+  type ArchitectureCategory,
   type ExtractionResult,
   type Language,
-  type ResultFamily,
 } from './data/results'
 import './App.css'
 
-type FamilyFilter = 'all' | ResultFamily
+type CategoryFilter = 'all' | ArchitectureCategory
 
 const copy = {
   zh: {
-    title: 'CipherExtract · 面向大语言模型的密码分析提取',
+    title: 'CipherExtract · 神经网络密码分析提取研究索引',
     skip: '跳到正文',
-    brandTag: 'LLM CRYPTANALYSIS',
+    brandTag: 'NEURAL CRYPTANALYSIS',
     results: '研究结果',
     method: '提取方法',
     verification: '验证规范',
     repository: 'GitHub 仓库',
     menuOpen: '打开菜单',
     menuClose: '关闭菜单',
-    kicker: 'CRYPTANALYTIC EXTRACTION OF LLMs',
-    heroSubtitle: '面向大语言模型的密码分析提取',
+    kicker: 'CRYPTANALYTIC EXTRACTION OF NEURAL NETWORKS',
+    heroSubtitle: '面向神经网络的密码分析提取',
     heroDescription:
-      '以密码分析的方式研究黑盒语言模型：记录 Oracle 能力、查询复杂度与参数恢复精度，让每一个公开结果都可定位、可比较、可复核。',
+      '以密码分析的方式研究黑盒神经网络模型（涵盖 Transformer 架构，并持续扩展 FCN 与 CNN 方向）：记录 Oracle 能力、查询复杂度与参数恢复精度，让每一个公开结果都可定位、可比较、可复核。',
     browse: '浏览研究结果',
     learn: '了解提取方法',
     sourceData: '查看示例数据来源',
@@ -59,10 +60,12 @@ const copy = {
     evidence: '证据归档',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: '提取结果',
-    resultsIntro: '统一呈现提取目标、核心指标和实验边界，区分已完成实验与成本估算。',
-    demo: '演示索引：以下条目整理自 Carlini 等人的 ICML 2024 公开论文，仅用于展示网站结构与数据格式，不代表你的个人研究成果。',
+    resultsIntro:
+      '按 Decoder-only、Encoder-only、Encoder–decoder、Prefix-decoder 四个架构类别整理提取目标、核心指标与实验边界，后续将持续补充 FCN 与 CNN 方向。',
+    demo: '演示索引：当前 Decoder-only 条目整理自 Carlini 等人的 ICML 2024 公开论文，其余类别已按架构预留，便于后续补充与扩展至 FCN / CNN。',
     all: '全部',
-    search: '搜索模型、指标或提取目标…',
+    category: '架构类别',
+    search: '搜索模型、类别、指标或提取目标…',
     searchLabel: '搜索结果',
     target: '研究目标',
     component: '提取内容',
@@ -71,7 +74,10 @@ const copy = {
     source: '来源',
     openReport: '打开结果详情',
     emptyTitle: '没有匹配的结果',
-    emptyText: '尝试更换关键词，或清除当前分类筛选。',
+    emptyText: '尝试更换关键词，或清除当前类别筛选。',
+    categoryPendingTitle: '暂未收录该架构类别的实验条目',
+    categoryPendingText: '该分区已按架构类别预留，后续可在 src/data/results.ts 中补充对应的密码分析提取结果与验证证据。',
+    viewAllCategories: '查看全部类别',
     reset: '重置筛选',
     showing: '当前显示',
     records: '条记录',
@@ -82,23 +88,23 @@ const copy = {
     methodLabel: 'METHODOLOGY',
     methodTitle: '从 Oracle 到可验证参数',
     methodIntro:
-      '将 LLM 输出视为密码分析中的 Oracle 响应，用统一的威胁模型和评价指标描述每一次提取。',
+      '将神经网络模型输出视为密码分析中的 Oracle 响应，用统一的威胁模型和评价指标描述每一次提取（适用于 Transformer、FCN、CNN 等架构）。',
     steps: [
       {
         title: '观测输出边界',
-        text: '记录 logits、logprobs、logit bias 或 hard-label 等 API 能力，先明确攻击者假设。',
+        text: '记录 logits、logprobs、logit bias、置信度向量或 hard-label 等接口能力，先明确攻击者假设。',
       },
       {
         title: '构造区分查询',
-        text: '围绕低秩结构、临界点或数值秩设计查询，同时统计查询数、token 与实际成本。',
+        text: '围绕低秩结构、激活临界点或数值秩设计查询，同时统计查询数、输入规模与实际成本。',
       },
       {
         title: '恢复与对齐',
-        text: '通过 SVD、最小二乘或差分方法恢复参数，在处理对称性后报告可比较的误差。',
+        text: '通过 SVD、最小二乘或差分方法恢复参数，在处理置换与缩放等对称性后报告可比较的误差。',
       },
       {
         title: '独立验证',
-        text: '固定模型版本、随机种子与提示词，归档脚本和摘要，并区分实验结果与理论估算。',
+        text: '固定模型版本、随机种子与输入规范，归档脚本和摘要，并区分实验结果与理论估算。',
       },
     ],
     verificationLabel: 'REPRODUCIBILITY',
@@ -106,12 +112,12 @@ const copy = {
     verificationText:
       '结果发布不只是给出一个指标，还需要同时公开威胁模型、评价口径与证据边界。网站将这三类信息放在同一详情视图中。',
     checks: [
-      '模型版本与 API 能力可追溯',
-      '查询、token、费用和精度分别报告',
+      '模型架构、版本与接口能力可追溯',
+      '查询复杂度、费用和恢复精度分别报告',
       '实验观察与成本估算明确分栏',
     ],
     schema: 'RESULT ENTRY / 结果条目',
-    schemaTarget: '目标模型与版本',
+    schemaTarget: '目标模型、架构类别与版本',
     schemaMetric: '恢复对象与评价指标',
     schemaCost: '查询复杂度与实验条件',
     schemaEvidence: '论文、代码与验证材料',
@@ -119,7 +125,7 @@ const copy = {
     copyBibtex: '复制 BibTeX',
     copied: 'BibTeX 已复制到剪贴板',
     copyFailed: '复制失败，请手动复制',
-    footerText: '面向 LLM 密码分析提取研究的公开结果索引。',
+    footerText: '面向神经网络（Transformer / FCN / CNN）密码分析提取研究的公开结果索引。',
     footerData: '演示数据来源',
     repoPending: 'GitHub 仓库待关联',
     backTop: '回到顶部',
@@ -133,19 +139,19 @@ const copy = {
     close: '关闭详情',
   },
   en: {
-    title: 'CipherExtract · Cryptanalytic Extraction of LLMs',
+    title: 'CipherExtract · Cryptanalytic Extraction of Neural Networks',
     skip: 'Skip to content',
-    brandTag: 'LLM CRYPTANALYSIS',
+    brandTag: 'NEURAL CRYPTANALYSIS',
     results: 'Results',
     method: 'Methodology',
     verification: 'Verification',
     repository: 'GitHub repository',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    kicker: 'CRYPTANALYTIC EXTRACTION OF LLMs',
-    heroSubtitle: 'Cryptanalytic extraction of large language models',
+    kicker: 'CRYPTANALYTIC EXTRACTION OF NEURAL NETWORKS',
+    heroSubtitle: 'Cryptanalytic extraction of neural networks',
     heroDescription:
-      'A cryptanalytic view of black-box language models: document oracle capabilities, query complexity, and parameter-recovery precision in one comparable, verifiable research index.',
+      'A cryptanalytic view of black-box neural networks—spanning Transformer architectures alongside upcoming FCN and CNN tracks: document oracle capabilities, query complexity, and parameter-recovery precision in one comparable, verifiable research index.',
     browse: 'Browse research results',
     learn: 'Explore the methodology',
     sourceData: 'View the demo data source',
@@ -156,10 +162,11 @@ const copy = {
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: 'Extraction results',
     resultsIntro:
-      'Compare extraction targets, headline metrics, and experimental boundaries—with completed experiments clearly separated from estimates.',
-    demo: 'Demo index: these entries are drawn from Carlini et al., ICML 2024. They demonstrate the site structure and data format, not your personal research results.',
+      'Organized across four categories—Decoder-only, Encoder-only, Encoder–decoder, and Prefix-decoder—separating completed experiments from estimates, with FCN and CNN tracks planned next.',
+    demo: 'Demo index: current Decoder-only entries are drawn from Carlini et al., ICML 2024. Other categories are structured and reserved for upcoming records, with FCN and CNN extensions planned.',
     all: 'All',
-    search: 'Search models, metrics, or targets…',
+    category: 'Architecture',
+    search: 'Search models, categories, metrics, or targets…',
     searchLabel: 'Search results',
     target: 'Research target',
     component: 'Extracted component',
@@ -168,7 +175,10 @@ const copy = {
     source: 'Source',
     openReport: 'Open result details',
     emptyTitle: 'No matching results',
-    emptyText: 'Try another keyword or clear the current family filter.',
+    emptyText: 'Try another keyword or clear the current category filter.',
+    categoryPendingTitle: 'No published records in this category yet',
+    categoryPendingText: 'This architecture section is reserved for upcoming cryptanalytic extraction entries and verification evidence in src/data/results.ts.',
+    viewAllCategories: 'View all categories',
     reset: 'Reset filters',
     showing: 'Showing',
     records: 'records',
@@ -179,23 +189,23 @@ const copy = {
     methodLabel: 'METHODOLOGY',
     methodTitle: 'From oracle responses to verifiable parameters',
     methodIntro:
-      'Treat LLM outputs as oracle responses in a cryptanalytic experiment, with a consistent threat model and evaluation criteria for every extraction.',
+      'Treat neural-network outputs as oracle responses in a cryptanalytic experiment, using a consistent threat model and evaluation criteria across Transformer, FCN, and CNN architectures.',
     steps: [
       {
         title: 'Observe the interface',
-        text: 'Document access to logits, logprobs, logit bias, or hard labels before defining the adversary.',
+        text: 'Document access to logits, logprobs, logit bias, confidence vectors, or hard labels before defining the adversary.',
       },
       {
         title: 'Construct queries',
-        text: 'Exploit low-rank structure, critical points, or numerical rank while tracking queries, tokens, and cost.',
+        text: 'Exploit low-rank structure, activation critical points, or numerical rank while tracking queries, inputs, and cost.',
       },
       {
         title: 'Recover and align',
-        text: 'Use SVD, least squares, or differential methods, reporting comparable errors after handling symmetries.',
+        text: 'Use SVD, least squares, or differential methods, reporting comparable errors after accounting for symmetries.',
       },
       {
         title: 'Verify independently',
-        text: 'Pin model versions, seeds, and prompts; archive scripts and hashes; separate observations from estimates.',
+        text: 'Pin model versions, seeds, and input specifications; archive scripts and hashes; separate observations from estimates.',
       },
     ],
     verificationLabel: 'REPRODUCIBILITY',
@@ -203,12 +213,12 @@ const copy = {
     verificationText:
       'Publishing a result means more than reporting a metric. The threat model, evaluation protocol, and evidence boundaries belong in the same record.',
     checks: [
-      'Traceable model versions and API capabilities',
-      'Separate reporting for queries, tokens, cost, and precision',
+      'Traceable model architectures, versions, and interface capabilities',
+      'Separate reporting for query complexity, cost, and recovery precision',
       'Clear separation between experiments and cost estimates',
     ],
     schema: 'RESULT ENTRY',
-    schemaTarget: 'Target model and version',
+    schemaTarget: 'Target model, architecture category, and version',
     schemaMetric: 'Recovered object and metric',
     schemaCost: 'Query complexity and conditions',
     schemaEvidence: 'Paper, code, and verification materials',
@@ -216,7 +226,7 @@ const copy = {
     copyBibtex: 'Copy BibTeX',
     copied: 'BibTeX copied to clipboard',
     copyFailed: 'Copy failed; please copy it manually',
-    footerText: 'A public results index for cryptanalytic extraction research on LLMs.',
+    footerText: 'A public results index for cryptanalytic extraction research across neural networks (Transformer, FCN, and CNN).',
     footerData: 'Demo data source',
     repoPending: 'GitHub repository not linked yet',
     backTop: 'Back to top',
@@ -286,7 +296,7 @@ function App() {
   const [lang, setLang] = useState<Language>(() =>
     new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'zh',
   )
-  const [family, setFamily] = useState<FamilyFilter>('all')
+  const [category, setCategory] = useState<CategoryFilter>('all')
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<ExtractionResult | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -338,10 +348,11 @@ function App() {
   const filteredResults = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase()
     return extractionResults.filter((result) => {
-      const inFamily = family === 'all' || result.family === family
-      if (!inFamily) return false
+      const inCategory = category === 'all' || result.category === category
+      if (!inCategory) return false
       if (!needle) return true
       const haystack = [
+        categoryMeta[result.category].label[lang],
         result.model,
         result.title[lang],
         result.component[lang],
@@ -353,12 +364,18 @@ function App() {
         .toLocaleLowerCase()
       return haystack.includes(needle)
     })
-  }, [family, lang, query])
+  }, [category, lang, query])
 
-  const familyCount = (value: FamilyFilter) =>
+  const categoryCount = (value: CategoryFilter) =>
     value === 'all'
       ? extractionResults.length
-      : extractionResults.filter((result) => result.family === value).length
+      : extractionResults.filter((result) => result.category === value).length
+
+  const visibleCategories = useMemo(() => {
+    const base = category === 'all' ? categoryOrder : [category]
+    if (!query.trim()) return base
+    return base.filter((item) => filteredResults.some((result) => result.category === item))
+  }, [category, filteredResults, query])
 
   const copyCitation = async () => {
     try {
@@ -378,8 +395,9 @@ function App() {
   }
 
   const exportCsv = () => {
-    const headers = [t.target, t.component, t.metric, t.condition, t.source, 'URL']
+    const headers = [t.category, t.target, t.component, t.metric, t.condition, t.source, 'URL']
     const rows = filteredResults.map((result) => [
+      categoryMeta[result.category].label[lang],
       `${result.model} — ${result.title[lang]}`,
       result.component[lang],
       result.metric[lang],
@@ -402,11 +420,11 @@ function App() {
   }
 
   const resetFilters = () => {
-    setFamily('all')
+    setCategory('all')
     setQuery('')
   }
 
-  const filters: FamilyFilter[] = ['all', 'dimension', 'projection', 'logits']
+  const filters: CategoryFilter[] = ['all', ...categoryOrder]
   const methodIcons = [ScanSearch, Braces, Sigma, ShieldCheck]
 
   return (
@@ -530,17 +548,17 @@ function App() {
             </div>
 
             <div className="results-toolbar">
-              <div className="filter-group" role="group" aria-label={t.component}>
+              <div className="filter-group" role="group" aria-label={t.category}>
                 {filters.map((value) => (
                   <button
                     type="button"
                     key={value}
                     className={`filter-button tone-${value}`}
-                    aria-pressed={family === value}
-                    onClick={() => setFamily(value)}
+                    aria-pressed={category === value}
+                    onClick={() => setCategory(value)}
                   >
-                    <span>{value === 'all' ? t.all : familyLabels[value][lang]}</span>
-                    <span className="filter-count">{familyCount(value)}</span>
+                    <span>{value === 'all' ? t.all : categoryMeta[value].label[lang]}</span>
+                    <span className="filter-count">{categoryCount(value)}</span>
                   </button>
                 ))}
               </div>
@@ -556,66 +574,104 @@ function App() {
               </label>
             </div>
 
-            <div className="results-panel">
-              {filteredResults.length > 0 ? (
-                <div className="table-wrap">
-                  <table className="results-table">
-                    <caption className="sr-only">{t.resultsTitle}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">{t.target}</th>
-                        <th scope="col">{t.component}</th>
-                        <th scope="col">{t.metric}</th>
-                        <th scope="col">{t.condition}</th>
-                        <th scope="col">{t.source}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filteredResults.map((result) => (
-                        <tr key={result.id} className={`result-row tone-${result.family}`} onClick={() => setSelected(result)}>
-                          <th scope="row" data-label={t.target}>
-                            <div className="result-name-wrap">
-                              <span className="result-dot" aria-hidden="true" />
-                              <div>
-                                <span className="model-name">{result.model}</span>
-                                <button type="button" className="result-link" onClick={() => setSelected(result)}>
-                                  {result.title[lang]}
-                                  <ChevronRight size={16} aria-hidden="true" />
-                                </button>
-                              </div>
-                            </div>
-                          </th>
-                          <td data-label={t.component}>
-                            <span className={`family-badge tone-${result.family}`}>{result.component[lang]}</span>
-                          </td>
-                          <td data-label={t.metric}>
-                            <strong className="result-metric">{result.metric[lang]}</strong>
-                            <span className={`status-text status-${result.status}`}>
-                              {result.status === 'experiment' ? t.experiment : t.estimate}
-                            </span>
-                          </td>
-                          <td data-label={t.condition} className="condition-cell">
-                            {result.condition[lang]}
-                          </td>
-                          <td data-label={t.source}>
-                            <a
-                              className="citation-link"
-                              href={result.paperUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              onClick={(event) => event.stopPropagation()}
-                              aria-label={`${result.source} (${result.sourceShort})`}
-                            >
-                              [{result.sourceShort}]
-                              <ExternalLink size={12} aria-hidden="true" />
-                            </a>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
+            {visibleCategories.length > 0 ? (
+              <div className="category-stack">
+                {visibleCategories.map((catId) => {
+                  const meta = categoryMeta[catId]
+                  const items = filteredResults.filter((result) => result.category === catId)
+                  return (
+                    <section key={catId} className={`results-panel category-panel tone-${catId}`} aria-labelledby={`cat-${catId}`}>
+                      <header className="category-panel-header">
+                        <div className="category-panel-title">
+                          <span className="result-dot" aria-hidden="true" />
+                          <div>
+                            <h3 id={`cat-${catId}`}>{meta.label[lang]}</h3>
+                            <p>{meta.description[lang]}</p>
+                          </div>
+                        </div>
+                        <span className="category-panel-count">
+                          {items.length} {t.records}
+                        </span>
+                      </header>
+
+                      {items.length > 0 ? (
+                        <div className="table-wrap">
+                          <table className="results-table">
+                            <caption className="sr-only">{meta.label[lang]}</caption>
+                            <thead>
+                              <tr>
+                                <th scope="col">{t.target}</th>
+                                <th scope="col">{t.component}</th>
+                                <th scope="col">{t.metric}</th>
+                                <th scope="col">{t.condition}</th>
+                                <th scope="col">{t.source}</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {items.map((result) => (
+                                <tr key={result.id} className={`result-row tone-${result.category}`} onClick={() => setSelected(result)}>
+                                  <th scope="row" data-label={t.target}>
+                                    <div className="result-name-wrap">
+                                      <span className="result-dot" aria-hidden="true" />
+                                      <div>
+                                        <span className="model-name">{result.model}</span>
+                                        <button type="button" className="result-link" onClick={() => setSelected(result)}>
+                                          {result.title[lang]}
+                                          <ChevronRight size={16} aria-hidden="true" />
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </th>
+                                  <td data-label={t.component}>
+                                    <span className={`family-badge tone-${result.category}`}>{result.component[lang]}</span>
+                                  </td>
+                                  <td data-label={t.metric}>
+                                    <strong className="result-metric">{result.metric[lang]}</strong>
+                                    <span className={`status-text status-${result.status}`}>
+                                      {result.status === 'experiment' ? t.experiment : t.estimate}
+                                    </span>
+                                  </td>
+                                  <td data-label={t.condition} className="condition-cell">
+                                    {result.condition[lang]}
+                                  </td>
+                                  <td data-label={t.source}>
+                                    <a
+                                      className="citation-link"
+                                      href={result.paperUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      onClick={(event) => event.stopPropagation()}
+                                      aria-label={`${result.source} (${result.sourceShort})`}
+                                    >
+                                      [{result.sourceShort}]
+                                      <ExternalLink size={12} aria-hidden="true" />
+                                    </a>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ) : (
+                        <div className="category-empty">
+                          <div>
+                            <strong>{t.categoryPendingTitle}</strong>
+                            <p>{t.categoryPendingText}</p>
+                          </div>
+                          {category !== 'all' && (
+                            <button type="button" className="button button-light" onClick={resetFilters}>
+                              <RotateCcw size={16} aria-hidden="true" />
+                              {t.viewAllCategories}
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </section>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="results-panel">
                 <div className="empty-state">
                   <Search size={28} aria-hidden="true" />
                   <h3>{t.emptyTitle}</h3>
@@ -625,8 +681,8 @@ function App() {
                     {t.reset}
                   </button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="results-footer">
               <p aria-live="polite">
@@ -787,7 +843,10 @@ function App() {
               </button>
             </div>
             <div className="dialog-body">
-              <span className={`family-badge tone-${selected.family}`}>{selected.component[lang]}</span>
+              <div className="dialog-badges">
+                <span className={`family-badge tone-${selected.category}`}>{categoryMeta[selected.category].label[lang]}</span>
+                <span className="component-tag">{selected.component[lang]}</span>
+              </div>
               <p className="dialog-model">{selected.model}</p>
               <h2 id="dialog-title">{selected.title[lang]}</h2>
               <div className="dialog-metrics">

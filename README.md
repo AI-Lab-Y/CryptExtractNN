@@ -1,6 +1,6 @@
 # CipherExtract
 
-面向大语言模型密码分析提取（Cryptanalytic Extraction of LLMs）研究的中英双语结果索引。页面参考 CipherMind 的科研结果发布形式，使用 React、TypeScript 与 Vite 构建。
+面向神经网络（涵盖 Transformer/LLM，以及后续扩展的 FCN、CNN 等架构）密码分析提取（Cryptanalytic Extraction of Neural Networks）研究的中英双语结果索引。当前按 `Decoder-only`、`Encoder-only`、`Encoder–decoder`、`Prefix-decoder` 四个架构类别整理。页面使用 React、TypeScript 与 Vite 构建。
 
 ## 本地运行
 
