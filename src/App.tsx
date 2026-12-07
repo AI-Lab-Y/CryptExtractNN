@@ -494,12 +494,12 @@ function App() {
 
       <header className="topbar">
         <div className="container topbar-inner">
-          <a className="brand" href="#main" aria-label="Cryptanalytic ModelExtraction">
+          <a className="brand" href="#main" aria-label="Cryptanalytic Model Extraction">
             <span className="brand-mark" aria-hidden="true">
-              CNE
+              CME
             </span>
             <span className="brand-copy">
-              <strong>Cryptanalytic ModelExtraction</strong>
+              <strong>Cryptanalytic Model Extraction</strong>
             </span>
           </a>
 
@@ -825,9 +825,9 @@ function App() {
           <div>
             <a className="brand footer-brand" href="#main">
               <span className="brand-mark" aria-hidden="true">
-                CNE
+                CME
               </span>
-              <strong>Cryptanalytic ModelExtraction</strong>
+              <strong>Cryptanalytic Model Extraction</strong>
             </a>
             <p>{t.footerText}</p>
           </div>
