@@ -494,13 +494,12 @@ function App() {
 
       <header className="topbar">
         <div className="container topbar-inner">
-          <a className="brand" href="#main" aria-label={siteConfig.name}>
+          <a className="brand" href="#main" aria-label={t.brandTag}>
             <span className="brand-mark" aria-hidden="true">
-              CM
+              CNE
             </span>
             <span className="brand-copy">
-              <strong>{siteConfig.name}</strong>
-              <small>{t.brandTag}</small>
+              <strong>{t.brandTag}</strong>
             </span>
           </a>
 
@@ -826,9 +825,9 @@ function App() {
           <div>
             <a className="brand footer-brand" href="#main">
               <span className="brand-mark" aria-hidden="true">
-                CM
+                CNE
               </span>
-              <strong>{siteConfig.name}</strong>
+              <strong>{t.brandTag}</strong>
             </a>
             <p>{t.footerText}</p>
           </div>

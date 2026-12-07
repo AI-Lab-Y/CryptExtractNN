@@ -127,9 +127,8 @@
 
 .brand-copy strong,
 .footer-brand strong {
-  font-size: 16px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font: 700 13px/1.1 var(--mono);
+  letter-spacing: 0.08em;
 }
 
 .brand-copy small {
