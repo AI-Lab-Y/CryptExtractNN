@@ -45,6 +45,7 @@ export interface ExtractionResult {
   source: string
   sourceShort: string
   paperUrl: string
+  articleUrl?: string
 }
 
 export const categoryOrder: ArchitectureCategory[] = [

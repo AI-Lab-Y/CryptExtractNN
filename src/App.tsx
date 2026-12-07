@@ -75,7 +75,9 @@ const copy = {
     component: '攻击目标',
     metric: '核心结果',
     condition: '实验条件 / 成本',
-    source: '来源',
+    source: '资源 / 论文',
+    paperPending: 'Paper 待补充',
+    openPaper: '阅读论文',
     openReport: '打开结果详情',
     emptyTitle: '没有匹配的结果',
     emptyText: '尝试更换关键词，或清除当前类别筛选。',
@@ -191,7 +193,9 @@ const copy = {
     component: 'Attack target',
     metric: 'Headline result',
     condition: 'Conditions / cost',
-    source: 'Source',
+    source: 'Resources',
+    paperPending: 'Paper TBD',
+    openPaper: 'Read paper',
     openReport: 'Open result details',
     emptyTitle: 'No matching results',
     emptyText: 'Try another keyword or clear the current category filter.',
@@ -510,10 +514,6 @@ function App() {
                 中文
               </button>
             </div>
-            <div className="inst-badge" title={t.affiliation}>
-              <img src="./tsinghua-logo.svg" alt={t.affiliationAlt} className="inst-logo" />
-              <span className="inst-name">{t.affiliation}</span>
-            </div>
             <button
               type="button"
               className="menu-toggle"
@@ -533,6 +533,12 @@ function App() {
       <main id="main">
         <section className="hero" aria-labelledby="site-title">
           <StateGrid />
+          <div className="container hero-top-bar">
+            <div className="hero-inst-badge" title={t.affiliation}>
+              <img src="./tsinghua-logo.svg" alt={t.affiliationAlt} className="hero-inst-logo" />
+              <span className="hero-inst-name">{t.affiliation}</span>
+            </div>
+          </div>
           <div className="container hero-inner">
             <div className="hero-kicker">
               <span aria-hidden="true" />
@@ -697,17 +703,35 @@ function App() {
                                     {result.condition[lang]}
                                   </td>
                                   <td data-label={t.source}>
-                                    <a
-                                      className="citation-link"
-                                      href={result.paperUrl}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      onClick={(event) => event.stopPropagation()}
-                                      aria-label={`${result.source} (${result.sourceShort})`}
-                                    >
-                                      [{result.sourceShort}]
-                                      <ExternalLink size={12} aria-hidden="true" />
-                                    </a>
+                                    <div className="resource-links">
+                                      <a
+                                        className="citation-link"
+                                        href={result.paperUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        onClick={(event) => event.stopPropagation()}
+                                        aria-label={`${result.source} (${result.sourceShort})`}
+                                      >
+                                        [{result.sourceShort}]
+                                        <ExternalLink size={12} aria-hidden="true" />
+                                      </a>
+                                      {result.articleUrl ? (
+                                        <a
+                                          className="citation-link paper-link"
+                                          href={result.articleUrl}
+                                          target="_blank"
+                                          rel="noreferrer"
+                                          onClick={(event) => event.stopPropagation()}
+                                        >
+                                          [Paper]
+                                          <ExternalLink size={12} aria-hidden="true" />
+                                        </a>
+                                      ) : (
+                                        <span className="paper-placeholder" title={t.paperPending}>
+                                          Paper
+                                        </span>
+                                      )}
+                                    </div>
                                   </td>
                                 </tr>
                               ))}
@@ -934,6 +958,12 @@ function App() {
                 {t.readPaper}
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
+              {selected.articleUrl && (
+                <a className="button button-light" href={selected.articleUrl} target="_blank" rel="noreferrer">
+                  {t.openPaper}
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         )}
