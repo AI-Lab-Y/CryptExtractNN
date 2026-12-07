@@ -41,10 +41,6 @@ const copy = {
     title: 'CryptExtract-NN · 神经网络密码分析提取研究',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
-    affiliationUniv: '清华大学',
-    affiliationInst: '杨振宁高等研究院',
-    affiliationUrl: 'https://www.ias.tsinghua.edu.cn/',
-    affiliationAlt: '清华大学校徽',
     workflowNav: '推理流程与场景',
     results: '研究结果',
     method: '提取方法',
@@ -161,10 +157,6 @@ const copy = {
     title: 'CryptExtract-NN · Neural Network Extraction',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
-    affiliationUniv: 'Tsinghua University',
-    affiliationInst: 'Chen-Ning Yang Institute for Advanced Study',
-    affiliationUrl: 'https://www.ias.tsinghua.edu.cn/en/',
-    affiliationAlt: 'Tsinghua University Emblem',
     workflowNav: 'Workflow & Scenarios',
     results: 'Results',
     method: 'Methodology',
@@ -537,22 +529,6 @@ function App() {
       <main id="main">
         <section className="hero" aria-labelledby="site-title">
           <StateGrid />
-          <div className="container hero-top-bar">
-            <a
-              className="hero-inst-lockup"
-              href={t.affiliationUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${t.affiliationUniv} ${t.affiliationInst}`}
-            >
-              <img src="./tsinghua-logo.svg" alt={t.affiliationAlt} className="hero-inst-logo" />
-              <span className="hero-inst-divider" aria-hidden="true" />
-              <span className="hero-inst-lines">
-                <strong className="hero-inst-univ">{t.affiliationUniv}</strong>
-                <span className="hero-inst-dept">{t.affiliationInst}</span>
-              </span>
-            </a>
-          </div>
           <div className="container hero-inner">
             <h1 id="site-title">
               Crypt<span>Extract</span>-NN
