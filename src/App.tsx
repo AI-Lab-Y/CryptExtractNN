@@ -186,7 +186,7 @@ const copy = {
     workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
     workflowTitle: 'General LLM Inference Workflow & Threat Scenarios',
     realModelBadge: 'Real Model',
-    styleModelBadge: 'Target Arch. & Scaled Model',
+    styleModelBadge: 'Target Arch. & Reduced Model',
     modelScope: 'Model type',
     allModels: 'All models',
     indexLabel: 'PUBLIC RESEARCH INDEX',
