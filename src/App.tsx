@@ -41,6 +41,7 @@ const copy = {
     title: 'CryptExtractNN · 神经网络密码分析提取研究',
     skip: '跳到正文',
     brandTag: 'NEURAL CRYPTANALYSIS',
+    teamBadge: '清华大学杨振宁高等研究院密码团队',
     workflowNav: '推理流程与场景',
     results: '研究结果',
     method: '提取方法',
@@ -157,6 +158,7 @@ const copy = {
     title: 'CryptExtractNN · Neural Network Extraction',
     skip: 'Skip to content',
     brandTag: 'NEURAL CRYPTANALYSIS',
+    teamBadge: 'Cryptography Group, C. N. Yang IAS, Tsinghua University',
     workflowNav: 'Workflow & Scenarios',
     results: 'Results',
     method: 'Methodology',
@@ -529,6 +531,9 @@ function App() {
       <main id="main">
         <section className="hero" aria-labelledby="site-title">
           <StateGrid />
+          <div className="container hero-top-bar">
+            <div className="hero-team-badge">{t.teamBadge}</div>
+          </div>
           <div className="container hero-inner">
             <h1 id="site-title">
               Crypt<span>Extract</span>NN
