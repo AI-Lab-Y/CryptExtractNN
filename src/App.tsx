@@ -556,7 +556,15 @@ function App() {
               <h2 id="workflow-title">{t.workflowTitle}</h2>
             </div>
             <div className="workflow-card">
-              <InferenceWorkflowDiagram />
+              {lang === 'zh' ? (
+                <img
+                  className="workflow-img"
+                  src="./workflow-zh.jpg"
+                  alt="大模型通用推理工作流程与不同威胁场景下的攻击者访问边界"
+                />
+              ) : (
+                <InferenceWorkflowDiagram />
+              )}
             </div>
           </div>
         </section>

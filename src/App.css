@@ -480,6 +480,13 @@
   box-shadow: var(--shadow-panel);
 }
 
+.workflow-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .workflow-svg {
   display: block;
   width: 100%;
