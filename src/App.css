@@ -643,6 +643,194 @@
   font-weight: 500;
 }
 
+.real-models-section {
+  background: linear-gradient(180deg, oklch(0.965 0.02 165 / 0.45), var(--surface));
+  border-bottom: 1px solid var(--line);
+}
+
+.real-models-label {
+  color: oklch(0.42 0.14 155);
+}
+
+.real-stamp {
+  border-color: oklch(0.75 0.11 155 / 0.45);
+  background: oklch(0.96 0.03 155);
+  color: oklch(0.36 0.13 155);
+}
+
+.real-models-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.real-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid oklch(0.76 0.09 155 / 0.45);
+  border-top: 3px solid oklch(0.52 0.16 155);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 12px 28px -22px oklch(0.3 0.08 160 / 0.45);
+  cursor: pointer;
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), border-color 160ms ease;
+}
+
+.real-card:hover {
+  transform: translateY(-2px);
+  border-color: oklch(0.52 0.16 155);
+  box-shadow: 0 18px 34px -22px oklch(0.35 0.12 160 / 0.55);
+}
+
+.real-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.real-card-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.real-card-model {
+  margin: 0;
+  color: oklch(0.32 0.11 155);
+  font: 700 12px/1.4 var(--mono);
+  word-break: break-word;
+}
+
+.real-card-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 720;
+  line-height: 1.45;
+}
+
+.real-card-title svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: oklch(0.46 0.15 155);
+  transition: transform 160ms var(--ease);
+}
+
+.real-card:hover .real-card-title svg {
+  transform: translateX(3px);
+}
+
+.real-card-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: oklch(0.965 0.015 245);
+  border: 1px solid var(--line);
+}
+
+.real-card-component {
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.real-card-metric strong {
+  color: var(--ink);
+  font: 750 13.5px/1.45 var(--mono);
+  word-break: break-word;
+}
+
+.real-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.real-card-condition {
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.model-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.model-meta-row .model-name {
+  margin-bottom: 0;
+}
+
+.model-name.is-real-name {
+  color: oklch(0.32 0.11 155);
+  font-weight: 750;
+}
+
+.real-model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid oklch(0.55 0.16 155 / 0.45);
+  border-radius: 999px;
+  color: oklch(0.32 0.14 155);
+  background: oklch(0.94 0.055 155);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.style-model-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.result-row.is-real-row {
+  background: oklch(0.985 0.015 155 / 0.65);
+}
+
+.result-row.is-real-row > th {
+  box-shadow: inset 3px 0 0 oklch(0.52 0.16 155);
+}
+
+.result-row.is-real-row:hover,
+.result-row.is-real-row:focus-within {
+  background: oklch(0.965 0.025 155 / 0.85);
+}
+
 .results-band {
   background: var(--page);
   border-bottom: 1px solid var(--line);
@@ -1945,6 +2133,12 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .real-models-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 680px) {
   .container {
     width: calc(100% - 32px);
@@ -2059,6 +2253,10 @@
 
   .results-table tbody tr:nth-child(odd) {
     border-right: 0;
+  }
+
+  .real-models-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .results-footer {

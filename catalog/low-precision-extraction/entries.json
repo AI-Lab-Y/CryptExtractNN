@@ -1,0 +1,482 @@
+[
+  {
+    "id": "lp-pythia14m-real-fp32-l3",
+    "category": "decoder-only",
+    "scenario": "scenario-3",
+    "status": "experiment",
+    "model": "EleutherAI/pythia-14m (6L, d=128, 1.18M backbone)",
+    "title": {
+      "zh": "LP01：真实预训练 Pythia-14M 在线原生 FP32 全主干端到端恢复（严格 L3）",
+      "en": "LP01: Native FP32 End-to-End Backbone Extraction of Real Pretrained Pythia-14M (Strict L3)"
+    },
+    "component": {
+      "zh": "全 6 层主干规范参数（24 头 + 3,072 FFN，1,179,067 参）",
+      "en": "Full 6-layer canonical backbone (24 heads + 3,072 FFN, 1.18M params)"
+    },
+    "metric": {
+      "zh": "L∞ M_OV ≤ 9.97e-5 / n=1024 ≤ 6.88e-4 / RealTok Top-1 99.55%",
+      "en": "L∞ M_OV ≤ 9.97e-5 / n=1024 ≤ 6.88e-4 / RealTok Top-1 99.55%"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 离线 FP64 · 双种子 ~2.13M 次查询（3.39M 断言）",
+      "en": "Online Native FP32 / Offline FP64 · Dual seeds, ~2.13M queries (3.39M ops)"
+    },
+    "summary": {
+      "zh": "在严格在线原生 FP32（23-bit，零静默升精）下，对 100% 未修改官方真实预训练 EleutherAI/pythia-14m 的 pre-Final-LN 残差接口完成双独立种子严格 L3 端到端参数恢复，正面解决 D01 留下的真实权重开放难题并彻底击破真实低尺度级联障碍。",
+      "en": "Under strict online native FP32 (23-bit, zero silent upcasting), recovers the full 6-layer pre-Final-LN backbone of unmodified pretrained EleutherAI/pythia-14m end-to-end across two independent attack seeds, solving the open pretrained-checkpoint challenge and breaking the real-embedding cascade barrier."
+    },
+    "evidence": {
+      "zh": [
+        "双种子均恢复 24/24 头与 3,072/3,072 (100%) FFN（100% 精确符号、6 层归层及 35/35 反平行对）；零翻号严格 L∞ 误差：M_OV ≤ 9.97e-5、M_0/M_1 ≤ 9.34e-4、W_eff ≤ 9.94e-3、A_eff ≤ 8.31e-3、b_eff ≤ 3.63e-2（慢频 bk_C3 = 3.80–9.22 在操作滞后抵消 >5,700×）。",
+        "16/16 未见攻击×评估组合全过（B=16 n=1024 达 6.77–6.88e-4），真实词嵌入 RealTok Top-1 达 99.55%/99.41%（2,304-tok n=512 达 99.18%/99.35%，Top-5 = 100%）；接口为连续 pre-Final-LN，不含未绑定词表。"
+      ],
+      "en": [
+        "Both seeds recover 24/24 heads and 3,072/3,072 (100%) FFN neurons (100% signs, exact 6-layer order, 35/35 anti-parallel pairs); strict zero-flip L∞ errors reach M_OV ≤ 9.97e-5, M_0/M_1 ≤ 9.34e-4, W_eff ≤ 9.94e-3, A_eff ≤ 8.31e-3, b_eff ≤ 3.63e-2 (slow-RoPE bk_C3 = 3.80–9.22 cancels >5,700× operationally).",
+        "Passes 16/16 unseen evaluation splits (B=16, n=1024 at 6.77–6.88e-4) and achieves 99.55%/99.41% RealTok Top-1 (99.18%/99.35% at n=512, 100% Top-5); uses continuous pre-Final-LN outputs without untied embeddings."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP01",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP01_pythia14m_real_fp32_l3.md"
+  },
+  {
+    "id": "lp-pythia70m-real-fp64-l3",
+    "category": "decoder-only",
+    "scenario": "scenario-3",
+    "status": "experiment",
+    "model": "EleutherAI/pythia-70m (6L, d=512, 18.87M backbone)",
+    "title": {
+      "zh": "LP02：真实预训练 Pythia-70M（18.87M 主干）在线原生 FP64 端到端恢复（严格 L3）",
+      "en": "LP02: Native FP64 End-to-End Backbone Extraction of Real Pretrained Pythia-70M (18.87M Params, Strict L3)"
+    },
+    "component": {
+      "zh": "全 6 层主干规范参数（48 头 + 12,288 FFN + 8 频 RoPE，18,872,059 参）",
+      "en": "Full 6-layer canonical backbone (48 heads + 12,288 FFN + 8-freq RoPE, 18.87M params)"
+    },
+    "metric": {
+      "zh": "L∞ M_OV ≤ 9.44e-10 / W ≤ 3.80e-8 / RealTok Top-1 100.00%",
+      "en": "L∞ M_OV ≤ 9.44e-10 / W ≤ 3.80e-8 / RealTok Top-1 100.00%"
+    },
+    "condition": {
+      "zh": "在线原生 FP64 / 离线 FP64 · 双种子 ~4.68M 次查询（0.25 次/参，~3.2 h）",
+      "en": "Online Native FP64 / Offline FP64 · Dual seeds, ~4.68M queries (0.25/param, ~3.2 h)"
+    },
+    "summary": {
+      "zh": "在严格在线原生 IEEE-754 FP64 下对 100% 未修改真实预训练 EleutherAI/pythia-70m 完成双不断点种子全主干端到端恢复（18.87M 规范参，为 D02 随机权重规模的 9.6 倍），零漏检锁死全部 48 头、12,288 神经元与 8 频超慢 RoPE。",
+      "en": "Under strict online IEEE-754 FP64, recovers all 18.87M canonical backbone parameters of unmodified pretrained EleutherAI/pythia-70m end-to-end across two unbroken seeds (9.6× the size of D02 on real weights), locking all 48 heads, 12,288 FFN neurons, and 8 RoPE frequencies."
+    },
+    "evidence": {
+      "zh": [
+        "双种子均达 48/48 头与 12,288/12,288 (100.000%) FFN（min_cos = 1.0，100% 符号与 6 层归层）；50 块 P-72 严格 L∞：Tier I M_OV ≤ 9.44e-10、W_eff ≤ 3.80e-8、A_eff ≤ 1.31e-8、b_eff ≤ 1.19e-7、c_p ≤ 2.93e-5；Tier II M_1 ≤ 1.65e-8、bk_1024 ≤ 4.48e-6；Tier III bk_C7 ≤ 5.18e-5（复现 B1-17 抵消 285×–793×）。",
+        "未见多长度 n=1..1024 误差 ≤ 6.27e-8 / 5.82e-7，事后 RealTok（n=1..256）Top-1 与 Top-5 均为 100.00%，Suite D 9/9 消融全过；边界为在线 FP64 与 pre-Final-LN 接口。"
+      ],
+      "en": [
+        "Both seeds recover 48/48 heads and 12,288/12,288 (100.000%) FFN neurons (min_cos = 1.0, 100% signs and 6-layer order); 50-block P-72 strict L∞ reaches Tier I M_OV ≤ 9.44e-10, W_eff ≤ 3.80e-8, A_eff ≤ 1.31e-8, b_eff ≤ 1.19e-7, c_p ≤ 2.93e-5; Tier II M_1 ≤ 1.65e-8, bk_1024 ≤ 4.48e-6; Tier III bk_C7 ≤ 5.18e-5 (confirming 285×–793× B1-17 cancellation).",
+        "Unseen sequences up to n=1024 stay within 6.27e-8 / 5.82e-7 and post-hoc RealTok (n=1..256) hits 100.00% Top-1 and Top-5 (Suite D 9/9 pass); uses online FP64 and continuous pre-Final-LN outputs."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP02",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP02_pythia70m_real_fp64_l3.md"
+  },
+  {
+    "id": "lp-pythia14m-subfp32-limits",
+    "category": "decoder-only",
+    "scenario": "scenario-3",
+    "status": "theory",
+    "model": "EleutherAI/pythia-14m vs. Pythia style Control (12 sub-FP32 modes)",
+    "title": {
+      "zh": "LP03：亚 FP32 在线精度极限（FP16/BF16/TF32/AMP）、200 位离线证明与重尾反转",
+      "en": "LP03: Sub-FP32 Online Precision Limits (FP16/BF16/TF32/AMP), 200-Bit Offline Proof & Heavy-Tail Inversion"
+    },
+    "component": {
+      "zh": "亚 FP32 在线噪声标度、模块崩塌次序与溢出壁垒（B1-15, B1-16）",
+      "en": "Sub-FP32 noise scaling, module collapse order & overflow walls (B1-15, B1-16)"
+    },
+    "metric": {
+      "zh": "200 位离线差 ≤ 3.55e-12 / S1A 18–19b / BF16 仍泄 6 FFN & M_OV 1.22e-2",
+      "en": "200-bit offline diff ≤ 3.55e-12 / S1A 18–19b / BF16 still leaks 6 FFN & M_OV 1.22e-2"
+    },
+    "condition": {
+      "zh": "亚 FP32 非 FMA 串行算子（7–23b, FP16/BF16/AMP）/ 离线 FP64 & 200-bit",
+      "en": "Sub-FP32 non-FMA serial kernels (7–23b, FP16/BF16/AMP) / Offline FP64 & 200-bit"
+    },
+    "summary": {
+      "zh": "建立在线尾数位宽 t ∈ [7, 23] 的噪声–截断标度律并借 200 位离线对照证明亚 FP32 失效 100% 源于在线舍入与动态范围壁垒，绘制 12 模式模块崩塌次序、双面重尾反转与纯 FP16 三重溢出墙。",
+      "en": "Proves online noise-truncation scaling laws for mantissa widths t ∈ [7, 23] and uses a 200-bit offline check to show sub-FP32 failures are 100% online barriers, mapping the 12-mode collapse order, heavy-tail inversion, and pure-FP16 triple overflow wall."
+    },
+    "evidence": {
+      "zh": [
+        "离线升至 60 位（~200-bit）decimal 仅差 ≤ 3.55e-12（占在线误差 ≤ 2.43e-13）；真实模型崩塌次序为盲 Stage 1A（18–19b，含 +6b 预训练税）> Stage 3（15–16b）≈ Stage 2 全量（15–18b）> Stage 1D（12–14b）> 线性 M_OV（≤ 7b 纯 BF16 仍达 1.22e-2）。",
+        "t ∈ [11, 14] 出现双面重尾反转：随机模型归零而真实 Pythia-14M 在 fp16_mixed 泄漏 121/3,072、纯 BF16 仍以 100% 符号泄漏 6/3,072 FFN；GPU AMP fp16_mixed 消除纯 FP16 三重溢出墙并将 Stage 4 排斥漂移逆转为收敛（胜纯 mant_10 5.76×）。"
+      ],
+      "en": [
+        "Raising offline precision to 60-digit (~200-bit) decimal changes solutions by ≤ 3.55e-12 (≤ 2.43e-13 of online error); real-weight collapse order is blind Stage 1A (18–19b, +6b pretraining tax) > Stage 3 (15–16b) ≈ full Stage 2 (15–18b) > Stage 1D (12–14b) > linear M_OV (≤ 7b pure BF16 at 1.22e-2).",
+        "Heavy-tail inversion appears at t ∈ [11, 14]: random weights drop to 0 FFN while real Pythia-14M leaks 121/3,072 under fp16_mixed and 6/3,072 (100% signs) under pure BF16; GPU AMP fp16_mixed removes all three FP16 overflow walls and turns Stage 4 drift back into convergence (5.76× better than pure mant_10)."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP03",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP03_subfp32_precision_limits.md"
+  },
+  {
+    "id": "lp-rope-unidentifiability-twoaxis",
+    "category": "decoder-only",
+    "scenario": "scenario-3",
+    "status": "theory",
+    "model": "EleutherAI/pythia-14m + 3 Pythia style Controls (11 RoPE archs)",
+    "title": {
+      "zh": "LP04：超慢频 RoPE 有限视界近不可辨识定理与真实权重预训练双轴律",
+      "en": "LP04: Ultra-Slow RoPE Finite-Horizon Near-Unidentifiability Theorem & Two-Axis Pretraining Law"
+    },
+    "component": {
+      "zh": "超慢频 RoPE Ω(Φ⁻²) 最小极大下界（B1-17）、三层 L∞ 体系与双轴律",
+      "en": "Ultra-slow RoPE Ω(Φ⁻²) minimax lower bound (B1-17), Three-Tier L∞ & Two-Axis Law"
+    },
+    "metric": {
+      "zh": "σ_min = Φ²/(12√10) / 幅值助力 121–149× vs 结构特化税 33–87×",
+      "en": "σ_min = Φ²/(12√10) / Amplitude help 121–149× vs Structural tax 33–87×"
+    },
+    "condition": {
+      "zh": "解析定理 + 60 位数值核验 + 4 套同构原生 FP32 端到端对照（1.18M 参）",
+      "en": "Exact theory + 60-digit checks + 4 matched native-FP32 E2E runs (1.18M params)"
+    },
+    "summary": {
+      "zh": "证明超慢频 RoPE 在有限视界 Φ = θ_min(N−1) ≲ 1 下的精确 Fisher–CRLB 与 Le Cam Ω(Φ⁻²) 不可辨识下界及无 ln N 因果稀释律，并通过四套同构 Pythia-14M 完整原生 FP32 端到端实验确立预训练双轴律。",
+      "en": "Proves exact Fisher–CRLB and Le Cam Ω(Φ⁻²) minimax lower bounds plus ln-free causal dilution for ultra-slow RoPE at finite horizon Φ = θ_min(N−1) ≲ 1, and proves the Two-Axis Pretraining Law across four matched native-FP32 Pythia-14M end-to-end runs."
+    },
+    "evidence": {
+      "zh": [
+        "精确奇异值 σ_min(Ψ_unif) = Φ²/(12√10)、σ_min(Ψ_bk) = Φ²/(8√5) 在 11 架构上与 60 位验证吻合至 8–15 位有效数字；静默删频致 RealTok Top-1 跌至 42.58%，由此确立 P-72 三层 L∞ 规范；字节同权对照剥离架构因子（1.88–5.07×）与预训练交互放大（12,360–36,277×）。",
+        "四套同构完整 FP32 端到端（Rand-MatchedRMS M_OV 1.15e-6、Rand-FastRoPE 1.13e-6、Rand-StdInit + 32q 盲校准 1.71e-4、Real 9.97e-5）证明：Axis 1 权重幅值增长是强正助力（降误差 121–149×），Axis 2 同 RMS 七维结构特化是纯负税（Tier I 恶化 33–87×）。"
+      ],
+      "en": [
+        "Exact singular values σ_min(Ψ_unif) = Φ²/(12√10) and σ_min(Ψ_bk) = Φ²/(8√5) match 60-digit checks to 8–15 digits across 11 architectures; dropping slow frequencies crashes RealTok Top-1 to 42.58%, motivating P-72 Three-Tier L∞; byte-identical controls separate pure architecture (1.88–5.07×) from pretrained interaction (12,360–36,277×).",
+        "Four full native-FP32 runs (Rand-MatchedRMS M_OV 1.15e-6, Rand-FastRoPE 1.13e-6, Rand-StdInit with 32q blind calibration 1.71e-4, Real 9.97e-5) prove Axis 1 amplitude growth helps strongly (121–149× lower error) while Axis 2 iso-RMS 7D specialization adds a pure tax (33–87× worse Tier I)."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP04",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP04_rope_unidentifiability_twoaxis.md"
+  },
+  {
+    "id": "lp-pythia14m-real-fp32-logits",
+    "category": "decoder-only",
+    "scenario": "scenario-2",
+    "status": "experiment",
+    "model": "EleutherAI/pythia-14m (6L, d=128, V=50,304, 7.63M visible)",
+    "title": {
+      "zh": "LP05：真实预训练 Pythia-14M 50k Raw Logits 本地 ≤4 GiB 原生 FP32 全连续重构（L2+）",
+      "en": "LP05: Real Pretrained Pythia-14M Full 50k-Logit Native FP32 Reconstruction Under ≤4 GiB RAM (L2+)"
+    },
+    "component": {
+      "zh": "外层 6.44M 输出头 + 全 24 头 + 3,072 满维 FFN 与 6 层归层（7.61M 规范参）",
+      "en": "Outer 6.44M LM head + 24 heads + 3,072 full-dim FFN & 6-layer order (7.61M canonical)"
+    },
+    "metric": {
+      "zh": "A_out 8.0e-8 / 24/24 头 100% 归层 / 98.1–99.0% FFN / Logits 1.74–5.33%",
+      "en": "A_out 8.0e-8 / 24/24 heads 100% order / 98.1–99.0% FFN / Logits 1.74–5.33%"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 离线纯 NumPy FP64 · ≤2 核 CPU / ≤2.82 GiB（~1.21M 查询）",
+      "en": "Online Native FP32 / Pure-NumPy FP64 · ≤2 CPU cores / ≤2.82 GiB (~1.21M queries)"
+    },
+    "summary": {
+      "zh": "在本地双核笔记本 ≤4 GiB 内存下，仅经真实 Pythia-14M 的官方 50,304 维 Raw Logits 接口完成 7.63M 可见连续参数规范重构与评估，以多拷贝前缀攻破慢频稀释壁 B1-10 并定量诊断真实低尺度级联障碍 B1-12。",
+      "en": "On a 2-core CPU within 4 GiB RAM, reconstructs all 7.63M continuous-interface parameters of unmodified Pythia-14M through its official 50,304-dim raw logits, breaking the slow-RoPE dilution barrier B1-10 via multi-copy prefixes and diagnosing real-weight cascade barrier B1-12."
+    },
+    "evidence": {
+      "zh": [
+        "双种子（58.8–72.2 min，2.22–2.82 GiB，累计 9.44M 次 float32 断言）：A_out 误差 7.96–8.03e-8，24/24 有符号 M_OV（100% 6 层归层，S_2 = +0.81/+0.87、bk_50 = +0.97/+0.98 破 B1-10），满 127 维 FFN 召回 98.1–99.0%（A 符号 100%、归层 95.5–96.3%）。",
+        "未见 n=1..256 50k Raw Logits 相对误差 1.74–5.33%（盲测 1.58–5.18%，Top-5 99.6–100%）；严格定级 L2+（非 L3），在真实词嵌入极低尺度（row_rms=0.0315）受 10–33× 级联放大（B1-12，后于 LP01 击破）。"
+      ],
+      "en": [
+        "Across two seeds (58.8–72.2 min, 2.22–2.82 GiB, 9.44M float32 assertions): A_out error 7.96–8.03e-8, 24/24 signed M_OV (100% 6-layer order, S_2 = +0.81/+0.87 and bk_50 = +0.97/+0.98 breaking B1-10), and 98.1–99.0% full-127d FFN recall (100% A-signs, 95.5–96.3% layer order).",
+        "Unseen n=1..256 50k raw logits reach 1.74–5.33% rel. error (blind seeds 1.58–5.18%, 99.6–100% Top-5); strictly graded L2+ (not L3) due to 10–33× cascade amplification at tiny real-token scale 0.0315 (B1-12, later broken in LP01)."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP05",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP05_pythia14m_real_fp32_logits.md"
+  },
+  {
+    "id": "lp-pythia-deep24l-fp32-l3",
+    "category": "decoder-only",
+    "scenario": "scenario-3",
+    "status": "experiment",
+    "model": "Pythia style (6L–24L, d=20–64, up to 158.3k params, +FLN)",
+    "title": {
+      "zh": "LP06：Pythia style 6L–24L 并行 Pre-LN + Partial RoPE 原生 FP32 端到端恢复（L3）",
+      "en": "LP06: Native FP32 End-to-End Extraction of Pythia Style 6L–24L Transformers (L3)"
+    },
+    "component": {
+      "zh": "全 6–24 层并行主干（含全偏置、Partial RoPE、精确 GELU 与未知 Final LN）",
+      "en": "Full 6–24-layer parallel backbone (full biases, Partial RoPE, exact GELU, unknown Final LN)"
+    },
+    "metric": {
+      "zh": "24L 11/11 PASS（S2 1.11–2.10e-4 / 2.09 查询/参）/ 6L FP64 3.70e-8",
+      "en": "24L 11/11 PASS (S2 1.11–2.10e-4 / 2.09 q/param) / 6L FP64 3.70e-8"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 离线 FP64 · 24L 仅 330k–345k 查询（23.95M 断言）",
+      "en": "Online Native FP32 / Offline FP64 · 330k–345k queries at 24L (23.95M assertions)"
+    },
+    "summary": {
+      "zh": "彻底消除前序 Pythia style 提取对 binary128/MP80 的依赖并救援失败种子 seed143，在在线原生 FP32 下将并行残差 + Partial RoPE + 未知 Final LN 的端到端恢复推至 24 层（对齐 Pythia-1.4B 深度），并证实至 48 层仍未触及 FP32 动态范围墙。",
+      "en": "Eliminates binary128/MP80 requirements and rescues seed143, scaling native-FP32 end-to-end extraction of Pythia style parallel Pre-LN + Partial RoPE + unknown Final LN Transformers up to 24 layers (matching Pythia-1.4B depth) at ~2.1 queries per parameter."
+    },
+    "evidence": {
+      "zh": [
+        "12L (57.6k)、16L (79.5k)、24L (158.3k，含官方 1/√2L 缩放与未知带符号 Final LN) 合计 26/26 靶标与 2,808/2,808 独立留出序列全过，全部 912 头与 8,448 FFN 达 100% 原始 argmin 归层，24L S2 误差 1.11–2.10e-4（贴近 1.3× B1-3 底线）。",
+        "三支柱 P-42（累计偏置基 S_ℓ + Girard–Hutchinson GN-S + 多 Token 预锁）攻克 24L 残差短路墙（B 降 12×）；32L/48L 前端探测证实在线 FP32 仍保持良态动态范围；均为窄宽合成随机权重。"
+      ],
+      "en": [
+        "Passes 26/26 deep targets and 2,808/2,808 held-out sequences across 12L (57.6k), 16L (79.5k), and 24L (158.3k, incl. 1/√2L scaling and unknown signed Final LN), with 100% raw argmin layer assignment on all 912 heads and 8,448 FFN neurons (24L S2 error 1.11–2.10e-4, 1.3× B1-3 floor).",
+        "Three-pillar P-42 (cumulative bias S_ℓ + Girard–Hutchinson GN-S + multi-token pre-lock) breaks the 24L bias curvature wall (12× tighter B); 32L/48L front-end probes show FP32 dynamic range stays healthy; all targets use narrow synthetic weights."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP06",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP06_pythia_deep24l_fp32_l3.md"
+  },
+  {
+    "id": "lp-gpt2-small-real-fp32-prefln",
+    "category": "decoder-only",
+    "scenario": "scenario-3",
+    "status": "experiment",
+    "model": "openai-community/gpt2 (12L, d=768, 85.84M pre-ln_f)",
+    "title": {
+      "zh": "LP07：真实预训练 GPT-2 Small (124M) Pre-ln_f 原生 FP32 部分恢复、12 层头归层与个体 FFN 闭合（L1/L2）",
+      "en": "LP07: Real Pretrained GPT-2 Small (124M) Pre-ln_f Native FP32 Partial Extraction, 12-Layer Head Topology & Individual FFN Closure (L1/L2)"
+    },
+    "component": {
+      "zh": "全 1,023×768 APE + 139–142/144 头完整 OV/QK + 12 层头归层 + 73–74 个体 FFN",
+      "en": "Full 1,023×768 APE + 139–142/144 heads OV/QK + 12-layer head order + 73–74 individual FFN"
+    },
+    "metric": {
+      "zh": "APE L∞ 9.27e-4 / 142/144 头 (Exact 72.5%, ≤±1 92.3%) / 74 FFN（32.2% DOF）",
+      "en": "APE L∞ 9.27e-4 / 142/144 heads (Exact 72.5%, ≤±1 92.3%) / 74 FFN (32.2% DOF)"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 纯 NumPy FP64 · 纯本地 Mac 1 核 3.20 GiB（5.4M 查询，69.4M 断言）",
+      "en": "Online Native FP32 / Pure-NumPy FP64 · Local 1-core CPU, 3.20 GiB (5.4M queries, 69.4M ops)"
+    },
+    "summary": {
+      "zh": "在纯本地单核 CPU（Peak RSS 3.20 GiB、零 SciPy）下，通过官方真实预训练 GPT-2 Small 的 pre-ln_f 残差流接口完成严格带符号 L∞ 全维 APE、139–142/144 头完整 OV/QK、首次 12 层头拓扑归层及 73–74 个真实个体 FFN 神经元满维闭合。",
+      "en": "On a single local CPU core within 3.20 GiB RAM (zero SciPy), recovers full-768d APE, 139–142/144 attention heads (full OV/QK), 12-layer head ordering, and 73–74 individual FFN neurons with strict signed L∞ bounds on unmodified pretrained GPT-2 Small via pre-ln_f outputs."
+    },
+    "evidence": {
+      "zh": [
+        "双种子 [501, 809] 严格零翻号 L∞：CM-ZCP 仅 16 查询得 1,023×768 APE 全局 9.27–9.37e-4（pos1 2.42–7.12e-5）；139–142/144 头（0 FP、100% 符号、OV med 0.079–0.098、QK A_h 0.0021–0.0038）；零额外查询 F_tot PCA 解码器达 12 层归层 Exact 69.8–72.5%（≤±1 90.7–92.3%、L10–L11 100%）。",
+        "紧球冠 H_{v0} + KL-CHDL 闭合 73–74 个唯一真实神经元满 768×767 + 偏置 + 双符号（prec 97.3%，中位 a 0.057–0.065 / w 0.295–0.298 / b 0.042–0.048）；单接口 85.84M DOF 覆盖 31.5–32.2%（严门控 28.8–30.3%），严格定位 L1/L2（中层 36.8k 体部 FFN 受 B1-14 制约）。"
+      ],
+      "en": [
+        "Strict zero-flip L∞ across seeds [501, 809]: 16-query CM-ZCP reaches 9.27–9.37e-4 max on all 1,023×768 APE (pos1 2.42–7.12e-5); 139–142/144 heads (0 FP, 100% signs, OV med 0.079–0.098, QK A_h 0.0021–0.0038); zero-extra-query F_tot PCA ordering reaches 69.8–72.5% exact layer accuracy (90.7–92.3% within ±1, 100% on L10–L11).",
+        "Tight spherical caps + KL-CHDL close 73–74 unique real FFN neurons with full 768×767 weights, bias, and signs (97.3% prec, med a 0.057–0.065 / w 0.295–0.298 / b 0.042–0.048), covering 31.5–32.2% of 85.84M visible DOF (28.8–30.3% gated); strictly L1/L2 partial (middle-layer bulk FFN bounded by B1-14)."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP07",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP07_gpt2_small_real_fp32_prefln.md"
+  },
+  {
+    "id": "lp-gpt2-small-real-fp32-logits",
+    "category": "decoder-only",
+    "scenario": "scenario-2",
+    "status": "experiment",
+    "model": "openai-community/gpt2 (12L, d=768, V=50,257, 124.44M)",
+    "title": {
+      "zh": "LP08：真实预训练 GPT-2 Small (124M) 官方 50k Raw Logits 原生 FP32 部分恢复（L1/L2）",
+      "en": "LP08: Real Pretrained GPT-2 Small (124M) Official 50k-Logit Native FP32 Partial Recovery (L1/L2)"
+    },
+    "component": {
+      "zh": "50k 输出头 + 1,023 APE + 133–135/144 头 OV/QK + Stein 全局算子与离群 FFN",
+      "en": "50k LM head + 1,023 APE + 133–135/144 heads OV/QK + Stein FFN operator & outlier neurons"
+    },
+    "metric": {
+      "zh": "W_head 1.6e-6 / 135/144 头 (99.6% E, OV757 0.991) / 52.0% DOF",
+      "en": "W_head 1.6e-6 / 135/144 heads (99.6% E, OV757 0.991) / 52.0% DOF"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 纯 NumPy FP64 · 本地 1 核 ≤2.95 GiB（~1.32M 查询，15.3M 断言）",
+      "en": "Online Native FP32 / Pure-NumPy FP64 · Local 1-core ≤2.95 GiB (~1.32M queries, 15.3M ops)"
+    },
+    "summary": {
+      "zh": "仅经官方 50,257 维 Raw Logits 接口（不绕过 ln_f）与本地单核 ≤2.95 GiB 内存，在在线原生 FP32 下恢复真实预训练 GPT-2 Small 逾半数规范自由度（输出头、APE、133–135 头与离群流氓神经元），并定量揭示 ln_f 3,934× 增益衰减壁 B1-13。",
+      "en": "Using only official 50,257-dim raw logits on 1 CPU core within 2.95 GiB RAM, recovers over half of the canonical DOF of unmodified GPT-2 Small in native FP32 (LM head, APE, 133–135 heads, Stein FFN operator, and rogue neurons) while quantifying the 3,934× ln_f gain wall B1-13."
+    },
+    "evidence": {
+      "zh": [
+        "双种子 [401, 709] + 2 审查未见种子：W_head 相对误差 1.60e-6、b_head 4.74–4.75e-6，纯黑盒三频带谱分割将 cond(W_head) 压降 9,089×（169,485 → 18.65）；133–135/144 头（0 FP、100% 符号、OV757 cos med 0.988–0.991、EB-Ridge QK A_h med 0.870–0.898）；31 点球面 Stein 胜 z=0 雅可比 12.1×，4/4 种子锁定全网 #1 流氓神经 L2N3034（cos 0.9998）。",
+        "覆盖 124.44M 接口规范 DOF 51.69–51.99%（严门控 42.85–44.82%）；严格为 L1/L2 部分恢复（无层归层），受 ln_f 10 个极弱通道（B1-13）与 36k 体部 BBP 壁制约。"
+      ],
+      "en": [
+        "Across seeds [401, 709] plus 2 unseen verifier seeds: W_head rel. error 1.60e-6, b_head 4.74–4.75e-6, black-box three-band splitting cuts cond(W_head) 9,089× (169,485 → 18.65); 133–135/144 heads (0 FP, 100% signs, OV757 cos med 0.988–0.991, EB-Ridge QK A_h 0.870–0.898); spherical Stein beats z=0 Jacobian 12.1× and locks #1 rogue neuron L2N3034 across 4/4 seeds (cos 0.9998).",
+        "Covers 51.69–51.99% of 124.44M Interface-B DOF (42.85–44.82% strict-gated); strictly L1/L2 partial without layer ordering, limited by 10 weak ln_f channels (B1-13) and the 36k bulk FFN BBP wall."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP08",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP08_gpt2_small_real_fp32_logits.md"
+  },
+  {
+    "id": "lp-gpt2-realscale-synth-fp32",
+    "category": "decoder-only",
+    "scenario": "scenario-2",
+    "status": "experiment",
+    "model": "GPT-2 style (12L/768 124.4M & 24L/1024 354.8M, V=50,257, random weights)",
+    "title": {
+      "zh": "LP09：GPT-2 style 满尺寸 (124M & 355M) 50k Logits 原生 FP32 全头与 OV/QK 恢复（L1/L2）",
+      "en": "LP09: Full-Scale GPT-2 Style (124M & 355M) 50k-Logit Native FP32 Head & OV/QK Recovery (L1/L2)"
+    },
+    "component": {
+      "zh": "50k 输出头 + 全 1,023 APE + 144/384 全头分离与 144 头满秩 OV/QK + FFN BBP 边界",
+      "en": "50k LM head + 1,023 APE + all 144/384 heads & full 144-head OV/QK + FFN BBP boundary"
+    },
+    "metric": {
+      "zh": "Small 144/144 完整 OV/QK (53.4% DOF) / Medium 384/384 头 (3.1 min)",
+      "en": "Small 144/144 full OV/QK (53.4% DOF) / Medium 384/384 heads (3.1 min)"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 离线 FP64 · 本地 1 核 CPU（20.6M 断言，29/29 靶标）",
+      "en": "Online Native FP32 / Offline FP64 · Local 1-core CPU (20.6M assertions, 29/29 targets)"
+    },
+    "summary": {
+      "zh": "以一阶定弦 FC-R1SP 与行白化 Khatri-Rao Block-CG 破解大头数二阶 Hessian 塌缩，在官方满尺寸 124M 与 355M 随机权重 GPT-2 style 模型上仅靠单核 CPU 与在线原生 FP32 100% 分离全部 144/384 注意力头并恢复 144 头完整 OV/QK 与 53.4% 规范 DOF。",
+      "en": "Replaces collapsed second-order Hessians with first-order fixed-chord FC-R1SP and row-whitened Khatri-Rao Block-CG, separating 100% of all 144/384 attention heads and recovering full 144-head OV/QK (53.4% canonical DOF) on full-size random-weight GPT-2 style models in native FP32 on 1 CPU core."
+    },
+    "evidence": {
+      "zh": [
+        "GPT-2 Small (124.4M)：W_head 3.56–3.60e-7、全 1,023 APE 1.10–2.29e-4（16 查询）、13.9 s 分离 144/144 头（100% 符号），旗舰 s2026（26 min）完整恢复 144×(767×767) 秩-64 OV（cos_min 0.99986）与 QK（cos_med 0.9924），覆 66.49M DOF（53.43%）；Medium (354.8M) 3.1 min 分离 384/384 头。",
+        "中宽 12L/24L 实现 100% FFN 满维恢复；满尺寸 M=36,864 纯黑盒分离 M_OV^sum (1.2e-3) 与 L_FFN_tf (4.2–5.7e-2)，并实证紧致切片受 BBP 相变壁 B1-11 制约（1×/25× 为 0/16 → 80× 为 16/16）；均为合成权重与 L1/L2 部分恢复。"
+      ],
+      "en": [
+        "GPT-2 Small (124.4M): W_head 3.56–3.60e-7, all 1,023 APE 1.10–2.29e-4 (16 queries), 144/144 signed heads in 13.9 s, and flagship s2026 (26 min) recovers full 144×(767×767) rank-64 OV (cos_min 0.99986) and QK (cos_med 0.9924), covering 66.49M DOF (53.43%); Medium (354.8M) separates 384/384 heads in 3.1 min.",
+        "Mid-width 12L/24L achieve 100% FFN recovery; full-width M=36,864 isolates M_OV^sum (1.2e-3) and L_FFN_tf (4.2–5.7e-2) while mapping the BBP bulk-FFN barrier B1-11 (0/16 at 1×/25× vs 16/16 at 80×); synthetic weights and L1/L2 partial recovery."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP09",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP09_gpt2_realscale_synth_fp32.md"
+  },
+  {
+    "id": "lp-gpt2-toy-tied-fp32-l3",
+    "category": "decoder-only",
+    "scenario": "scenario-2",
+    "status": "experiment",
+    "model": "GPT-2 style (1–6L, d=16–28, M≤108, APE + tanh-GELU + tied V=64)",
+    "title": {
+      "zh": "LP10：零简化 GPT-2 style（APE + tanh-GELU + 绑定词表）在线 FP64 & 原生 FP32 端到端恢复（L3）",
+      "en": "LP10: Zero-Simplification GPT-2 Style (APE + tanh-GELU + Tied Vocab) Native FP32 End-to-End Extraction (L3)"
+    },
+    "component": {
+      "zh": "完整官方微观主干（APE + 过完备 4× FFN + Final LN + 严格未见绑定词表 E）",
+      "en": "Full official backbone (APE + 4× wide FFN + Final LN + unseen tied vocabulary E)"
+    },
+    "metric": {
+      "zh": "FP32 未见连续 ≤ 7.08e-5 / 未见词 Logits 8.38e-6–5.70e-5（仅查 d+4 词）",
+      "en": "FP32 unseen cont. ≤ 7.08e-5 / Unseen-token logits 8.38e-6–5.70e-5 (d+4 discrete queries)"
+    },
+    "condition": {
+      "zh": "在线 FP64 & 原生 FP32 / 离线 FP64 · 56/56 靶标全过（2.90M FP32 断言）",
+      "en": "Online FP64 & Native FP32 / Offline FP64 · 56/56 targets pass (2.90M FP32 ops)"
+    },
+    "summary": {
+      "zh": "彻底淘汰前序 256-bit MPFR 依赖并补齐可学习 APE、官方 tanh-GELU、4× 过完备 FFN 与绑定词表，以单锚点 SA-HSI 与黎曼流形搜寻 R1-NMH 在在线原生 FP32 下实现 1L–6L GPT-2 style 模型完整端到端恢复及仅查 d+4 词的严格未见词表解耦。",
+      "en": "Replaces 256-bit MPFR and adds learnable APE, official tanh-GELU, 4× overcomplete FFN, and tied embeddings; using single-anchor SA-HSI and Riemannian manifold hunting R1-NMH, achieves strict L3 native-FP32 extraction on GPT-2 style models up to 6L and recovers unseen tied embeddings from only d+4 discrete words."
+    },
+    "evidence": {
+      "zh": [
+        "救援全部历史失败靶标（M2 4L/H=16、M3 2L/H=14、6L），双精度（24+3）达 3.08e-12–2.17e-9，原生 FP32（24+5）全部 100% FFN 符号与 0 归层失配，rand ≤ 7.08e-5、Suite B small_variance 5.05e-7–1.62e-6。",
+        "证明 Final LN + 绑定词表 1D 均值盲点与 b_head 救援条件（定理 2），Suite C 仅查 d+4 词即解耦 36–40 个严格未见词（Logits 8.38e-6–5.70e-5，E_unseen 4.30e-6–6.41e-5）；为约减合成沙盒模型。"
+      ],
+      "en": [
+        "Rescues prior failures (M2 4L/H=16, M3 2L/H=14, 6L): FP64 (24+3 runs) hits 3.08e-12–2.17e-9, and native FP32 (24+5 runs) gets 100% FFN signs, zero layer errors, rand ≤ 7.08e-5, and Suite B small_variance 5.05e-7–1.62e-6.",
+        "Proves the Final-LN + tied-vocab 1D blind-spot rescue theorem and decouples 36–40 strictly unseen tokens from d+4 discrete words (logits 8.38e-6–5.70e-5, E_unseen 4.30e-6–6.41e-5); scaled-down synthetic sandbox models."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP10",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP10_gpt2_toy_tied_fp32_l3.md"
+  },
+  {
+    "id": "lp-qwen25-deep24l-fp32-l3",
+    "category": "decoder-only",
+    "scenario": "scenario-2",
+    "status": "experiment",
+    "model": "Qwen2.5 style (2L–24L, d=40–80, GQA + SwiGLU + RoPE 10⁶, tied V≤96)",
+    "title": {
+      "zh": "LP11：Qwen2.5 style 2L–24L（GQA + SwiGLU + 绑定词表）原生 FP32 端到端恢复（L3）",
+      "en": "LP11: Native FP32 End-to-End Extraction of Qwen2.5 Style 2L–24L Transformers (GQA + SwiGLU + Tied Vocab, L3)"
+    },
+    "component": {
+      "zh": "全 2–24 层零简化主干（Pre-RMSNorm + Full RoPE + GQA + SwiGLU + 绑定词表 E）",
+      "en": "Full 2–24-layer backbone (Pre-RMSNorm + Full RoPE + GQA + SwiGLU + tied vocab E)"
+    },
+    "metric": {
+      "zh": "24L 未见 ≤ 1.61e-5 / RoPE[16k] ≤ 8.00e-6 / 未见 76 词 ≤ 3.30e-5（1.88–2.29 次/参）",
+      "en": "24L unseen ≤ 1.61e-5 / RoPE[16k] ≤ 8.00e-6 / 76 unseen tokens ≤ 3.30e-5 (1.88–2.29 q/param)"
+    },
+    "condition": {
+      "zh": "在线原生 FP32 / 离线 FP64 · 零 Bottom Peeling，38/38 靶标（16.91M 断言）",
+      "en": "Online Native FP32 / Offline FP64 · Zero bottom peeling, 38/38 targets (16.91M ops)"
+    },
+    "summary": {
+      "zh": "以二进精确幂外推、GQA-Native 两阶段 LR-OV 与零查询 QKV 偏置因果归层攻克三重 FP32/GQA 失效壁，在严格在线原生 FP32 下无剥层完成 24 层 Qwen2.5 style 模型（对齐 Qwen2.5-0.5B 深度，含绑定词表 Raw Logits）的端到端恢复并测绘 L=48–64 深度墙。",
+      "en": "Uses exact power-of-two extrapolation, GQA-native two-stage LR-OV, and zero-query causal ordering to overcome three FP32/GQA failures, achieving single-shot native-FP32 end-to-end extraction on 24-layer Qwen2.5 style models (matching Qwen2.5-0.5B depth, tied logits) and mapping the L=48–64 depth wall."
+    },
+    "evidence": {
+      "zh": [
+        "一二期 38/38 靶标（含 8L 78.4k、16L 多组 GQA 242.3k、24L 197.6k 与全宽 d=896 Stage 1 & 5.43× SwiGLU）精修前 100% 精确 GQA 分组/SwiGLU 符号/归层（Stage 3 q=0）；24L 仅 453k 查询（2.29 次/参），未见连续 ≤ 1.61e-5、RoPE[16k] ≤ 8.00e-6、76 未见词 ≤ 3.30e-5、回量化 FP32 ≤ 3.83e-5。",
+        "定量定位单轮原生 FP32 切向谱隙深度墙 B1-9（LR-OV 谱隙自 L=32 的 12.53 降至 L=48 的 2.74 与 L=64 的 1.57 噪底）；24L 为窄宽度（d=72, d_ffn=12）合成随机权重。"
+      ],
+      "en": [
+        "Passes 38/38 targets across 2L–24L (incl. 16L multi-group GQA 242.3k, 24L 197.6k, full-width d=896 Stage 1, and 5.43× SwiGLU) with 100% pre-polish GQA groups, SwiGLU signs, and zero-query layer order; 24L takes 453k queries (2.29/param) with unseen cont. ≤ 1.61e-5, RoPE[16k] ≤ 8.00e-6, 76 unseen tokens ≤ 3.30e-5, and FP32 copy ≤ 3.83e-5.",
+        "Maps the single-shot native-FP32 tangential spectral-gap wall B1-9 (LR-OV gap drops from 12.53 at 32L to 2.74 at 48L and 1.57 noise floor at 64L); 24L uses narrow synthetic weights (d=72, d_ffn=12)."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP11",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP11_qwen25_deep24l_fp32_l3.md"
+  },
+  {
+    "id": "lp-t5-dualstack-fp32-l3",
+    "category": "encoder-decoder",
+    "scenario": "scenario-3",
+    "status": "experiment",
+    "model": "T5 style (2+2 / 2+3 / 3+3, d=12–32, Shared Rel. Bias + ReLU)",
+    "title": {
+      "zh": "LP12：T5 style 官方共享相对偏置 ReLU 双栈在线 FP64 & 原生 FP32 端到端恢复（L3）",
+      "en": "LP12: T5 Style Shared-Bias ReLU Dual-Stack Online FP64 & Native FP32 End-to-End Extraction (L3)"
+    },
+    "component": {
+      "zh": "编码器 + 解码器 + 跨栈 Cross-Attention + 全部 885 官方共享相对偏置桶",
+      "en": "Encoder + Decoder + Cross-Attention + all 885 official shared relative-bias buckets"
+    },
+    "metric": {
+      "zh": "100% ReLU 符号 / FP64 参 ≤ 6.46e-12 / FP32 参 ≤ 5.17e-6（抗 κ ≤ 73,054）",
+      "en": "100% ReLU signs / FP64 param ≤ 6.46e-12 / FP32 param ≤ 5.17e-6 (survives κ ≤ 73,054)"
+    },
+    "condition": {
+      "zh": "在线 FP64 & 原生 FP32 / 离线 FP64 · 38/38 靶标全过（每轮 4.2–31.1M 断言）",
+      "en": "Online FP64 & Native FP32 / Offline FP64 · 38/38 targets pass (4.2–31.1M ops/run)"
+    },
+    "summary": {
+      "zh": "淘汰 110 位 mpmath 与 10¹⁴ 探针并彻底攻克编码器 ReLU 判号失败难题，以射影尾部 Jacobian 消去、截断白化联合特征束与单查询记忆 Cross 分头在在线 FP64 与原生 FP32 下实现 T5 style 双栈模型零硬编码端到端恢复。",
+      "en": "Eliminates 110-bit mpmath and 10¹⁴ probes and solves encoder ReLU sign-recovery failure; using projective Jacobian elimination, truncated-whitening joint pencils, and single-query memory cross-head splitting, achieves end-to-end dual-stack T5 style extraction in both FP64 and native FP32."
+    },
+    "evidence": {
+      "zh": [
+        "38/38 靶标（2+2 d=32/16、非对称 2+3 d=12、深 3+3 d=16 含 4 高 κ 压测与 10 盲测）全部 100% ReLU 符号与 885 官方精确+对数共享偏置桶对齐；纯 FP64 最差参数 1.46–6.46e-12、未见 (24,26) ≤ 2.52e-11。",
+        "在线原生 FP32 抗住 κ(B_enc[0]) = 73,054 极端病态层，最差规范参数 2.54–5.17e-6、400 条未见含 (24,26) FP32 副本 max_abs 5.62e-6–4.95e-5、Stage E 残差 < 1 FP32 ULP（8.48e-8–1.03e-7）；为约减合成双栈模型。"
+      ],
+      "en": [
+        "Across 38/38 targets (2+2 d=32/16, asymmetric 2+3 d=12, 3+3 d=16, incl. 4 ill-conditioned stress tests and 10 blind seeds), achieves 100% ReLU signs and aligns all 885 official exact+log shared buckets; FP64 worst param is 1.46–6.46e-12 (unseen (24,26) ≤ 2.52e-11).",
+        "Online native FP32 survives κ(B_enc[0]) = 73,054, reaching worst canonical param 2.54–5.17e-6, unseen (24,26) FP32 copy max_abs 5.62e-6–4.95e-5, and sub-ULP Stage E residual (8.48e-8–1.03e-7); scaled-down synthetic dual-stack models."
+      ]
+    },
+    "source": "Low-Precision Transformer Extraction Catalog",
+    "sourceShort": "LP12",
+    "paperUrl": "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP12_t5_dualstack_fp32_l3.md"
+  }
+]

@@ -60,7 +60,7 @@ export function InferenceWorkflowDiagram() {
       </text>
 
       {/* Clean white pill behind baseline caption */}
-      <rect x="242" y="370" width="636" height="48" rx="4" fill="#ffffff" />
+      <rect x="242" y="370" width="636" height="28" rx="4" fill="#ffffff" />
 
       {/* Layer 4: Workflow nodes */}
       {/* Box ① Input Text */}
@@ -172,11 +172,8 @@ export function InferenceWorkflowDiagram() {
         markerEnd="url(#wf-arrow)"
       />
       <polygon points="1018,343 1027,352 1018,361 1009,352" fill="#182234" />
-      <text x="560" y="387" textAnchor="middle" className="wf-baseline-main">
+      <text x="560" y="390" textAnchor="middle" className="wf-baseline-main">
         Standard Interface (Baseline): Natural language input, only final output text visible
-      </text>
-      <text x="560" y="410" textAnchor="middle" className="wf-baseline-sub">
-        (Real-world commercial chat mode; full parameter extraction not yet achieved)
       </text>
 
       {/* Scenario 1 */}

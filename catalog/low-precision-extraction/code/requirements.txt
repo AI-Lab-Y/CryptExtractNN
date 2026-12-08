@@ -1,0 +1,12 @@
+# Core dependency for all packages (and the sole dependency for pure-NumPy packages:
+# shared_tools, LP05, LP06, LP07, LP08, and the post-hoc L_inf evaluator of LP02)
+numpy>=1.24
+
+# Optional: required only by synthetic-benchmark packages that use scipy.optimize / scipy.linalg
+# (LP09, LP10, LP11, LP12)
+scipy>=1.11
+
+# Optional: required only by GPU-accelerated offline solvers and sub-FP32 kernel suites
+# (LP01, LP02, LP03, LP04)
+# torch>=2.1
+# triton>=2.1   # Linux + CUDA GPU only, for LP03 non-FMA serial sub-FP32 kernels

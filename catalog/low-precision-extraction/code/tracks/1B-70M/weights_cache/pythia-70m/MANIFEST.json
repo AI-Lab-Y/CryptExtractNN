@@ -1,0 +1,99 @@
+{
+  "model_id": "EleutherAI/pythia-70m",
+  "commit_sha": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+  "source_urls": {
+    "config.json": "https://huggingface.co/EleutherAI/pythia-70m/resolve/a39f36b100fe8a5377810d56c3f4789b9c53ac42/config.json",
+    "model.safetensors": "https://huggingface.co/EleutherAI/pythia-70m/resolve/a39f36b100fe8a5377810d56c3f4789b9c53ac42/model.safetensors"
+  },
+  "files": {
+    "config.json": {
+      "bytes": 567,
+      "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+    },
+    "model.safetensors": {
+      "bytes": 166029852,
+      "sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "stored_learnable_dtype": "F16",
+      "online_inference_dtype": "IEEE-754 float64 (exact lossless upcast from stored F16 learnable weights at load time; all online forward arithmetic strictly IEEE-754 FP64)",
+      "total_tensors": 94,
+      "learnable_tensors": 76,
+      "learnable_params": 70426624,
+      "buffer_tensors": 18,
+      "buffer_elements": 25165878,
+      "sample_buffers": {
+        "gpt_neox.layers.0.attention.masked_bias": {
+          "dtype": "F16",
+          "shape": []
+        },
+        "gpt_neox.layers.0.attention.rotary_emb.inv_freq": {
+          "dtype": "F16",
+          "shape": [
+            8
+          ]
+        },
+        "gpt_neox.layers.1.attention.masked_bias": {
+          "dtype": "F16",
+          "shape": []
+        },
+        "gpt_neox.layers.1.attention.rotary_emb.inv_freq": {
+          "dtype": "F16",
+          "shape": [
+            8
+          ]
+        },
+        "gpt_neox.layers.2.attention.masked_bias": {
+          "dtype": "F16",
+          "shape": []
+        },
+        "gpt_neox.layers.2.attention.rotary_emb.inv_freq": {
+          "dtype": "F16",
+          "shape": [
+            8
+          ]
+        }
+      }
+    }
+  },
+  "backbone_pre_fln_accounting": {
+    "raw_backbone_params": 18914304,
+    "canonical_backbone_params": 18872059,
+    "excluded_embed_in_params": 25755648,
+    "excluded_final_ln_params": 1024,
+    "excluded_embed_out_params": 25755648
+  },
+  "architecture": {
+    "model_type": "gpt_neox",
+    "architectures": [
+      "GPTNeoXForCausalLM"
+    ],
+    "num_hidden_layers": 6,
+    "hidden_size": 512,
+    "num_attention_heads": 8,
+    "head_size": 64,
+    "total_heads": 48,
+    "intermediate_size": 2048,
+    "total_ffn_units": 12288,
+    "rotary_pct": 0.25,
+    "rotary_ndims": 16,
+    "rotary_pairs": 8,
+    "rotary_emb_base": 10000.0,
+    "rotary_angles": [
+      1.0,
+      0.31622776601683794,
+      0.1,
+      0.03162277660168379,
+      0.01,
+      0.0031622776601683794,
+      0.001,
+      0.00031622776601683794
+    ],
+    "static_head_dim": 48,
+    "layer_norm_eps": 1e-05,
+    "hidden_act": "gelu",
+    "use_parallel_residual": true,
+    "attention_bias": true,
+    "tie_word_embeddings": false,
+    "vocab_size": 50304,
+    "max_position_embeddings": 2048
+  }
+}

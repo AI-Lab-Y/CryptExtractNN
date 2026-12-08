@@ -13,6 +13,7 @@ import {
   Menu,
   RotateCcw,
   Search,
+  ShieldCheck,
   X,
 } from 'lucide-react'
 import { siteConfig } from './config'
@@ -43,6 +44,7 @@ const copy = {
     brandTag: 'NEURAL CRYPTANALYSIS',
     teamBadge: '清华大学杨振宁高等研究院密码团队',
     workflowNav: '推理流程与场景',
+    realModelsNav: '真实模型',
     results: '研究结果',
     method: '提取方法',
     verification: '验证规范',
@@ -62,15 +64,21 @@ const copy = {
     evidence: '证据归档',
     workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
     workflowTitle: '大模型通用推理流程与威胁场景',
+    realModelsLabel: 'REAL PRETRAINED MODELS',
+    realModelsTitle: '真实模型提取结果',
+    realModelsIntro:
+      '以下条目均针对公开真实预训练开源权重（Gemma-3-270M、BERT-Tiny、Pythia-14M / 70M、GPT-2 Small）实测完成，点击任意卡片可查看完整实验边界与验证证据。',
+    realModelBadge: '真实模型',
+    styleModelBadge: '架构风格',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: '提取结果',
     all: '全部',
     allScenarios: '全部场景',
     category: '架构类别',
     scenario: '威胁场景',
-    search: '搜索模型、类别、场景、指标或攻击目标…',
+    search: '搜索研究对象、类别、场景、指标或攻击目标…',
     searchLabel: '搜索结果',
-    target: '研究目标',
+    target: '研究对象',
     component: '攻击目标',
     metric: '核心结果',
     condition: '实验条件 / 成本',
@@ -160,6 +168,7 @@ const copy = {
     brandTag: 'NEURAL CRYPTANALYSIS',
     teamBadge: 'Cryptography Group, C. N. Yang IAS, Tsinghua University',
     workflowNav: 'Workflow & Scenarios',
+    realModelsNav: 'Real Models',
     results: 'Results',
     method: 'Methodology',
     verification: 'Verification',
@@ -179,15 +188,21 @@ const copy = {
     evidence: 'Evidence archive',
     workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
     workflowTitle: 'General LLM Inference Workflow & Threat Scenarios',
+    realModelsLabel: 'REAL PRETRAINED MODELS',
+    realModelsTitle: 'Real Model Extraction Results',
+    realModelsIntro:
+      'Evaluated directly on unmodified pretrained open-weight checkpoints (Gemma-3-270M, BERT-Tiny, Pythia-14M / 70M, and GPT-2 Small). Click any card for full verification bounds.',
+    realModelBadge: 'Real Model',
+    styleModelBadge: 'Arch. Style',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: 'Extraction results',
     all: 'All',
     allScenarios: 'All scenarios',
     category: 'Architecture',
     scenario: 'Scenario',
-    search: 'Search models, categories, scenarios, metrics, or attack targets…',
+    search: 'Search target models, categories, scenarios, metrics, or attack targets…',
     searchLabel: 'Search results',
-    target: 'Research target',
+    target: 'Target model',
     component: 'Attack target',
     metric: 'Headline result',
     condition: 'Conditions / cost',
@@ -379,6 +394,11 @@ function App() {
     toastTimer.current = window.setTimeout(() => setToast(''), 2600)
   }
 
+  const realModelResults = useMemo(
+    () => extractionResults.filter((result) => result.isRealModel),
+    [],
+  )
+
   const filteredResults = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase()
     const matched = extractionResults.filter((result) => {
@@ -390,19 +410,21 @@ function App() {
         categoryMeta[result.category].label[lang],
         scenarioMeta[result.scenario].label[lang],
         scenarioMeta[result.scenario].subtitle[lang],
+        result.isRealModel ? `${t.realModelBadge} real model 真实模型` : `${t.styleModelBadge} style`,
         result.model,
         result.title[lang],
         result.component[lang],
         result.metric[lang],
         result.condition[lang],
         result.source,
+        result.sourceShort,
       ]
         .join(' ')
         .toLocaleLowerCase()
       return haystack.includes(needle)
     })
     return matched.sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
-  }, [category, lang, query, scenario])
+  }, [category, lang, query, scenario, t.realModelBadge, t.styleModelBadge])
 
   const totalPages = Math.max(1, Math.ceil(filteredResults.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
@@ -492,6 +514,9 @@ function App() {
             <a href="#scenarios" onClick={() => setMenuOpen(false)}>
               {t.workflowNav}
             </a>
+            <a href="#real-models" onClick={() => setMenuOpen(false)}>
+              {t.realModelsNav}
+            </a>
             <a href="#results" onClick={() => setMenuOpen(false)}>
               {t.results}
             </a>
@@ -565,6 +590,88 @@ function App() {
               ) : (
                 <InferenceWorkflowDiagram />
               )}
+            </div>
+          </div>
+        </section>
+
+        <section className="section real-models-section" id="real-models" aria-labelledby="real-models-title">
+          <div className="container">
+            <div className="section-heading heading-split">
+              <div>
+                <span className="section-label real-models-label">{t.realModelsLabel}</span>
+                <h2 id="real-models-title">{t.realModelsTitle}</h2>
+                <p>{t.realModelsIntro}</p>
+              </div>
+              <div className="index-stamp real-stamp" aria-label={`${realModelResults.length} ${t.records}`}>
+                <ShieldCheck size={20} aria-hidden="true" />
+                <strong>{String(realModelResults.length).padStart(2, '0')}</strong>
+                <span>{t.records}</span>
+              </div>
+            </div>
+
+            <div className="real-models-grid">
+              {realModelResults.map((result) => (
+                <article
+                  key={result.id}
+                  className={`real-card tone-${result.category}`}
+                  onClick={() => setSelected(result)}
+                >
+                  <div className="real-card-top">
+                    <span className="real-model-pill">
+                      <ShieldCheck size={13} aria-hidden="true" />
+                      {t.realModelBadge}
+                    </span>
+                    <div className="real-card-tags">
+                      <span className={`family-badge tone-${result.category}`}>
+                        {categoryMeta[result.category].label[lang]}
+                      </span>
+                      <span className={`scenario-badge ${result.scenario}`}>
+                        {scenarioMeta[result.scenario].short[lang]}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="real-card-model">{result.model}</p>
+                  <button type="button" className="real-card-title" onClick={() => setSelected(result)}>
+                    <span>{result.title[lang]}</span>
+                    <ChevronRight size={16} aria-hidden="true" />
+                  </button>
+                  <div className="real-card-metric">
+                    <span className="real-card-component">{result.component[lang]}</span>
+                    <strong>{result.metric[lang]}</strong>
+                  </div>
+                  <div className="real-card-footer">
+                    <span className="real-card-condition">{result.condition[lang]}</span>
+                    <div className="resource-links">
+                      <a
+                        className="citation-link"
+                        href={result.paperUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        [{result.sourceShort}]
+                        <ExternalLink size={12} aria-hidden="true" />
+                      </a>
+                      {result.articleUrl ? (
+                        <a
+                          className="citation-link paper-link"
+                          href={result.articleUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          [Paper]
+                          <ExternalLink size={12} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="paper-placeholder" title={t.paperPending}>
+                          Paper
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -664,12 +771,28 @@ function App() {
                             </thead>
                             <tbody>
                               {items.map((result) => (
-                                <tr key={result.id} className={`result-row tone-${result.category}`} onClick={() => setSelected(result)}>
+                                <tr
+                                  key={result.id}
+                                  className={`result-row tone-${result.category} ${result.isRealModel ? 'is-real-row' : ''}`}
+                                  onClick={() => setSelected(result)}
+                                >
                                   <th scope="row" data-label={t.target}>
                                     <div className="result-name-wrap">
                                       <span className="result-dot" aria-hidden="true" />
                                       <div>
-                                        <span className="model-name">{result.model}</span>
+                                        <div className="model-meta-row">
+                                          {result.isRealModel ? (
+                                            <span className="real-model-pill">
+                                              <ShieldCheck size={12} aria-hidden="true" />
+                                              {t.realModelBadge}
+                                            </span>
+                                          ) : (
+                                            <span className="style-model-pill">{t.styleModelBadge}</span>
+                                          )}
+                                          <span className={`model-name ${result.isRealModel ? 'is-real-name' : ''}`}>
+                                            {result.model}
+                                          </span>
+                                        </div>
                                         <button type="button" className="result-link" onClick={() => setSelected(result)}>
                                           {result.title[lang]}
                                           <ChevronRight size={16} aria-hidden="true" />
@@ -838,6 +961,7 @@ function App() {
           </div>
           <nav className="footer-links" aria-label="Footer">
             <a href="#scenarios">{t.workflowNav}</a>
+            <a href="#real-models">{t.realModelsNav}</a>
             <a href="#results">{t.results}</a>
             <a href={siteConfig.paperUrl} target="_blank" rel="noreferrer">
               {t.footerData}
@@ -907,6 +1031,14 @@ function App() {
             </div>
             <div className="dialog-body">
               <div className="dialog-badges">
+                {selected.isRealModel ? (
+                  <span className="real-model-pill">
+                    <ShieldCheck size={13} aria-hidden="true" />
+                    {t.realModelBadge}
+                  </span>
+                ) : (
+                  <span className="style-model-pill">{t.styleModelBadge}</span>
+                )}
                 <span className={`family-badge tone-${selected.category}`}>{categoryMeta[selected.category].label[lang]}</span>
                 <span className={`scenario-badge ${selected.scenario}`}>
                   {scenarioMeta[selected.scenario].label[lang]} · {scenarioMeta[selected.scenario].subtitle[lang]}
