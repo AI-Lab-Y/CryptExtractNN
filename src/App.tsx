@@ -69,7 +69,10 @@ const copy = {
     realModelsIntro:
       '以下条目均针对公开真实预训练开源权重（Gemma-3-270M、BERT-Tiny、Pythia-14M / 70M、GPT-2 Small）实测完成，点击任意卡片可查看完整实验边界与验证证据。',
     realModelBadge: '真实模型',
-    styleModelBadge: '架构风格',
+    styleModelBadge: '目标架构 & 缩减模型',
+    realSearch: '搜索真实模型、类别、场景、指标或攻击目标…',
+    realEmptyTitle: '没有匹配的真实模型结果',
+    realEmptyText: '尝试更换关键词，或清除当前筛选条件。',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: '提取结果',
     all: '全部',
@@ -193,7 +196,10 @@ const copy = {
     realModelsIntro:
       'Evaluated directly on unmodified pretrained open-weight checkpoints (Gemma-3-270M, BERT-Tiny, Pythia-14M / 70M, and GPT-2 Small). Click any card for full verification bounds.',
     realModelBadge: 'Real Model',
-    styleModelBadge: 'Arch. Style',
+    styleModelBadge: 'Target Arch. & Scaled Model',
+    realSearch: 'Search real models, categories, scenarios, metrics, or attack targets…',
+    realEmptyTitle: 'No matching real-model results',
+    realEmptyText: 'Try another keyword or clear the current filters.',
     indexLabel: 'PUBLIC RESEARCH INDEX',
     resultsTitle: 'Extraction results',
     all: 'All',
@@ -343,6 +349,10 @@ function App() {
   const [lang, setLang] = useState<Language>(() =>
     new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'zh',
   )
+  const [realCategory, setRealCategory] = useState<CategoryFilter>('all')
+  const [realScenario, setRealScenario] = useState<ScenarioFilter>('all')
+  const [realQuery, setRealQuery] = useState('')
+  const [realPage, setRealPage] = useState(1)
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [scenario, setScenario] = useState<ScenarioFilter>('all')
   const [query, setQuery] = useState('')
@@ -398,6 +408,77 @@ function App() {
     () => extractionResults.filter((result) => result.isRealModel),
     [],
   )
+
+  const filteredRealResults = useMemo(() => {
+    const needle = realQuery.trim().toLocaleLowerCase()
+    const matched = realModelResults.filter((result) => {
+      const inCategory = realCategory === 'all' || result.category === realCategory
+      const inScenario = realScenario === 'all' || result.scenario === realScenario
+      if (!inCategory || !inScenario) return false
+      if (!needle) return true
+      const haystack = [
+        categoryMeta[result.category].label[lang],
+        scenarioMeta[result.scenario].label[lang],
+        scenarioMeta[result.scenario].subtitle[lang],
+        `${t.realModelBadge} real model 真实模型`,
+        result.model,
+        result.title[lang],
+        result.component[lang],
+        result.metric[lang],
+        result.condition[lang],
+        result.source,
+        result.sourceShort,
+      ]
+        .join(' ')
+        .toLocaleLowerCase()
+      return haystack.includes(needle)
+    })
+    return matched.sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
+  }, [lang, realCategory, realModelResults, realQuery, realScenario, t.realModelBadge])
+
+  const realTotalPages = Math.max(1, Math.ceil(filteredRealResults.length / PAGE_SIZE))
+  const safeRealPage = Math.min(realPage, realTotalPages)
+  const realPageStart = (safeRealPage - 1) * PAGE_SIZE
+  const paginatedRealResults = useMemo(
+    () => filteredRealResults.slice(realPageStart, realPageStart + PAGE_SIZE),
+    [filteredRealResults, realPageStart],
+  )
+
+  useEffect(() => {
+    setRealPage(1)
+  }, [realCategory, realQuery, realScenario])
+
+  const realCategoryCount = (value: CategoryFilter) =>
+    realModelResults.filter(
+      (result) =>
+        (value === 'all' || result.category === value) &&
+        (realScenario === 'all' || result.scenario === realScenario),
+    ).length
+
+  const realScenarioCount = (value: ScenarioFilter) =>
+    realModelResults.filter(
+      (result) =>
+        (realCategory === 'all' || result.category === realCategory) &&
+        (value === 'all' || result.scenario === value),
+    ).length
+
+  const visibleRealCategories = useMemo(() => {
+    const base = realCategory === 'all' ? categoryOrder : [realCategory]
+    return base.filter((item) => paginatedRealResults.some((result) => result.category === item))
+  }, [paginatedRealResults, realCategory])
+
+  const changeRealPage = (nextPage: number) => {
+    const clamped = Math.max(1, Math.min(realTotalPages, nextPage))
+    setRealPage(clamped)
+    document.getElementById('real-models')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const resetRealFilters = () => {
+    setRealCategory('all')
+    setRealScenario('all')
+    setRealQuery('')
+    setRealPage(1)
+  }
 
   const filteredResults = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase()
@@ -609,69 +690,242 @@ function App() {
               </div>
             </div>
 
-            <div className="real-models-grid">
-              {realModelResults.map((result) => (
-                <article
-                  key={result.id}
-                  className={`real-card tone-${result.category}`}
-                  onClick={() => setSelected(result)}
-                >
-                  <div className="real-card-top">
-                    <span className="real-model-pill">
-                      <ShieldCheck size={13} aria-hidden="true" />
-                      {t.realModelBadge}
-                    </span>
-                    <div className="real-card-tags">
-                      <span className={`family-badge tone-${result.category}`}>
-                        {categoryMeta[result.category].label[lang]}
-                      </span>
-                      <span className={`scenario-badge ${result.scenario}`}>
-                        {scenarioMeta[result.scenario].short[lang]}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="real-card-model">{result.model}</p>
-                  <button type="button" className="real-card-title" onClick={() => setSelected(result)}>
-                    <span>{result.title[lang]}</span>
-                    <ChevronRight size={16} aria-hidden="true" />
+            <div className="results-toolbar">
+              <div className="filter-stack">
+                <div className="filter-group" role="group" aria-label={t.category}>
+                  {filters.map((value) => (
+                    <button
+                      type="button"
+                      key={value}
+                      className={`filter-button tone-${value}`}
+                      aria-pressed={realCategory === value}
+                      onClick={() => setRealCategory(value)}
+                    >
+                      <span>{value === 'all' ? t.all : categoryMeta[value].label[lang]}</span>
+                      <span className="filter-count">{realCategoryCount(value)}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="filter-group scenario-filter-group" role="group" aria-label={t.scenario}>
+                  {scenarioFilters.map((value) => (
+                    <button
+                      type="button"
+                      key={value}
+                      className={`filter-button scenario-filter-${value}`}
+                      aria-pressed={realScenario === value}
+                      onClick={() => setRealScenario(value)}
+                      title={value === 'all' ? t.allScenarios : scenarioMeta[value].subtitle[lang]}
+                    >
+                      <span>{value === 'all' ? t.allScenarios : scenarioMeta[value].label[lang]}</span>
+                      <span className="filter-count">{realScenarioCount(value)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <label className="search-box">
+                <Search size={18} aria-hidden="true" />
+                <span className="sr-only">{t.searchLabel}</span>
+                <input
+                  value={realQuery}
+                  onChange={(event) => setRealQuery(event.target.value)}
+                  placeholder={t.realSearch}
+                />
+                {realQuery && (
+                  <button type="button" onClick={() => setRealQuery('')} aria-label={t.reset}>
+                    <X size={16} />
                   </button>
-                  <div className="real-card-metric">
-                    <span className="real-card-component">{result.component[lang]}</span>
-                    <strong>{result.metric[lang]}</strong>
-                  </div>
-                  <div className="real-card-footer">
-                    <span className="real-card-condition">{result.condition[lang]}</span>
-                    <div className="resource-links">
-                      <a
-                        className="citation-link"
-                        href={result.paperUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(event) => event.stopPropagation()}
-                      >
-                        [{result.sourceShort}]
-                        <ExternalLink size={12} aria-hidden="true" />
-                      </a>
-                      {result.articleUrl ? (
-                        <a
-                          className="citation-link paper-link"
-                          href={result.articleUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          [Paper]
-                          <ExternalLink size={12} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <span className="paper-placeholder" title={t.paperPending}>
-                          Paper
+                )}
+              </label>
+            </div>
+
+            {visibleRealCategories.length > 0 ? (
+              <div className="category-stack">
+                {visibleRealCategories.map((catId) => {
+                  const meta = categoryMeta[catId]
+                  const items = paginatedRealResults.filter((result) => result.category === catId)
+                  const totalInCategory = filteredRealResults.filter((result) => result.category === catId).length
+                  return (
+                    <section key={`real-${catId}`} className={`results-panel category-panel tone-${catId}`} aria-labelledby={`real-cat-${catId}`}>
+                      <header className="category-panel-header">
+                        <div className="category-panel-title">
+                          <span className="result-dot" aria-hidden="true" />
+                          <div>
+                            <h3 id={`real-cat-${catId}`}>{meta.label[lang]}</h3>
+                            <p>{meta.description[lang]}</p>
+                          </div>
+                        </div>
+                        <span className="category-panel-count">
+                          {totalInCategory} {t.records}
                         </span>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
+                      </header>
+
+                      <div className="table-wrap">
+                        <table className="results-table">
+                          <caption className="sr-only">{meta.label[lang]}</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">{t.target}</th>
+                              <th scope="col">{t.scenario}</th>
+                              <th scope="col">{t.component}</th>
+                              <th scope="col">{t.metric}</th>
+                              <th scope="col">{t.condition}</th>
+                              <th scope="col">{t.source}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {items.map((result) => (
+                              <tr
+                                key={`real-row-${result.id}`}
+                                className={`result-row tone-${result.category} is-real-row`}
+                                onClick={() => setSelected(result)}
+                              >
+                                <th scope="row" data-label={t.target}>
+                                  <div className="result-name-wrap">
+                                    <span className="result-dot" aria-hidden="true" />
+                                    <div>
+                                      <div className="model-meta-row">
+                                        <span className="real-model-pill">
+                                          <ShieldCheck size={12} aria-hidden="true" />
+                                          {t.realModelBadge}
+                                        </span>
+                                        <span className="model-name is-real-name">{result.model}</span>
+                                      </div>
+                                      <button type="button" className="result-link" onClick={() => setSelected(result)}>
+                                        {result.title[lang]}
+                                        <ChevronRight size={16} aria-hidden="true" />
+                                      </button>
+                                    </div>
+                                  </div>
+                                </th>
+                                <td data-label={t.scenario}>
+                                  <span
+                                    className={`scenario-badge ${result.scenario}`}
+                                    title={scenarioMeta[result.scenario].subtitle[lang]}
+                                  >
+                                    {scenarioMeta[result.scenario].short[lang]}
+                                  </span>
+                                </td>
+                                <td data-label={t.component}>
+                                  <span className={`family-badge tone-${result.category}`}>{result.component[lang]}</span>
+                                </td>
+                                <td data-label={t.metric}>
+                                  <strong className="result-metric">{result.metric[lang]}</strong>
+                                  <span className={`status-text status-${result.status}`}>
+                                    {result.status === 'experiment'
+                                      ? t.experiment
+                                      : result.status === 'theory'
+                                        ? t.theory
+                                        : t.estimate}
+                                  </span>
+                                </td>
+                                <td data-label={t.condition} className="condition-cell">
+                                  {result.condition[lang]}
+                                </td>
+                                <td data-label={t.source}>
+                                  <div className="resource-links">
+                                    <a
+                                      className="citation-link"
+                                      href={result.paperUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      onClick={(event) => event.stopPropagation()}
+                                      aria-label={`${result.source} (${result.sourceShort})`}
+                                    >
+                                      [{result.sourceShort}]
+                                      <ExternalLink size={12} aria-hidden="true" />
+                                    </a>
+                                    {result.articleUrl ? (
+                                      <a
+                                        className="citation-link paper-link"
+                                        href={result.articleUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        onClick={(event) => event.stopPropagation()}
+                                      >
+                                        [Paper]
+                                        <ExternalLink size={12} aria-hidden="true" />
+                                      </a>
+                                    ) : (
+                                      <span className="paper-placeholder" title={t.paperPending}>
+                                        Paper
+                                      </span>
+                                    )}
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="results-panel">
+                <div className="empty-state">
+                  <Search size={28} aria-hidden="true" />
+                  <h3>{t.realEmptyTitle}</h3>
+                  <p>{t.realEmptyText}</p>
+                  <button type="button" className="button button-light" onClick={resetRealFilters}>
+                    <RotateCcw size={16} aria-hidden="true" />
+                    {t.reset}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="results-footer">
+              <p aria-live="polite">
+                {filteredRealResults.length > 0 ? (
+                  <>
+                    {t.showing}{' '}
+                    <strong>
+                      {realPageStart + 1}–{realPageStart + paginatedRealResults.length}
+                    </strong>{' '}
+                    / {filteredRealResults.length} {t.records} · {t.perPage}
+                  </>
+                ) : (
+                  <>
+                    {t.showing} <strong>0</strong> / {realModelResults.length} {t.records} · {t.perPage}
+                  </>
+                )}
+              </p>
+
+              <nav className="pagination" aria-label={t.pageNav}>
+                <button
+                  type="button"
+                  className="page-button"
+                  disabled={safeRealPage <= 1}
+                  onClick={() => changeRealPage(safeRealPage - 1)}
+                >
+                  <ChevronLeft size={15} aria-hidden="true" />
+                  <span>{t.prevPage}</span>
+                </button>
+                <div className="page-numbers">
+                  {Array.from({ length: realTotalPages }, (_, index) => index + 1).map((pageNumber) => (
+                    <button
+                      key={`real-page-${pageNumber}`}
+                      type="button"
+                      className={`page-button page-number ${pageNumber === safeRealPage ? 'is-active' : ''}`}
+                      aria-current={pageNumber === safeRealPage ? 'page' : undefined}
+                      aria-label={`${t.pageLabel} ${pageNumber} ${t.pageUnit}`.trim()}
+                      onClick={() => changeRealPage(pageNumber)}
+                    >
+                      {pageNumber}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="page-button"
+                  disabled={safeRealPage >= realTotalPages}
+                  onClick={() => changeRealPage(safeRealPage + 1)}
+                >
+                  <span>{t.nextPage}</span>
+                  <ChevronRight size={15} aria-hidden="true" />
+                </button>
+              </nav>
             </div>
           </div>
         </section>
