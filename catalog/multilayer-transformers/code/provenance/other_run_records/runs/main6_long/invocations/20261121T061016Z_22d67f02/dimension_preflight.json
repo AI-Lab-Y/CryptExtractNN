@@ -1,0 +1,18 @@
+{
+  "L6_d20_h2_r10_ff40": {
+    "ffn_dimension_checks_pass": true,
+    "attention_dimension_checks_pass": true,
+    "all_dimension_checks_pass": true,
+    "ffn_k": 15,
+    "D3": 680,
+    "D4": 3060,
+    "target_V3_dimension": 495,
+    "target_W4_dimension": 481,
+    "W4_nullity_lower_bound": 285,
+    "total_heads": 12,
+    "total_ffn_units": 240,
+    "total_heads_le_d": true,
+    "score_solve_necessary_r_squared_le_d_times_d_plus_1_over_2": true,
+    "note": "Only necessary decoder dimension checks, not a success guarantee; numerical ranks are measured during recovery."
+  }
+}

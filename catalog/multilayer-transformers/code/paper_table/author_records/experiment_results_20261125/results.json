@@ -1,0 +1,4019 @@
+{
+  "source_sha256": "25643b65a4bc2427968b709ad0451629a2a6f47735b3300d3170935cbfb6e4e7",
+  "notes": {
+    "evidence_scope": "Only source_report.md was read; linked original logs, parameter files, source code, and full-precision JSON were not opened.",
+    "precision_of_this_extraction": "Decimals have only the displayed precision in the supplied report (typically seven significant digits; seconds three decimals).",
+    "notation_mapping": "Report m is per-layer FFN width. This extraction names it ffn_units_per_layer; manuscript total m=L*ffn_units_per_layer and H=L*heads_per_layer.",
+    "target_count": 15,
+    "record_count_including_repeat": 16,
+    "success_scope": "Saved success records under the report's default relative-output threshold 1e-3, not a first-attempt success rate or a universal recovery guarantee.",
+    "precision": "binary128_mixed: black-box forwards and related differences use IEEE binary128; later interpolation/decompositions largely float64. Extended validation uses independent float64 forwards on saved float64 coefficients.",
+    "threads": "4 is binary128_backend.threads, not confirmation that every solver/BLAS stage used four threads.",
+    "default_output_validation": {
+      "inputs": 20,
+      "lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "scales": [
+        0.3,
+        1,
+        3
+      ]
+    },
+    "extended_output_validation": {
+      "inputs_per_target": 1200,
+      "seed_batches": 50,
+      "inputs_per_batch": 24,
+      "lengths": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        11
+      ],
+      "scales": [
+        0.17,
+        0.6,
+        1.7,
+        6
+      ]
+    },
+    "union_output_error_scope": "Maximum of saved default and extended results, which use different inputs and arithmetic; not a newly recomputed uniform-precision 1220-input benchmark.",
+    "aligned_output_validation": "Separate 24-input check; not merged into original-model 1220-input errors.",
+    "time_scope": "Recorded case elapsed time; excludes separate 1200-input validation and parameter alignment. Not recovery-only linear-algebra time.",
+    "query_scope": "Raw F counts measure full-sequence forward equivalents and include radial/difference nodes plus 20 default heldout queries; not the native API call count. Recovery queries here are raw F minus 20 for the same invocation.",
+    "M10": "Resumed invocation reused all 56 cached local anchors. Main row time and queries exclude their history. Historical saved counts have in-flight-batch uncertainty; their sum is not an exact fresh-run benchmark.",
+    "R11": "Separate complete repeat of target M11 with local timing; not a sixteenth target. No 1200-input report; missing extended/union metrics remain blank/null.",
+    "QK_joint": "Maximum relative Frobenius error of Q^T R^(-lag) K over all layers, heads and lags 0..11, following report convention.",
+    "parameters_aggregate": "Relative Frobenius error after flattening all learnable aligned parameters; max absolute is over all individual learnable entries. Public RoPE constants excluded.",
+    "alignment": "Within-layer permutations and legal inverse-paired coordinate/scaling changes; no layer-order permutation; Q/K changes commute with public RoPE. Alignment uses original parameters only for post-recovery comparison."
+  },
+  "per_run_results": [
+    {
+      "run_id": "M01",
+      "target_id": "M01",
+      "structure": "L2_d12_h3_r4_ff16",
+      "layers_L": 2,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 6,
+      "total_ffn_units_m": 32,
+      "local_dimension_k": 8,
+      "seed": 0,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 24.668,
+      "raw_F_queries_including_default_validation": 668396,
+      "output_default_max_relative": 3.638299e-10,
+      "output_extended_max_relative": 7.540714e-10,
+      "output_default_and_extended_max_relative": 7.540714e-10,
+      "output_default_and_extended_max_absolute": 5.29258e-09,
+      "output_aligned24_max_relative": 4.135001e-10,
+      "parameters_aggregate_relative_frobenius": 1.016994e-09,
+      "parameters_max_matrix_relative_frobenius": 2.835339e-09,
+      "parameters_max_head_or_unit_relative_frobenius": 2.835339e-09,
+      "parameters_max_absolute": 3.507803e-09,
+      "Q_max_relative_frobenius": 2.773367e-09,
+      "K_max_relative_frobenius": 2.835339e-09,
+      "QK_joint_max_relative_frobenius": 8.734899e-10,
+      "QK_score_matrix_count": 72,
+      "V_max_head_or_unit_relative_frobenius": 2.179322e-11,
+      "O_max_head_or_unit_relative_frobenius": 2.195933e-11,
+      "gate_max_head_or_unit_relative_frobenius": 2.727472e-11,
+      "up_max_head_or_unit_relative_frobenius": 2.079262e-11,
+      "down_max_head_or_unit_relative_frobenius": 2.748297e-11,
+      "Q_max_absolute": 3.188239e-09,
+      "K_max_absolute": 3.507803e-09,
+      "V_max_absolute": 1.627579e-11,
+      "O_max_absolute": 1.323316e-11,
+      "gate_max_absolute": 1.534317e-11,
+      "up_max_absolute": 1.001427e-11,
+      "down_max_absolute": 8.2514e-12,
+      "native_api_FFN_batch_calls": 448,
+      "native_api_FFN_even_scalar_calls": 256,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 882,
+      "raw_F_recovery_queries_this_invocation": 668376,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M02",
+      "target_id": "M02",
+      "structure": "L2_d12_h3_r4_ff16",
+      "layers_L": 2,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 6,
+      "total_ffn_units_m": 32,
+      "local_dimension_k": 8,
+      "seed": 1,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 24.896,
+      "raw_F_queries_including_default_validation": 668396,
+      "output_default_max_relative": 3.004248e-12,
+      "output_extended_max_relative": 1.927981e-11,
+      "output_default_and_extended_max_relative": 1.927981e-11,
+      "output_default_and_extended_max_absolute": 1.132683e-10,
+      "output_aligned24_max_relative": 3.700225e-12,
+      "parameters_aggregate_relative_frobenius": 2.026192e-11,
+      "parameters_max_matrix_relative_frobenius": 8.891697e-11,
+      "parameters_max_head_or_unit_relative_frobenius": 8.891697e-11,
+      "parameters_max_absolute": 8.860601e-11,
+      "Q_max_relative_frobenius": 8.588842e-11,
+      "K_max_relative_frobenius": 8.891697e-11,
+      "QK_joint_max_relative_frobenius": 2.080763e-11,
+      "QK_score_matrix_count": 72,
+      "V_max_head_or_unit_relative_frobenius": 3.601423e-13,
+      "O_max_head_or_unit_relative_frobenius": 3.75651e-13,
+      "gate_max_head_or_unit_relative_frobenius": 1.622472e-11,
+      "up_max_head_or_unit_relative_frobenius": 2.594453e-11,
+      "down_max_head_or_unit_relative_frobenius": 1.097838e-11,
+      "Q_max_absolute": 7.42098e-11,
+      "K_max_absolute": 8.860601e-11,
+      "V_max_absolute": 2.809974e-13,
+      "O_max_absolute": 2.68903e-13,
+      "gate_max_absolute": 8.955392e-12,
+      "up_max_absolute": 1.726019e-11,
+      "down_max_absolute": 5.426805e-12,
+      "native_api_FFN_batch_calls": 448,
+      "native_api_FFN_even_scalar_calls": 256,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 882,
+      "raw_F_recovery_queries_this_invocation": 668376,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M03",
+      "target_id": "M03",
+      "structure": "L2_d12_h3_r4_ff16",
+      "layers_L": 2,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 6,
+      "total_ffn_units_m": 32,
+      "local_dimension_k": 8,
+      "seed": 2,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 24.614,
+      "raw_F_queries_including_default_validation": 668396,
+      "output_default_max_relative": 5.189575e-11,
+      "output_extended_max_relative": 1.416153e-10,
+      "output_default_and_extended_max_relative": 1.416153e-10,
+      "output_default_and_extended_max_absolute": 8.29576e-10,
+      "output_aligned24_max_relative": 1.162567e-10,
+      "parameters_aggregate_relative_frobenius": 2.202934e-10,
+      "parameters_max_matrix_relative_frobenius": 6.371713e-10,
+      "parameters_max_head_or_unit_relative_frobenius": 6.371713e-10,
+      "parameters_max_absolute": 7.060057e-10,
+      "Q_max_relative_frobenius": 6.371713e-10,
+      "K_max_relative_frobenius": 5.616139e-10,
+      "QK_joint_max_relative_frobenius": 1.385804e-10,
+      "QK_score_matrix_count": 72,
+      "V_max_head_or_unit_relative_frobenius": 8.106794e-12,
+      "O_max_head_or_unit_relative_frobenius": 6.056569e-12,
+      "gate_max_head_or_unit_relative_frobenius": 6.748648e-11,
+      "up_max_head_or_unit_relative_frobenius": 3.122096e-11,
+      "down_max_head_or_unit_relative_frobenius": 4.933993e-11,
+      "Q_max_absolute": 7.060057e-10,
+      "K_max_absolute": 4.604992e-10,
+      "V_max_absolute": 5.874162e-12,
+      "O_max_absolute": 5.106027e-12,
+      "gate_max_absolute": 6.214118e-11,
+      "up_max_absolute": 1.87893e-11,
+      "down_max_absolute": 3.461209e-11,
+      "native_api_FFN_batch_calls": 448,
+      "native_api_FFN_even_scalar_calls": 256,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 882,
+      "raw_F_recovery_queries_this_invocation": 668376,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M04",
+      "target_id": "M04",
+      "structure": "L2_d16_h2_r8_ff24",
+      "layers_L": 2,
+      "input_width_d": 16,
+      "heads_per_layer": 2,
+      "head_width": 8,
+      "ffn_units_per_layer": 24,
+      "total_heads_H": 4,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "seed": 0,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 72.913,
+      "raw_F_queries_including_default_validation": 1311572,
+      "output_default_max_relative": 2.998237e-09,
+      "output_extended_max_relative": 8.033964e-09,
+      "output_default_and_extended_max_relative": 8.033964e-09,
+      "output_default_and_extended_max_absolute": 4.52048e-08,
+      "output_aligned24_max_relative": 2.564703e-09,
+      "parameters_aggregate_relative_frobenius": 1.767342e-09,
+      "parameters_max_matrix_relative_frobenius": 3.961694e-09,
+      "parameters_max_head_or_unit_relative_frobenius": 1.532947e-08,
+      "parameters_max_absolute": 1.180009e-08,
+      "Q_max_relative_frobenius": 3.430855e-10,
+      "K_max_relative_frobenius": 3.608772e-10,
+      "QK_joint_max_relative_frobenius": 1.858796e-11,
+      "QK_score_matrix_count": 48,
+      "V_max_head_or_unit_relative_frobenius": 1.611352e-13,
+      "O_max_head_or_unit_relative_frobenius": 1.511746e-13,
+      "gate_max_head_or_unit_relative_frobenius": 1.128632e-08,
+      "up_max_head_or_unit_relative_frobenius": 1.532947e-08,
+      "down_max_head_or_unit_relative_frobenius": 6.536725e-09,
+      "Q_max_absolute": 3.110465e-10,
+      "K_max_absolute": 4.100332e-10,
+      "V_max_absolute": 1.213196e-13,
+      "O_max_absolute": 1.497275e-13,
+      "gate_max_absolute": 4.45083e-09,
+      "up_max_absolute": 1.180009e-08,
+      "down_max_absolute": 2.734527e-09,
+      "native_api_FFN_batch_calls": 888,
+      "native_api_FFN_even_scalar_calls": 384,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1450,
+      "raw_F_recovery_queries_this_invocation": 1311552,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M05",
+      "target_id": "M05",
+      "structure": "L2_d16_h2_r8_ff24",
+      "layers_L": 2,
+      "input_width_d": 16,
+      "heads_per_layer": 2,
+      "head_width": 8,
+      "ffn_units_per_layer": 24,
+      "total_heads_H": 4,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "seed": 1,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 72.699,
+      "raw_F_queries_including_default_validation": 1311572,
+      "output_default_max_relative": 3.543149e-10,
+      "output_extended_max_relative": 1.940325e-09,
+      "output_default_and_extended_max_relative": 1.940325e-09,
+      "output_default_and_extended_max_absolute": 1.267113e-08,
+      "output_aligned24_max_relative": 8.783865e-10,
+      "parameters_aggregate_relative_frobenius": 1.067284e-08,
+      "parameters_max_matrix_relative_frobenius": 3.527493e-08,
+      "parameters_max_head_or_unit_relative_frobenius": 3.527493e-08,
+      "parameters_max_absolute": 4.152515e-08,
+      "Q_max_relative_frobenius": 3.217159e-08,
+      "K_max_relative_frobenius": 3.527493e-08,
+      "QK_joint_max_relative_frobenius": 3.577784e-09,
+      "QK_score_matrix_count": 48,
+      "V_max_head_or_unit_relative_frobenius": 1.198834e-10,
+      "O_max_head_or_unit_relative_frobenius": 1.20619e-10,
+      "gate_max_head_or_unit_relative_frobenius": 6.871323e-10,
+      "up_max_head_or_unit_relative_frobenius": 5.243897e-10,
+      "down_max_head_or_unit_relative_frobenius": 3.225085e-10,
+      "Q_max_absolute": 2.714566e-08,
+      "K_max_absolute": 4.152515e-08,
+      "V_max_absolute": 1.119438e-10,
+      "O_max_absolute": 1.055999e-10,
+      "gate_max_absolute": 4.494313e-10,
+      "up_max_absolute": 2.993344e-10,
+      "down_max_absolute": 2.179928e-10,
+      "native_api_FFN_batch_calls": 888,
+      "native_api_FFN_even_scalar_calls": 384,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1450,
+      "raw_F_recovery_queries_this_invocation": 1311552,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M06",
+      "target_id": "M06",
+      "structure": "L2_d16_h2_r8_ff24",
+      "layers_L": 2,
+      "input_width_d": 16,
+      "heads_per_layer": 2,
+      "head_width": 8,
+      "ffn_units_per_layer": 24,
+      "total_heads_H": 4,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "seed": 2,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 72.762,
+      "raw_F_queries_including_default_validation": 1311572,
+      "output_default_max_relative": 1.239392e-08,
+      "output_extended_max_relative": 4.867488e-08,
+      "output_default_and_extended_max_relative": 4.867488e-08,
+      "output_default_and_extended_max_absolute": 1.517215e-07,
+      "output_aligned24_max_relative": 2.616952e-08,
+      "parameters_aggregate_relative_frobenius": 2.73663e-08,
+      "parameters_max_matrix_relative_frobenius": 9.339072e-08,
+      "parameters_max_head_or_unit_relative_frobenius": 1.094663e-07,
+      "parameters_max_absolute": 9.445112e-08,
+      "Q_max_relative_frobenius": 8.705548e-08,
+      "K_max_relative_frobenius": 9.339072e-08,
+      "QK_joint_max_relative_frobenius": 4.928895e-09,
+      "QK_score_matrix_count": 48,
+      "V_max_head_or_unit_relative_frobenius": 1.236548e-10,
+      "O_max_head_or_unit_relative_frobenius": 1.541577e-10,
+      "gate_max_head_or_unit_relative_frobenius": 1.094663e-07,
+      "up_max_head_or_unit_relative_frobenius": 4.765402e-08,
+      "down_max_head_or_unit_relative_frobenius": 4.549788e-08,
+      "Q_max_absolute": 9.445112e-08,
+      "K_max_absolute": 8.415206e-08,
+      "V_max_absolute": 8.096291e-11,
+      "O_max_absolute": 1.067337e-10,
+      "gate_max_absolute": 7.873018e-08,
+      "up_max_absolute": 2.852072e-08,
+      "down_max_absolute": 1.626339e-08,
+      "native_api_FFN_batch_calls": 888,
+      "native_api_FFN_even_scalar_calls": 384,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1450,
+      "raw_F_recovery_queries_this_invocation": 1311552,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M07",
+      "target_id": "M07",
+      "structure": "L3_d12_h3_r4_ff16",
+      "layers_L": 3,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 9,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "seed": 0,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 52.306,
+      "raw_F_queries_including_default_validation": 929132,
+      "output_default_max_relative": 2.645639e-09,
+      "output_extended_max_relative": 8.980881e-09,
+      "output_default_and_extended_max_relative": 8.980881e-09,
+      "output_default_and_extended_max_absolute": 4.355936e-08,
+      "output_aligned24_max_relative": 1.34838e-09,
+      "parameters_aggregate_relative_frobenius": 2.930012e-09,
+      "parameters_max_matrix_relative_frobenius": 1.316677e-08,
+      "parameters_max_head_or_unit_relative_frobenius": 1.316677e-08,
+      "parameters_max_absolute": 1.466082e-08,
+      "Q_max_relative_frobenius": 1.118344e-08,
+      "K_max_relative_frobenius": 1.316677e-08,
+      "QK_joint_max_relative_frobenius": 3.02217e-09,
+      "QK_score_matrix_count": 108,
+      "V_max_head_or_unit_relative_frobenius": 6.300001e-11,
+      "O_max_head_or_unit_relative_frobenius": 6.027863e-11,
+      "gate_max_head_or_unit_relative_frobenius": 3.695551e-09,
+      "up_max_head_or_unit_relative_frobenius": 1.719292e-09,
+      "down_max_head_or_unit_relative_frobenius": 1.915808e-09,
+      "Q_max_absolute": 9.068391e-09,
+      "K_max_absolute": 1.466082e-08,
+      "V_max_absolute": 6.046745e-11,
+      "O_max_absolute": 3.691636e-11,
+      "gate_max_absolute": 3.145599e-09,
+      "up_max_absolute": 8.596051e-10,
+      "down_max_absolute": 1.087284e-09,
+      "native_api_FFN_batch_calls": 624,
+      "native_api_FFN_even_scalar_calls": 384,
+      "native_api_attention_calls": 50,
+      "native_api_order_calls": 168,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1246,
+      "raw_F_recovery_queries_this_invocation": 929112,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M08",
+      "target_id": "M08",
+      "structure": "L3_d12_h3_r4_ff16",
+      "layers_L": 3,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 9,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "seed": 1,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 51.895,
+      "raw_F_queries_including_default_validation": 929132,
+      "output_default_max_relative": 6.350831e-10,
+      "output_extended_max_relative": 1.789056e-09,
+      "output_default_and_extended_max_relative": 1.789056e-09,
+      "output_default_and_extended_max_absolute": 6.81757e-09,
+      "output_aligned24_max_relative": 9.652888e-10,
+      "parameters_aggregate_relative_frobenius": 4.847776e-10,
+      "parameters_max_matrix_relative_frobenius": 2.264248e-09,
+      "parameters_max_head_or_unit_relative_frobenius": 2.264248e-09,
+      "parameters_max_absolute": 1.73278e-09,
+      "Q_max_relative_frobenius": 2.264248e-09,
+      "K_max_relative_frobenius": 1.41886e-09,
+      "QK_joint_max_relative_frobenius": 4.818182e-10,
+      "QK_score_matrix_count": 108,
+      "V_max_head_or_unit_relative_frobenius": 1.473723e-11,
+      "O_max_head_or_unit_relative_frobenius": 1.366637e-11,
+      "gate_max_head_or_unit_relative_frobenius": 2.158534e-09,
+      "up_max_head_or_unit_relative_frobenius": 1.685719e-09,
+      "down_max_head_or_unit_relative_frobenius": 9.922103e-10,
+      "Q_max_absolute": 1.73278e-09,
+      "K_max_absolute": 1.611716e-09,
+      "V_max_absolute": 1.229532e-11,
+      "O_max_absolute": 1.396885e-11,
+      "gate_max_absolute": 9.48691e-10,
+      "up_max_absolute": 1.001582e-09,
+      "down_max_absolute": 5.235682e-10,
+      "native_api_FFN_batch_calls": 624,
+      "native_api_FFN_even_scalar_calls": 384,
+      "native_api_attention_calls": 50,
+      "native_api_order_calls": 168,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1246,
+      "raw_F_recovery_queries_this_invocation": 929112,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M09",
+      "target_id": "M09",
+      "structure": "L3_d12_h3_r4_ff16",
+      "layers_L": 3,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 9,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "seed": 2,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 52.138,
+      "raw_F_queries_including_default_validation": 929132,
+      "output_default_max_relative": 1.044673e-08,
+      "output_extended_max_relative": 1.060796e-08,
+      "output_default_and_extended_max_relative": 1.060796e-08,
+      "output_default_and_extended_max_absolute": 9.553474e-08,
+      "output_aligned24_max_relative": 6.729564e-09,
+      "parameters_aggregate_relative_frobenius": 2.481246e-09,
+      "parameters_max_matrix_relative_frobenius": 6.111649e-09,
+      "parameters_max_head_or_unit_relative_frobenius": 2.98959e-08,
+      "parameters_max_absolute": 1.61652e-08,
+      "Q_max_relative_frobenius": 5.533946e-09,
+      "K_max_relative_frobenius": 4.599832e-09,
+      "QK_joint_max_relative_frobenius": 1.319617e-09,
+      "QK_score_matrix_count": 108,
+      "V_max_head_or_unit_relative_frobenius": 2.133258e-11,
+      "O_max_head_or_unit_relative_frobenius": 1.944296e-11,
+      "gate_max_head_or_unit_relative_frobenius": 2.98959e-08,
+      "up_max_head_or_unit_relative_frobenius": 1.984741e-08,
+      "down_max_head_or_unit_relative_frobenius": 1.333049e-08,
+      "Q_max_absolute": 5.823787e-09,
+      "K_max_absolute": 4.291895e-09,
+      "V_max_absolute": 2.036837e-11,
+      "O_max_absolute": 1.30953e-11,
+      "gate_max_absolute": 1.489524e-08,
+      "up_max_absolute": 1.61652e-08,
+      "down_max_absolute": 4.004629e-09,
+      "native_api_FFN_batch_calls": 624,
+      "native_api_FFN_even_scalar_calls": 384,
+      "native_api_attention_calls": 50,
+      "native_api_order_calls": 168,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1246,
+      "raw_F_recovery_queries_this_invocation": 929112,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M10",
+      "target_id": "M10",
+      "structure": "L6_d20_h2_r10_ff40",
+      "layers_L": 6,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 40,
+      "total_heads_H": 12,
+      "total_ffn_units_m": 240,
+      "local_dimension_k": 15,
+      "seed": 0,
+      "run_scope": "resumed_invocation_only",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 612.594,
+      "raw_F_queries_including_default_validation": 1338662,
+      "output_default_max_relative": 3.045908e-08,
+      "output_extended_max_relative": 1.204095e-07,
+      "output_default_and_extended_max_relative": 1.204095e-07,
+      "output_default_and_extended_max_absolute": 1.339481e-06,
+      "output_aligned24_max_relative": 3.285697e-08,
+      "parameters_aggregate_relative_frobenius": 1.265604e-06,
+      "parameters_max_matrix_relative_frobenius": 4.674315e-06,
+      "parameters_max_head_or_unit_relative_frobenius": 4.674315e-06,
+      "parameters_max_absolute": 6.500636e-06,
+      "Q_max_relative_frobenius": 4.674315e-06,
+      "K_max_relative_frobenius": 4.442148e-06,
+      "QK_joint_max_relative_frobenius": 1.404321e-07,
+      "QK_score_matrix_count": 144,
+      "V_max_head_or_unit_relative_frobenius": 2.833556e-09,
+      "O_max_head_or_unit_relative_frobenius": 1.966319e-09,
+      "gate_max_head_or_unit_relative_frobenius": 1.034904e-07,
+      "up_max_head_or_unit_relative_frobenius": 3.266637e-08,
+      "down_max_head_or_unit_relative_frobenius": 6.00704e-08,
+      "Q_max_absolute": 6.500636e-06,
+      "K_max_absolute": 6.427081e-06,
+      "V_max_absolute": 6.051531e-09,
+      "O_max_absolute": 2.050166e-09,
+      "gate_max_absolute": 5.606941e-08,
+      "up_max_absolute": 2.901254e-08,
+      "down_max_absolute": 2.180576e-08,
+      "native_api_FFN_batch_calls": 960,
+      "native_api_FFN_even_scalar_calls": 1920,
+      "native_api_attention_calls": 80,
+      "native_api_order_calls": 607,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 3587,
+      "raw_F_recovery_queries_this_invocation": 1338642,
+      "raw_F_query_scope": "resumed_invocation_only",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M11",
+      "target_id": "M11",
+      "structure": "L6_d20_h2_r10_ff40",
+      "layers_L": 6,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 40,
+      "total_heads_H": 12,
+      "total_ffn_units_m": 240,
+      "local_dimension_k": 15,
+      "seed": 1,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 1510.812,
+      "raw_F_queries_including_default_validation": 4994342,
+      "output_default_max_relative": 5.226158e-07,
+      "output_extended_max_relative": 2.203785e-06,
+      "output_default_and_extended_max_relative": 2.203785e-06,
+      "output_default_and_extended_max_absolute": 2.391985e-05,
+      "output_aligned24_max_relative": 1.448711e-06,
+      "parameters_aggregate_relative_frobenius": 3.645944e-05,
+      "parameters_max_matrix_relative_frobenius": 0.0001309316,
+      "parameters_max_head_or_unit_relative_frobenius": 0.0001309316,
+      "parameters_max_absolute": 0.000216363,
+      "Q_max_relative_frobenius": 0.0001263534,
+      "K_max_relative_frobenius": 0.0001309316,
+      "QK_joint_max_relative_frobenius": 6.651319e-06,
+      "QK_score_matrix_count": 144,
+      "V_max_head_or_unit_relative_frobenius": 9.694213e-08,
+      "O_max_head_or_unit_relative_frobenius": 7.309825e-08,
+      "gate_max_head_or_unit_relative_frobenius": 6.759956e-08,
+      "up_max_head_or_unit_relative_frobenius": 4.004102e-08,
+      "down_max_head_or_unit_relative_frobenius": 1.78153e-08,
+      "Q_max_absolute": 0.000216363,
+      "K_max_absolute": 0.0001689063,
+      "V_max_absolute": 1.651264e-07,
+      "O_max_absolute": 6.205599e-08,
+      "gate_max_absolute": 1.858469e-08,
+      "up_max_absolute": 2.439366e-08,
+      "down_max_absolute": 5.119621e-09,
+      "native_api_FFN_batch_calls": 3368,
+      "native_api_FFN_even_scalar_calls": 1920,
+      "native_api_attention_calls": 80,
+      "native_api_order_calls": 607,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 5995,
+      "raw_F_recovery_queries_this_invocation": 4994322,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M12",
+      "target_id": "M12",
+      "structure": "L6_d20_h2_r10_ff40",
+      "layers_L": 6,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 40,
+      "total_heads_H": 12,
+      "total_ffn_units_m": 240,
+      "local_dimension_k": 15,
+      "seed": 2,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 1516.888,
+      "raw_F_queries_including_default_validation": 4994342,
+      "output_default_max_relative": 3.43702e-06,
+      "output_extended_max_relative": 3.303829e-06,
+      "output_default_and_extended_max_relative": 3.43702e-06,
+      "output_default_and_extended_max_absolute": 2.108116e-05,
+      "output_aligned24_max_relative": 1.268383e-06,
+      "parameters_aggregate_relative_frobenius": 2.454703e-07,
+      "parameters_max_matrix_relative_frobenius": 6.757621e-07,
+      "parameters_max_head_or_unit_relative_frobenius": 2.863181e-06,
+      "parameters_max_absolute": 1.688416e-06,
+      "Q_max_relative_frobenius": 5.775203e-07,
+      "K_max_relative_frobenius": 6.757621e-07,
+      "QK_joint_max_relative_frobenius": 2.957221e-08,
+      "QK_score_matrix_count": 144,
+      "V_max_head_or_unit_relative_frobenius": 1.791286e-10,
+      "O_max_head_or_unit_relative_frobenius": 1.251731e-10,
+      "gate_max_head_or_unit_relative_frobenius": 2.863181e-06,
+      "up_max_head_or_unit_relative_frobenius": 8.858298e-07,
+      "down_max_head_or_unit_relative_frobenius": 2.113816e-06,
+      "Q_max_absolute": 5.771803e-07,
+      "K_max_absolute": 9.277281e-07,
+      "V_max_absolute": 3.538332e-10,
+      "O_max_absolute": 1.047143e-10,
+      "gate_max_absolute": 1.688416e-06,
+      "up_max_absolute": 5.304351e-07,
+      "down_max_absolute": 5.226623e-07,
+      "native_api_FFN_batch_calls": 3368,
+      "native_api_FFN_even_scalar_calls": 1920,
+      "native_api_attention_calls": 80,
+      "native_api_order_calls": 607,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 5995,
+      "raw_F_recovery_queries_this_invocation": 4994322,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M13",
+      "target_id": "M13",
+      "structure": "L3_d12_h2_r6_ff18",
+      "layers_L": 3,
+      "input_width_d": 12,
+      "heads_per_layer": 2,
+      "head_width": 6,
+      "ffn_units_per_layer": 18,
+      "total_heads_H": 6,
+      "total_ffn_units_m": 54,
+      "local_dimension_k": 9,
+      "seed": 20261122,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 51.002,
+      "raw_F_queries_including_default_validation": 944396,
+      "output_default_max_relative": 3.296506e-09,
+      "output_extended_max_relative": 5.728942e-09,
+      "output_default_and_extended_max_relative": 5.728942e-09,
+      "output_default_and_extended_max_absolute": 1.940945e-08,
+      "QK_joint_max_relative_frobenius": 3.076562e-10,
+      "parameters_aggregate_relative_frobenius": 1.079485e-09,
+      "parameters_max_matrix_relative_frobenius": 2.084019e-09,
+      "parameters_max_head_or_unit_relative_frobenius": 5.601838e-09,
+      "parameters_max_absolute": 3.954585e-09,
+      "Q_max_relative_frobenius": 1.831535e-09,
+      "K_max_relative_frobenius": 1.897527e-09,
+      "QK_score_matrix_count": 72,
+      "V_max_head_or_unit_relative_frobenius": 3.302895e-12,
+      "O_max_head_or_unit_relative_frobenius": 2.149761e-12,
+      "gate_max_head_or_unit_relative_frobenius": 5.472687e-09,
+      "up_max_head_or_unit_relative_frobenius": 5.282902e-09,
+      "down_max_head_or_unit_relative_frobenius": 5.601838e-09,
+      "Q_max_absolute": 2.484589e-09,
+      "K_max_absolute": 1.973526e-09,
+      "V_max_absolute": 4.590883e-12,
+      "O_max_absolute": 2.508051e-12,
+      "gate_max_absolute": 3.94593e-09,
+      "up_max_absolute": 3.954585e-09,
+      "down_max_absolute": 2.354126e-09,
+      "output_aligned24_max_relative": 3.257872e-09,
+      "alignment_output_max_relative_change": 1.45151e-15,
+      "alignment_invariants_max_relative_change": 1.088906e-15,
+      "native_api_FFN_batch_calls": 636,
+      "native_api_FFN_even_scalar_calls": 432,
+      "native_api_attention_calls": 38,
+      "native_api_order_calls": 120,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 1246,
+      "raw_F_recovery_queries_this_invocation": 944376,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M14",
+      "target_id": "M14",
+      "structure": "L4_d16_h2_r8_ff24",
+      "layers_L": 4,
+      "input_width_d": 16,
+      "heads_per_layer": 2,
+      "head_width": 8,
+      "ffn_units_per_layer": 24,
+      "total_heads_H": 8,
+      "total_ffn_units_m": 96,
+      "local_dimension_k": 11,
+      "seed": 20261122,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 188.887,
+      "raw_F_queries_including_default_validation": 1645022,
+      "output_default_max_relative": 2.76784e-09,
+      "output_extended_max_relative": 2.376066e-09,
+      "output_default_and_extended_max_relative": 2.76784e-09,
+      "output_default_and_extended_max_absolute": 1.457081e-08,
+      "QK_joint_max_relative_frobenius": 8.977304e-10,
+      "parameters_aggregate_relative_frobenius": 3.865711e-09,
+      "parameters_max_matrix_relative_frobenius": 1.593934e-08,
+      "parameters_max_head_or_unit_relative_frobenius": 1.593934e-08,
+      "parameters_max_absolute": 1.555717e-08,
+      "Q_max_relative_frobenius": 1.46354e-08,
+      "K_max_relative_frobenius": 1.593934e-08,
+      "QK_score_matrix_count": 96,
+      "V_max_head_or_unit_relative_frobenius": 2.290692e-11,
+      "O_max_head_or_unit_relative_frobenius": 1.760699e-11,
+      "gate_max_head_or_unit_relative_frobenius": 5.259907e-09,
+      "up_max_head_or_unit_relative_frobenius": 2.307731e-09,
+      "down_max_head_or_unit_relative_frobenius": 3.618312e-09,
+      "Q_max_absolute": 1.425225e-08,
+      "K_max_absolute": 1.555717e-08,
+      "V_max_absolute": 2.066367e-11,
+      "O_max_absolute": 1.254079e-11,
+      "gate_max_absolute": 2.837747e-09,
+      "up_max_absolute": 1.337971e-09,
+      "down_max_absolute": 1.14666e-09,
+      "output_aligned24_max_relative": 2.72332e-09,
+      "alignment_output_max_relative_change": 1.341389e-15,
+      "alignment_invariants_max_relative_change": 9.897067e-16,
+      "native_api_FFN_batch_calls": 1056,
+      "native_api_FFN_even_scalar_calls": 768,
+      "native_api_attention_calls": 54,
+      "native_api_order_calls": 207,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 2105,
+      "raw_F_recovery_queries_this_invocation": 1645002,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "M15",
+      "target_id": "M15",
+      "structure": "L5_d20_h2_r10_ff32",
+      "layers_L": 5,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 32,
+      "total_heads_H": 10,
+      "total_ffn_units_m": 160,
+      "local_dimension_k": 13,
+      "seed": 20261122,
+      "run_scope": "complete_run",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": 1200,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 609.1,
+      "raw_F_queries_including_default_validation": 2738870,
+      "output_default_max_relative": 3.147835e-08,
+      "output_extended_max_relative": 6.83222e-08,
+      "output_default_and_extended_max_relative": 6.83222e-08,
+      "output_default_and_extended_max_absolute": 5.512353e-07,
+      "QK_joint_max_relative_frobenius": 8.414512e-09,
+      "parameters_aggregate_relative_frobenius": 5.221128e-08,
+      "parameters_max_matrix_relative_frobenius": 2.090355e-07,
+      "parameters_max_head_or_unit_relative_frobenius": 2.090355e-07,
+      "parameters_max_absolute": 3.503105e-07,
+      "Q_max_relative_frobenius": 1.444882e-07,
+      "K_max_relative_frobenius": 2.090355e-07,
+      "QK_score_matrix_count": 120,
+      "V_max_head_or_unit_relative_frobenius": 1.717913e-10,
+      "O_max_head_or_unit_relative_frobenius": 1.732822e-10,
+      "gate_max_head_or_unit_relative_frobenius": 1.862027e-07,
+      "up_max_head_or_unit_relative_frobenius": 8.543681e-08,
+      "down_max_head_or_unit_relative_frobenius": 6.700151e-08,
+      "Q_max_absolute": 2.089715e-07,
+      "K_max_absolute": 3.503105e-07,
+      "V_max_absolute": 1.083669e-10,
+      "O_max_absolute": 1.037236e-10,
+      "gate_max_absolute": 1.456802e-07,
+      "up_max_absolute": 3.796116e-08,
+      "down_max_absolute": 2.175195e-08,
+      "output_aligned24_max_relative": 4.077014e-08,
+      "alignment_output_max_relative_change": 1.382686e-15,
+      "alignment_invariants_max_relative_change": 1.471624e-15,
+      "native_api_FFN_batch_calls": 1872,
+      "native_api_FFN_even_scalar_calls": 1280,
+      "native_api_attention_calls": 72,
+      "native_api_order_calls": 343,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 3587,
+      "raw_F_recovery_queries_this_invocation": 2738850,
+      "raw_F_query_scope": "complete_run",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    },
+    {
+      "run_id": "R11",
+      "target_id": "M11",
+      "structure": "L6_d20_h2_r10_ff40",
+      "layers_L": 6,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 40,
+      "total_heads_H": 12,
+      "total_ffn_units_m": 240,
+      "local_dimension_k": 15,
+      "seed": 1,
+      "run_scope": "complete_repeat_with_local_timing",
+      "reported_status": "success",
+      "precision": "binary128_mixed",
+      "binary128_backend_threads": 4,
+      "default_output_input_count": 20,
+      "extended_output_input_count": null,
+      "aligned_output_input_count": 24,
+      "elapsed_case_seconds": 1565.078,
+      "raw_F_queries_including_default_validation": 4994342,
+      "output_default_max_relative": 5.221552e-07,
+      "parameters_aggregate_relative_frobenius": 3.645944e-05,
+      "parameters_max_matrix_relative_frobenius": 0.0001309316,
+      "parameters_max_head_or_unit_relative_frobenius": 0.0001309316,
+      "parameters_max_absolute": 0.000216363,
+      "Q_max_relative_frobenius": 0.0001263534,
+      "K_max_relative_frobenius": 0.0001309316,
+      "QK_joint_max_relative_frobenius": 6.651319e-06,
+      "QK_score_matrix_count": 144,
+      "V_max_head_or_unit_relative_frobenius": 9.694213e-08,
+      "O_max_head_or_unit_relative_frobenius": 7.309825e-08,
+      "gate_max_head_or_unit_relative_frobenius": 8.803569e-08,
+      "up_max_head_or_unit_relative_frobenius": 5.184949e-08,
+      "down_max_head_or_unit_relative_frobenius": 2.376528e-08,
+      "Q_max_absolute": 0.000216363,
+      "K_max_absolute": 0.0001689063,
+      "V_max_absolute": 1.651264e-07,
+      "O_max_absolute": 6.205599e-08,
+      "gate_max_absolute": 2.412123e-08,
+      "up_max_absolute": 3.118975e-08,
+      "down_max_absolute": 8.107023e-09,
+      "output_aligned24_max_relative": 1.448855e-06,
+      "alignment_output_max_relative_change": 1.446035e-15,
+      "alignment_invariants_max_relative_change": 1.475284e-15,
+      "native_api_FFN_batch_calls": 3368,
+      "native_api_FFN_even_scalar_calls": 1920,
+      "native_api_attention_calls": 80,
+      "native_api_order_calls": 607,
+      "native_api_default_validation_calls": 20,
+      "native_api_total_calls_including_default_validation": 5995,
+      "raw_F_recovery_queries_this_invocation": 4994322,
+      "raw_F_query_scope": "complete_repeat_with_local_timing",
+      "QK_lag_min": 0,
+      "QK_lag_max": 11
+    }
+  ],
+  "grouped_results": [
+    {
+      "structure": "L2_d12_h3_r4_ff16",
+      "layers_L": 2,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 6,
+      "total_ffn_units_m": 32,
+      "local_dimension_k": 8,
+      "run_ids": "M01;M02;M03",
+      "target_count": 3,
+      "fresh_cost_run_ids": "M01;M02;M03",
+      "fresh_elapsed_median_seconds": 24.668,
+      "fresh_elapsed_min_seconds": 24.614,
+      "fresh_elapsed_max_seconds": 24.896,
+      "fresh_recovery_raw_F_queries_per_target": 668376,
+      "output_default_and_extended_max_relative": 7.540714e-10,
+      "output_default_and_extended_max_absolute": 5.29258e-09,
+      "parameters_max_absolute": 3.507803e-09,
+      "parameters_aggregate_relative_frobenius_max": 1.016994e-09,
+      "QK_joint_max_relative_frobenius": 8.734899e-10
+    },
+    {
+      "structure": "L2_d16_h2_r8_ff24",
+      "layers_L": 2,
+      "input_width_d": 16,
+      "heads_per_layer": 2,
+      "head_width": 8,
+      "ffn_units_per_layer": 24,
+      "total_heads_H": 4,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "run_ids": "M04;M05;M06",
+      "target_count": 3,
+      "fresh_cost_run_ids": "M04;M05;M06",
+      "fresh_elapsed_median_seconds": 72.762,
+      "fresh_elapsed_min_seconds": 72.699,
+      "fresh_elapsed_max_seconds": 72.913,
+      "fresh_recovery_raw_F_queries_per_target": 1311552,
+      "output_default_and_extended_max_relative": 4.867488e-08,
+      "output_default_and_extended_max_absolute": 1.517215e-07,
+      "parameters_max_absolute": 9.445112e-08,
+      "parameters_aggregate_relative_frobenius_max": 2.73663e-08,
+      "QK_joint_max_relative_frobenius": 4.928895e-09
+    },
+    {
+      "structure": "L3_d12_h3_r4_ff16",
+      "layers_L": 3,
+      "input_width_d": 12,
+      "heads_per_layer": 3,
+      "head_width": 4,
+      "ffn_units_per_layer": 16,
+      "total_heads_H": 9,
+      "total_ffn_units_m": 48,
+      "local_dimension_k": 9,
+      "run_ids": "M07;M08;M09",
+      "target_count": 3,
+      "fresh_cost_run_ids": "M07;M08;M09",
+      "fresh_elapsed_median_seconds": 52.138,
+      "fresh_elapsed_min_seconds": 51.895,
+      "fresh_elapsed_max_seconds": 52.306,
+      "fresh_recovery_raw_F_queries_per_target": 929112,
+      "output_default_and_extended_max_relative": 1.060796e-08,
+      "output_default_and_extended_max_absolute": 9.553474e-08,
+      "parameters_max_absolute": 1.61652e-08,
+      "parameters_aggregate_relative_frobenius_max": 2.930012e-09,
+      "QK_joint_max_relative_frobenius": 3.02217e-09
+    },
+    {
+      "structure": "L6_d20_h2_r10_ff40",
+      "layers_L": 6,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 40,
+      "total_heads_H": 12,
+      "total_ffn_units_m": 240,
+      "local_dimension_k": 15,
+      "run_ids": "M10;M11;M12",
+      "target_count": 3,
+      "fresh_cost_run_ids": "M11;M12",
+      "fresh_elapsed_median_seconds": 1513.85,
+      "fresh_elapsed_min_seconds": 1510.812,
+      "fresh_elapsed_max_seconds": 1516.888,
+      "fresh_recovery_raw_F_queries_per_target": 4994322,
+      "output_default_and_extended_max_relative": 3.43702e-06,
+      "output_default_and_extended_max_absolute": 2.391985e-05,
+      "parameters_max_absolute": 0.000216363,
+      "parameters_aggregate_relative_frobenius_max": 3.645944e-05,
+      "QK_joint_max_relative_frobenius": 6.651319e-06
+    },
+    {
+      "structure": "L3_d12_h2_r6_ff18",
+      "layers_L": 3,
+      "input_width_d": 12,
+      "heads_per_layer": 2,
+      "head_width": 6,
+      "ffn_units_per_layer": 18,
+      "total_heads_H": 6,
+      "total_ffn_units_m": 54,
+      "local_dimension_k": 9,
+      "run_ids": "M13",
+      "target_count": 1,
+      "fresh_cost_run_ids": "M13",
+      "fresh_elapsed_median_seconds": 51.002,
+      "fresh_elapsed_min_seconds": 51.002,
+      "fresh_elapsed_max_seconds": 51.002,
+      "fresh_recovery_raw_F_queries_per_target": 944376,
+      "output_default_and_extended_max_relative": 5.728942e-09,
+      "output_default_and_extended_max_absolute": 1.940945e-08,
+      "parameters_max_absolute": 3.954585e-09,
+      "parameters_aggregate_relative_frobenius_max": 1.079485e-09,
+      "QK_joint_max_relative_frobenius": 3.076562e-10
+    },
+    {
+      "structure": "L4_d16_h2_r8_ff24",
+      "layers_L": 4,
+      "input_width_d": 16,
+      "heads_per_layer": 2,
+      "head_width": 8,
+      "ffn_units_per_layer": 24,
+      "total_heads_H": 8,
+      "total_ffn_units_m": 96,
+      "local_dimension_k": 11,
+      "run_ids": "M14",
+      "target_count": 1,
+      "fresh_cost_run_ids": "M14",
+      "fresh_elapsed_median_seconds": 188.887,
+      "fresh_elapsed_min_seconds": 188.887,
+      "fresh_elapsed_max_seconds": 188.887,
+      "fresh_recovery_raw_F_queries_per_target": 1645002,
+      "output_default_and_extended_max_relative": 2.76784e-09,
+      "output_default_and_extended_max_absolute": 1.457081e-08,
+      "parameters_max_absolute": 1.555717e-08,
+      "parameters_aggregate_relative_frobenius_max": 3.865711e-09,
+      "QK_joint_max_relative_frobenius": 8.977304e-10
+    },
+    {
+      "structure": "L5_d20_h2_r10_ff32",
+      "layers_L": 5,
+      "input_width_d": 20,
+      "heads_per_layer": 2,
+      "head_width": 10,
+      "ffn_units_per_layer": 32,
+      "total_heads_H": 10,
+      "total_ffn_units_m": 160,
+      "local_dimension_k": 13,
+      "run_ids": "M15",
+      "target_count": 1,
+      "fresh_cost_run_ids": "M15",
+      "fresh_elapsed_median_seconds": 609.1,
+      "fresh_elapsed_min_seconds": 609.1,
+      "fresh_elapsed_max_seconds": 609.1,
+      "fresh_recovery_raw_F_queries_per_target": 2738850,
+      "output_default_and_extended_max_relative": 6.83222e-08,
+      "output_default_and_extended_max_absolute": 5.512353e-07,
+      "parameters_max_absolute": 3.503105e-07,
+      "parameters_aggregate_relative_frobenius_max": 5.221128e-08,
+      "QK_joint_max_relative_frobenius": 8.414512e-09
+    }
+  ],
+  "M10_history_as_reported": [
+    {
+      "description_as_reported": "中断前调用",
+      "status_as_reported": "incomplete_interrupted",
+      "elapsed_seconds_as_reported": 1008.591,
+      "raw_F_queries_as_reported": 3814128,
+      "source_line": 325
+    },
+    {
+      "description_as_reported": "最终续跑调用",
+      "status_as_reported": "success",
+      "elapsed_seconds_as_reported": 612.594,
+      "raw_F_queries_as_reported": 1338662,
+      "source_line": 326
+    },
+    {
+      "description_as_reported": "两个调用的记录合计",
+      "status_as_reported": "历史累计",
+      "elapsed_seconds_as_reported": 1621.184,
+      "raw_F_queries_as_reported": 5152790,
+      "source_line": 327
+    }
+  ],
+  "field_provenance": {
+    "M01": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 19
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 55
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 76
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 76
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 76
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 76
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 109
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 109
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 109
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 109
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 136
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 136
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 136
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 136
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 157
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 174
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 300
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 300
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 300
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 300
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 300
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 300
+      }
+    },
+    "M02": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 19
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 56
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 77
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 77
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 77
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 77
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 110
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 110
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 110
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 110
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 137
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 137
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 137
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 137
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 158
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 175
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 301
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 301
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 301
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 301
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 301
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 301
+      }
+    },
+    "M03": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 19
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 57
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 78
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 78
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 78
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 78
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 111
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 111
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 111
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 111
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 138
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 138
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 138
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 138
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 159
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 176
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 302
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 302
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 302
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 302
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 302
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 302
+      }
+    },
+    "M04": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 20
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 58
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 79
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 79
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 79
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 79
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 112
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 112
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 112
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 112
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 139
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 139
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 139
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 139
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 160
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 177
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 303
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 303
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 303
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 303
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 303
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 303
+      }
+    },
+    "M05": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 20
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 59
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 80
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 80
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 80
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 80
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 113
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 113
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 113
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 113
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 140
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 140
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 140
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 140
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 161
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 178
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 304
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 304
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 304
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 304
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 304
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 304
+      }
+    },
+    "M06": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 20
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 60
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 81
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 81
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 81
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 81
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 114
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 114
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 114
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 114
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 141
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 141
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 141
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 141
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 162
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 179
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 305
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 305
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 305
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 305
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 305
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 305
+      }
+    },
+    "M07": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 21
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 61
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 82
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 82
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 82
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 82
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 115
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 115
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 115
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 115
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 142
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 142
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 142
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 142
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 163
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 180
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 306
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 306
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 306
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 306
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 306
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 306
+      }
+    },
+    "M08": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 21
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 62
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 83
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 83
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 83
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 83
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 116
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 116
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 116
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 116
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 143
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 143
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 143
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 143
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 164
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 181
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 307
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 307
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 307
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 307
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 307
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 307
+      }
+    },
+    "M09": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 21
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 63
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 84
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 84
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 84
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 84
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 117
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 117
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 117
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 117
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 144
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 144
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 144
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 144
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 165
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 182
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 308
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 308
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 308
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 308
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 308
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 308
+      }
+    },
+    "M10": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 22
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 64
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 85
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 85
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 85
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 85
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 118
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 118
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 118
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 118
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 145
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 145
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 145
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 145
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 166
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 183
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 309
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 309
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 309
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 309
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 309
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 309
+      }
+    },
+    "M11": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 22
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 65
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 86
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 86
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 86
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 86
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 119
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 119
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 119
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 119
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 146
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 146
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 146
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 146
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 167
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 184
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 310
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 310
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 310
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 310
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 310
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 310
+      }
+    },
+    "M12": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 22
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "2 original_12的恢复结果",
+        "header_line": 53,
+        "row_line": 66
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 87
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 87
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 87
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "3 original_12的扩展输入验证",
+        "header_line": 74,
+        "row_line": 87
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 120
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 120
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 120
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "4.2 全模型和最差参数误差",
+        "header_line": 107,
+        "row_line": 120
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 147
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 147
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 147
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "5.1 联合指标定义",
+        "header_line": 134,
+        "row_line": 147
+      },
+      "relative_V_O_gate_up_down": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 155,
+        "row_line": 168
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "6 original_12的其他参数分项误差",
+        "header_line": 172,
+        "row_line": 185
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 311
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 311
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 311
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 311
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 311
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 311
+      }
+    },
+    "M13": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 23
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 193,
+        "row_line": 195
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 193,
+        "row_line": 195
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 199,
+        "row_line": 201
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 199,
+        "row_line": 201
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 223
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 217
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 217
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 217
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 217
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 223
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 223
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 223
+      },
+      "V_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 229
+      },
+      "O_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 229
+      },
+      "gate_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 229
+      },
+      "up_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 229
+      },
+      "down_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 229
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 235
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 274
+      },
+      "alignment_output_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 274
+      },
+      "alignment_invariants_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 274
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 312
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 312
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 312
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 312
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 312
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 312
+      }
+    },
+    "M14": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 24
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 193,
+        "row_line": 196
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 193,
+        "row_line": 196
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 199,
+        "row_line": 202
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 199,
+        "row_line": 202
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 224
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 218
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 218
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 218
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 218
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 224
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 224
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 224
+      },
+      "V_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 230
+      },
+      "O_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 230
+      },
+      "gate_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 230
+      },
+      "up_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 230
+      },
+      "down_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 230
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 236
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 275
+      },
+      "alignment_output_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 275
+      },
+      "alignment_invariants_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 275
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 313
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 313
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 313
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 313
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 313
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 313
+      }
+    },
+    "M15": {
+      "architecture": {
+        "source": "source_report.md",
+        "section": "1.1 模型结构",
+        "header_line": 17,
+        "row_line": 25
+      },
+      "main_run": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 193,
+        "row_line": 197
+      },
+      "output_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 193,
+        "row_line": 197
+      },
+      "output_default_and_extended_max_relative": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 199,
+        "row_line": 203
+      },
+      "output_default_and_extended_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 199,
+        "row_line": 203
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 225
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 219
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 219
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 219
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 215,
+        "row_line": 219
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 225
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 225
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 221,
+        "row_line": 225
+      },
+      "V_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 231
+      },
+      "O_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 231
+      },
+      "gate_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 231
+      },
+      "up_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 231
+      },
+      "down_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 227,
+        "row_line": 231
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.1 人工构造的三个网络",
+        "header_line": 233,
+        "row_line": 237
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 276
+      },
+      "alignment_output_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 276
+      },
+      "alignment_invariants_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 276
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 314
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 314
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 314
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 314
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 314
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 314
+      }
+    },
+    "R11": {
+      "architecture_inherited_from_target": "M11",
+      "main_run": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 245,
+        "row_line": 248
+      },
+      "parameters_aggregate_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 252,
+        "row_line": 254
+      },
+      "parameters_max_matrix_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 252,
+        "row_line": 254
+      },
+      "parameters_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 252,
+        "row_line": 254
+      },
+      "parameters_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 252,
+        "row_line": 254
+      },
+      "Q_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 256,
+        "row_line": 258
+      },
+      "K_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 256,
+        "row_line": 258
+      },
+      "QK_joint_max_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 256,
+        "row_line": 258
+      },
+      "QK_score_matrix_count": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 256,
+        "row_line": 258
+      },
+      "V_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 260,
+        "row_line": 262
+      },
+      "O_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 260,
+        "row_line": 262
+      },
+      "gate_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 260,
+        "row_line": 262
+      },
+      "up_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 260,
+        "row_line": 262
+      },
+      "down_max_head_or_unit_relative_frobenius": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 260,
+        "row_line": 262
+      },
+      "Q_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "K_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "V_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "O_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "gate_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "up_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "down_max_absolute": {
+        "source": "source_report.md",
+        "section": "7.2 六层seed 1的4线程重复测量",
+        "header_line": 264,
+        "row_line": 266
+      },
+      "output_aligned24_max_relative": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 277
+      },
+      "alignment_output_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 277
+      },
+      "alignment_invariants_max_relative_change": {
+        "source": "source_report.md",
+        "section": "7.3 新增对齐的函数保持与文件完整性",
+        "header_line": 272,
+        "row_line": 277
+      },
+      "native_api_FFN_batch_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 315
+      },
+      "native_api_FFN_even_scalar_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 315
+      },
+      "native_api_attention_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 315
+      },
+      "native_api_order_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 315
+      },
+      "native_api_default_validation_calls": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 315
+      },
+      "native_api_total_calls_including_default_validation": {
+        "source": "source_report.md",
+        "section": "8.1 完整运行的实际查询接口调用次数",
+        "header_line": 298,
+        "row_line": 315
+      }
+    }
+  }
+}

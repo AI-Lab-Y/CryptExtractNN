@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "access_policy": "generation and evaluation only; never passed to recovery",
+  "target_configuration": {
+    "architecture": {
+      "layers": 2,
+      "d_model": 16,
+      "heads": 2,
+      "d_head": 8,
+      "d_ff": 24
+    },
+    "seed": 0,
+    "generation": {
+      "distribution": "fan_in_normal",
+      "scale": 0.3,
+      "dtype": "float64",
+      "eps_norm": 0.001,
+      "rope_base": 10000.0
+    }
+  },
+  "target_configuration_sha256": "73347c180b124fc5b5d497a7a71c7e09d86e9337ec8ad997caec6e607ec500d3",
+  "weights_sha256": "df33022dd415ea9652b1fedf9079de3e6b6d51d5ee8be736007032cd4261a73c",
+  "npz_sha256": "b98ecc2ee5c8aaac29adab604d7c21b2dc93ef1f75c22c02a175f846e0c81da5",
+  "weight_hash_format": "sorted key NUL shape NUL float64 NUL C-order little-endian f8 bytes; includes public RoPE",
+  "standard_deviation_by_parameter": {
+    "Q": 0.25,
+    "K": 0.25,
+    "V": 0.25,
+    "O": 0.25,
+    "gate": 0.25,
+    "up": 0.25,
+    "down": 0.2041241452319315
+  },
+  "random_generator": "numpy.random.default_rng(seed), PCG64",
+  "draw_order": "layer; head; Q,K,V,O; gate matrix,up matrix,down matrix",
+  "rope_angles": [
+    1.0,
+    0.1,
+    0.01,
+    0.001
+  ],
+  "array_shapes": {
+    "layer_0_head_0_Q": [
+      8,
+      16
+    ],
+    "layer_0_head_0_K": [
+      8,
+      16
+    ],
+    "layer_0_head_0_V": [
+      8,
+      16
+    ],
+    "layer_0_head_0_O": [
+      16,
+      8
+    ],
+    "layer_0_head_1_Q": [
+      8,
+      16
+    ],
+    "layer_0_head_1_K": [
+      8,
+      16
+    ],
+    "layer_0_head_1_V": [
+      8,
+      16
+    ],
+    "layer_0_head_1_O": [
+      16,
+      8
+    ],
+    "layer_0_gate": [
+      24,
+      16
+    ],
+    "layer_0_up": [
+      24,
+      16
+    ],
+    "layer_0_down": [
+      16,
+      24
+    ],
+    "layer_1_head_0_Q": [
+      8,
+      16
+    ],
+    "layer_1_head_0_K": [
+      8,
+      16
+    ],
+    "layer_1_head_0_V": [
+      8,
+      16
+    ],
+    "layer_1_head_0_O": [
+      16,
+      8
+    ],
+    "layer_1_head_1_Q": [
+      8,
+      16
+    ],
+    "layer_1_head_1_K": [
+      8,
+      16
+    ],
+    "layer_1_head_1_V": [
+      8,
+      16
+    ],
+    "layer_1_head_1_O": [
+      16,
+      8
+    ],
+    "layer_1_gate": [
+      24,
+      16
+    ],
+    "layer_1_up": [
+      24,
+      16
+    ],
+    "layer_1_down": [
+      16,
+      24
+    ],
+    "rope_angles": [
+      4
+    ],
+    "R": [
+      8,
+      8
+    ]
+  },
+  "numpy_version": "2.3.5"
+}

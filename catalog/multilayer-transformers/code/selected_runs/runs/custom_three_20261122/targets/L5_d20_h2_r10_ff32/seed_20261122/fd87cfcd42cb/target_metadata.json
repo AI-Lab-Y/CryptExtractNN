@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "access_policy": "generation and evaluation only; never passed to recovery",
+  "target_configuration": {
+    "architecture": {
+      "layers": 5,
+      "d_model": 20,
+      "heads": 2,
+      "d_head": 10,
+      "d_ff": 32
+    },
+    "seed": 20261122,
+    "generation": {
+      "distribution": "fan_in_normal",
+      "scale": 0.3,
+      "dtype": "float64",
+      "eps_norm": 0.001,
+      "rope_base": 10000.0
+    }
+  },
+  "target_configuration_sha256": "fd87cfcd42cb50f7fbf17483e3da255e71c0330a90b18e08bd7b6e2f74058e03",
+  "weights_sha256": "e06c8b52d0097672766d79fbed0178c798bbe2c932b31bd73da346cf57a60cd8",
+  "npz_sha256": "934c1385ed2935339600b92357914dae4abf6aa01c2ef97209cc372c7b7f6ffb",
+  "weight_hash_format": "sorted key NUL shape NUL float64 NUL C-order little-endian f8 bytes; includes public RoPE",
+  "standard_deviation_by_parameter": {
+    "Q": 0.22360679774997896,
+    "K": 0.22360679774997896,
+    "V": 0.22360679774997896,
+    "O": 0.22360679774997896,
+    "gate": 0.22360679774997896,
+    "up": 0.22360679774997896,
+    "down": 0.1767766952966369
+  },
+  "distribution_by_parameter": {
+    "Q": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.22360679774997896,
+      "fan_in": 20,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "K": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.22360679774997896,
+      "fan_in": 20,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "V": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.22360679774997896,
+      "fan_in": 20,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "O": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.22360679774997896,
+      "fan_in": 20,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "gate": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.22360679774997896,
+      "fan_in": 20,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "up": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.22360679774997896,
+      "fan_in": 20,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "down": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.1767766952966369,
+      "fan_in": 32,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    }
+  },
+  "random_generator": "numpy.random.Generator(numpy.random.PCG64(seed))",
+  "sampling_semantics": "Independent distribution samples represented as float64; not uniformly sampled float64 bit patterns. RoPE constants are deterministic.",
+  "draw_order": "layer; head; Q,K,V,O; gate matrix,up matrix,down matrix",
+  "rope_angles": [
+    1.0,
+    0.15848931924611134,
+    0.025118864315095794,
+    0.003981071705534973,
+    0.000630957344480193
+  ],
+  "array_shapes": {
+    "layer_0_head_0_Q": [
+      10,
+      20
+    ],
+    "layer_0_head_0_K": [
+      10,
+      20
+    ],
+    "layer_0_head_0_V": [
+      10,
+      20
+    ],
+    "layer_0_head_0_O": [
+      20,
+      10
+    ],
+    "layer_0_head_1_Q": [
+      10,
+      20
+    ],
+    "layer_0_head_1_K": [
+      10,
+      20
+    ],
+    "layer_0_head_1_V": [
+      10,
+      20
+    ],
+    "layer_0_head_1_O": [
+      20,
+      10
+    ],
+    "layer_0_gate": [
+      32,
+      20
+    ],
+    "layer_0_up": [
+      32,
+      20
+    ],
+    "layer_0_down": [
+      20,
+      32
+    ],
+    "layer_1_head_0_Q": [
+      10,
+      20
+    ],
+    "layer_1_head_0_K": [
+      10,
+      20
+    ],
+    "layer_1_head_0_V": [
+      10,
+      20
+    ],
+    "layer_1_head_0_O": [
+      20,
+      10
+    ],
+    "layer_1_head_1_Q": [
+      10,
+      20
+    ],
+    "layer_1_head_1_K": [
+      10,
+      20
+    ],
+    "layer_1_head_1_V": [
+      10,
+      20
+    ],
+    "layer_1_head_1_O": [
+      20,
+      10
+    ],
+    "layer_1_gate": [
+      32,
+      20
+    ],
+    "layer_1_up": [
+      32,
+      20
+    ],
+    "layer_1_down": [
+      20,
+      32
+    ],
+    "layer_2_head_0_Q": [
+      10,
+      20
+    ],
+    "layer_2_head_0_K": [
+      10,
+      20
+    ],
+    "layer_2_head_0_V": [
+      10,
+      20
+    ],
+    "layer_2_head_0_O": [
+      20,
+      10
+    ],
+    "layer_2_head_1_Q": [
+      10,
+      20
+    ],
+    "layer_2_head_1_K": [
+      10,
+      20
+    ],
+    "layer_2_head_1_V": [
+      10,
+      20
+    ],
+    "layer_2_head_1_O": [
+      20,
+      10
+    ],
+    "layer_2_gate": [
+      32,
+      20
+    ],
+    "layer_2_up": [
+      32,
+      20
+    ],
+    "layer_2_down": [
+      20,
+      32
+    ],
+    "layer_3_head_0_Q": [
+      10,
+      20
+    ],
+    "layer_3_head_0_K": [
+      10,
+      20
+    ],
+    "layer_3_head_0_V": [
+      10,
+      20
+    ],
+    "layer_3_head_0_O": [
+      20,
+      10
+    ],
+    "layer_3_head_1_Q": [
+      10,
+      20
+    ],
+    "layer_3_head_1_K": [
+      10,
+      20
+    ],
+    "layer_3_head_1_V": [
+      10,
+      20
+    ],
+    "layer_3_head_1_O": [
+      20,
+      10
+    ],
+    "layer_3_gate": [
+      32,
+      20
+    ],
+    "layer_3_up": [
+      32,
+      20
+    ],
+    "layer_3_down": [
+      20,
+      32
+    ],
+    "layer_4_head_0_Q": [
+      10,
+      20
+    ],
+    "layer_4_head_0_K": [
+      10,
+      20
+    ],
+    "layer_4_head_0_V": [
+      10,
+      20
+    ],
+    "layer_4_head_0_O": [
+      20,
+      10
+    ],
+    "layer_4_head_1_Q": [
+      10,
+      20
+    ],
+    "layer_4_head_1_K": [
+      10,
+      20
+    ],
+    "layer_4_head_1_V": [
+      10,
+      20
+    ],
+    "layer_4_head_1_O": [
+      20,
+      10
+    ],
+    "layer_4_gate": [
+      32,
+      20
+    ],
+    "layer_4_up": [
+      32,
+      20
+    ],
+    "layer_4_down": [
+      20,
+      32
+    ],
+    "rope_angles": [
+      5
+    ],
+    "R": [
+      10,
+      10
+    ]
+  },
+  "numpy_version": "2.3.5"
+}

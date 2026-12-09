@@ -1,0 +1,45 @@
+{
+  "case_count": 6,
+  "independently_passed": 6,
+  "failed": 0,
+  "incomplete": 0,
+  "cases": [
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L2_d16_h2_r8_ff24/seed_0/binary128_mixed/0eba404430d9",
+      "status": "passed",
+      "maximum_relative_error": 3.744422982947896e-09,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L2_d16_h2_r8_ff24/seed_1/binary128_mixed/0eba404430d9",
+      "status": "passed",
+      "maximum_relative_error": 5.350221615575067e-10,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L2_d16_h2_r8_ff24/seed_2/binary128_mixed/0eba404430d9",
+      "status": "passed",
+      "maximum_relative_error": 1.3917110931577366e-08,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L3_d12_h3_r4_ff16/seed_0/binary128_mixed/a509c57d0be1",
+      "status": "passed",
+      "maximum_relative_error": 2.0720617517793277e-09,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L3_d12_h3_r4_ff16/seed_1/binary128_mixed/a509c57d0be1",
+      "status": "passed",
+      "maximum_relative_error": 8.859287859097345e-10,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L3_d12_h3_r4_ff16/seed_2/binary128_mixed/a509c57d0be1",
+      "status": "passed",
+      "maximum_relative_error": 3.918548109396952e-09,
+      "error_goal": 0.001
+    }
+  ],
+  "criteria": "24 new inputs below the declared output error goal; correct layer assignment; exact preserved component pool and assembly. Parameter invariant errors are reported in independent_validation.json."
+}

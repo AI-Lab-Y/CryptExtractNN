@@ -1,0 +1,30 @@
+{
+  "case_count": 1,
+  "status_counts": {
+    "success": 1
+  },
+  "full_network_successes": 1,
+  "rows": [
+    {
+      "architecture": "L6_d20_h2_r10_ff40",
+      "seed": 0,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 3.0459077946834084e-08,
+      "raw_queries": 1338662,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 1338662
+      },
+      "elapsed_seconds": 612.593595642,
+      "weights_sha256": "64889173ebf735b6cc208816b2cf3210371d03e2faeb0fa0669cb9ac1b7c6b54",
+      "configuration_sha256": "fadd5d0e7ea9cacfcdee672c2e2c3bd5076eea744b938d6d0b444455774a6796",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/main6_long/cases/L6_d20_h2_r10_ff40/seed_0/binary128_mixed/fadd5d0e7ea9/report.json"
+    }
+  ],
+  "note": "generated_only and selected_stages_completed are not full-network recovery successes; incomplete/resource-limited runs are not mathematical failures."
+}

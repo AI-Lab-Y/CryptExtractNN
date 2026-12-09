@@ -1,0 +1,58 @@
+{
+  "scope": "runtime implementation checks, not full network recovery experiment",
+  "precision": {
+    "status": "pass",
+    "scope": "four raw-derived cubic directions, not full recovery",
+    "weights_sha256": "01f7b3e504dd48dcb7e19d4791f5c895b308231b9fe5bef15597f76826d2d15e",
+    "mp_decimal_digits": 80,
+    "quad_significand_bits": 113,
+    "both_observation_outputs": "float64 after complete high-precision difference",
+    "relative_difference": 0.0,
+    "mp80_raw_queries": 192,
+    "binary128_raw_queries": 192,
+    "elapsed_seconds": 0.7251413260019035
+  },
+  "checkpoint": {
+    "status": "pass",
+    "scope": "synthetic zero-cubic acquisition fixture; decoder failure expected",
+    "first_run_directions": 20,
+    "resumed_new_directions": 60,
+    "third_run_new_directions": 0,
+    "full_required_directions": 80,
+    "first_anchor_saved_before_interrupt": [
+      "observations_0_1_2.partial.npz"
+    ],
+    "stale_protocol_rejected_without_query": true,
+    "different_query_seed_rejected_without_query": true,
+    "raw_network_queries": 0,
+    "resume_checkpoint_record": {
+      "reused": true,
+      "file": "/tmp/recovery_resume_fixture_i3xoxfxq/observations_0_1_2.npz",
+      "reused_anchors": 1,
+      "new_anchors": 3,
+      "identity": "b05de935a8840faa98e0295f3e779023270498fc9c8401d0bab54b283c3106d6",
+      "contents": "cubic coefficients and interpolation residuals only; all recovery recomputed; atomic per-anchor prefix commits"
+    }
+  },
+  "accounting": {
+    "status": "pass",
+    "scope": "artificial recovery interruption and terminal-stage reuse",
+    "invocation_new_raw_queries": [
+      6,
+      6,
+      0
+    ],
+    "selected_stage_raw_queries": [
+      6,
+      6,
+      6
+    ],
+    "preserved_history_invocations": 2,
+    "preserved_history_raw_queries": 12,
+    "preserved_reused_stage_seconds": true,
+    "caught_interrupt_has_terminal_incomplete_report": true,
+    "external_interrupt_history_marked_lower_bound": true,
+    "historical_snapshot_immutable": true,
+    "query_accounting_explicitly_non_cumulative": true
+  }
+}

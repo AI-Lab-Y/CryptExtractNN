@@ -1,0 +1,79 @@
+[
+  {
+    "architecture": "(2,12,3,4,16)",
+    "run_id": "M01",
+    "seed": "0",
+    "time_seconds": "24.668",
+    "raw_queries": "668376",
+    "output_raw": "5.29258e-09",
+    "param_raw": "3.507803e-09",
+    "output_display": "5.293\\!\\times\\!10^{-9}",
+    "param_display": "3.508\\!\\times\\!10^{-9}"
+  },
+  {
+    "architecture": "(2,16,2,8,24)",
+    "run_id": "M04",
+    "seed": "0",
+    "time_seconds": "72.913",
+    "raw_queries": "1311552",
+    "output_raw": "4.52048e-08",
+    "param_raw": "1.180009e-08",
+    "output_display": "4.521\\!\\times\\!10^{-8}",
+    "param_display": "1.181\\!\\times\\!10^{-8}"
+  },
+  {
+    "architecture": "(3,12,2,6,18)",
+    "run_id": "M13",
+    "seed": "20261122",
+    "time_seconds": "51.002",
+    "raw_queries": "944376",
+    "output_raw": "1.940945e-08",
+    "param_raw": "3.954585e-09",
+    "output_display": "1.941\\!\\times\\!10^{-8}",
+    "param_display": "3.955\\!\\times\\!10^{-9}"
+  },
+  {
+    "architecture": "(3,12,3,4,16)",
+    "run_id": "M07",
+    "seed": "0",
+    "time_seconds": "52.306",
+    "raw_queries": "929112",
+    "output_raw": "4.355936e-08",
+    "param_raw": "1.466082e-08",
+    "output_display": "4.356\\!\\times\\!10^{-8}",
+    "param_display": "1.467\\!\\times\\!10^{-8}"
+  },
+  {
+    "architecture": "(4,16,2,8,24)",
+    "run_id": "M14",
+    "seed": "20261122",
+    "time_seconds": "188.887",
+    "raw_queries": "1645002",
+    "output_raw": "1.457081e-08",
+    "param_raw": "1.555717e-08",
+    "output_display": "1.458\\!\\times\\!10^{-8}",
+    "param_display": "1.556\\!\\times\\!10^{-8}"
+  },
+  {
+    "architecture": "(5,20,2,10,32)",
+    "run_id": "M15",
+    "seed": "20261122",
+    "time_seconds": "609.100",
+    "raw_queries": "2738850",
+    "output_raw": "5.512353e-07",
+    "param_raw": "3.503105e-07",
+    "output_display": "5.513\\!\\times\\!10^{-7}",
+    "param_display": "3.504\\!\\times\\!10^{-7}"
+  },
+  {
+    "architecture": "(6,20,2,10,40)",
+    "run_id": "M11",
+    "seed": "1",
+    "time_seconds": "1510.812",
+    "raw_queries": "4994322",
+    "output_raw": "2.391985e-05",
+    "param_raw": "0.000216363",
+    "output_display": "2.392\\!\\times\\!10^{-5}",
+    "param_display": "2.164\\!\\times\\!10^{-4}"
+  }
+]

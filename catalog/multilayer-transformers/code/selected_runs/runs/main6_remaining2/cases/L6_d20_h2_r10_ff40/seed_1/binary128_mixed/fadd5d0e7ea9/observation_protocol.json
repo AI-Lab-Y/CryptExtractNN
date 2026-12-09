@@ -1,0 +1,33 @@
+{
+  "observation_implementation_version": 2,
+  "weights_sha256": "28ae17481180177fe8d2139eea17c00f8572fca85d2e16852d499fadfb00fd3e",
+  "precision": "binary128_mixed",
+  "raw_backend_hashes": {
+    "quad_backend.py": "de1980d728f01ff6403b6e23e8102bedccd0ae94a6377e466422183e4ad03fd9",
+    "quad_backend.cpp": "bc6cb672e178ca5d567c6310eff5c8cca13e310bbb7bdaff78a2ea57cdf3830a",
+    "model.py": "dc838a68f331205212e9eeb8909bbd22a489b6c63fcecb8aa54d1f76f990dfd1",
+    "radial.py": "d7569b2adc5b4b452ae021cdcf5df4bb2b785f953fa592331820e2daa30f77b5"
+  },
+  "radial": {
+    "eta": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "mp_dps": 80
+  },
+  "ffn_observation": {
+    "tau": 0.001,
+    "anchor_sampling": "sphere",
+    "num_directions": 1360,
+    "num_anchors": 28,
+    "cubic_estimator": "eight_point",
+    "cubic_fit_radius": null,
+    "cubic_fit_degree": null,
+    "cubic_fit_nodes": null
+  },
+  "probe_seed": 10000
+}

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "scope": "release integration; no recovery and no raw queries",
+  "raw_queries_added": 0,
+  "checks": {
+    "legal_inapplicable_target_generation": true,
+    "three_float64_seeds_distinct": true,
+    "saved_configuration_exact_replay": true,
+    "repeated_generation_reuses_exact_targets": true,
+    "stored_arrays_match_direct_seeded_generator": true,
+    "uniform_interval_verified": true,
+    "one_head_completion_obstruction_rejected_before_queries": true,
+    "cli_and_runtime_preflight_agree": true,
+    "concurrent_native_build_atomic_and_loadable": true,
+    "compiler_temporary_files_cleaned": true
+  },
+  "validated_source_sha256": {
+    "toolkit.py": "2f6acd8093dc979a49d96a99a858789dc1e46be9cb14fa8c6eb6f67df311bd98",
+    "src/toolkit_config.py": "578aa50c54244eb921ae500ebd49cb047adcca23e8eaa9eb46cb0f1264115a71",
+    "src/quad_backend.py": "de1980d728f01ff6403b6e23e8102bedccd0ae94a6377e466422183e4ad03fd9",
+    "src/run_suite.py": "ca07c3bfe8d72d93499acd1b7c0a8987743a8596930313227e00a6b8f59f6a54"
+  },
+  "test_script_sha256": "1907699f01d37eb4b55fa3a8bb130fa46ad737afd677a3471d133d94981a04aa"
+}

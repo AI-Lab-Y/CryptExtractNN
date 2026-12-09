@@ -2,7 +2,7 @@
 
 Xiaoen Lin, Ruijie Ma, Yi Chen, Hongbo Yu, Anyu Wang, and Xiaoyun Wang
 
-[Cryptology ePrint Archive, Report 2026/3082](https://eprint.iacr.org/2026/3082)
+[Cryptology ePrint Archive, Report 2026/3082](https://eprint.iacr.org/2026/3082.pdf) · [Source Code & Verification](code/README.md)
 
 **To our knowledge, this is the first black-box recovery of all projection weights across multiple layers of a bias-free causal Transformer with pre-RMSNorm, rotary attention and SwiGLU.**
 

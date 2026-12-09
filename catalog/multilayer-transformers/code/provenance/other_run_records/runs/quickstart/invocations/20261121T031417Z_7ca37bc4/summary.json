@@ -1,0 +1,70 @@
+{
+  "case_count": 3,
+  "status_counts": {
+    "success": 3
+  },
+  "full_network_successes": 3,
+  "rows": [
+    {
+      "architecture": "L2_d12_h3_r4_ff16",
+      "seed": 0,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 3.638298685444021e-10,
+      "raw_queries": 668396,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 668396
+      },
+      "elapsed_seconds": 24.668278232999995,
+      "weights_sha256": "ded3c010bed31df7d612993bbba360bbcc6fe3baeb1ecf1bbd9b5c6ec96714bd",
+      "configuration_sha256": "07c22787bb2385f9726defeb8b6295f9ef4a90e94af342c470e5d9ff7f6b61db",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/quickstart/cases/L2_d12_h3_r4_ff16/seed_0/binary128_mixed/07c22787bb23/report.json"
+    },
+    {
+      "architecture": "L2_d12_h3_r4_ff16",
+      "seed": 1,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 3.0042480216848608e-12,
+      "raw_queries": 668396,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 668396
+      },
+      "elapsed_seconds": 24.89624614500002,
+      "weights_sha256": "1da0fe373bae438570d4791b0f7cb9e4f6fb02b4d6ad933fe6f27822fe890b31",
+      "configuration_sha256": "07c22787bb2385f9726defeb8b6295f9ef4a90e94af342c470e5d9ff7f6b61db",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/quickstart/cases/L2_d12_h3_r4_ff16/seed_1/binary128_mixed/07c22787bb23/report.json"
+    },
+    {
+      "architecture": "L2_d12_h3_r4_ff16",
+      "seed": 2,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 5.1895748181551214e-11,
+      "raw_queries": 668396,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 668396
+      },
+      "elapsed_seconds": 24.614486478000003,
+      "weights_sha256": "58745d3499a88f4f17671220dfe3d583b1039a77bb7a96bbfb9a2906d57a2045",
+      "configuration_sha256": "07c22787bb2385f9726defeb8b6295f9ef4a90e94af342c470e5d9ff7f6b61db",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/quickstart/cases/L2_d12_h3_r4_ff16/seed_2/binary128_mixed/07c22787bb23/report.json"
+    }
+  ],
+  "note": "generated_only and selected_stages_completed are not full-network recovery successes; incomplete/resource-limited runs are not mathematical failures."
+}

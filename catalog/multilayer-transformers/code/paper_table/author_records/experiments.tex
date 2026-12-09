@@ -1,0 +1,77 @@
+\section{Experimental Evaluation}\label{sec:experiments}
+We evaluate full-network parameter recovery, the accuracy of recovered
+outputs and weights, and the query and running-time costs across network
+sizes. We test the recovery method on seven synthetic Transformer architectures
+ranging in depth from two to six layers.
+
+\subsection{Experimental Setup and Metrics}
+The targets follow Section~\ref{sec:architecture}, with equal-width layers,
+no learned RMSNorm gains, and $d=12,16,20$. Each satisfies the necessary
+counts in Table~\ref{tab:conditions} and uses the smallest count-admissible
+$k$. Experiments were run on a computer with an AMD Ryzen 5 5600H CPU.
+For numerical precision, we use binary128 for network evaluations and
+finite differences, and binary64 for interpolation and matrix decompositions.
+
+Each recovered network is evaluated on 1,220 input sequences, with
+lengths up to 11 and scales between $0.17$ and $6$. Of these, 1,200 are
+evaluated by an independent binary64 forward implementation using
+exported binary64 weights. Let $\mathcal X_{\mathrm{test}}$ be the full
+test set, $\boldsymbol\theta$ the target projection-entry vector,
+and $\widehat{\boldsymbol\theta}_{\mathrm{aligned}}$ its recovered estimate
+after function-preserving alignment. The maximum absolute errors are
+\[
+\begin{aligned}
+ E_{\mathrm{out}}&=
+ \max_{\mathbf X\in\mathcal X_{\mathrm{test}}}
+ \|\widehat{\mathcal F}_n(\mathbf X)-\mathcal F_n(\mathbf X)\|_{\max},\\
+ E_{\mathrm{param}}&=
+ \|\widehat{\boldsymbol\theta}_{\mathrm{aligned}}
+       -\boldsymbol\theta\|_{\max},
+\end{aligned}
+\]
+where $n$ is the input length and $\|\cdot\|_{\max}$ denotes the largest
+absolute entry. Output errors cover all tokens and coordinates, using
+the recovered network before alignment. Parameter alignment permits
+within-layer component permutations, paired Q/K basis changes commuting
+with RoPE, inverse V/O basis changes, and reciprocal up/down scaling.
+
+\subsection{Results}
+Table~\ref{tab:experiment-suite} reports full projection-weight recovery
+for all seven architectures, including the six-layer configuration.
+
+\begin{table}[htb]
+\centering
+\caption{Recovery accuracy and measured cost across network sizes.}
+\label{tab:experiment-suite}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Architecture$^{a}$ & $k$ & Time (s) & Queries$^{b}$ & $E_{\mathrm{out}}$ & $E_{\mathrm{param}}$\\
+\midrule
+$(2,12,3,4,16)$ & 8 & 24.668 & $668{,}376$ & $5.293\!\times\!10^{-9}$ & $3.508\!\times\!10^{-9}$\\
+$(2,16,2,8,24)$ & 9 & 72.913 & $1{,}311{,}552$ & $4.521\!\times\!10^{-8}$ & $1.181\!\times\!10^{-8}$\\
+\addlinespace[2pt]
+$(3,12,2,6,18)$ & 9 & 51.002 & $944{,}376$ & $1.941\!\times\!10^{-8}$ & $3.955\!\times\!10^{-9}$\\
+$(3,12,3,4,16)$ & 9 & 52.306 & $929{,}112$ & $4.356\!\times\!10^{-8}$ & $1.467\!\times\!10^{-8}$\\
+\addlinespace[2pt]
+$(4,16,2,8,24)$ & 11 & 188.887 & $1{,}645{,}002$ & $1.458\!\times\!10^{-8}$ & $1.556\!\times\!10^{-8}$\\
+$(5,20,2,10,32)$ & 13 & 609.100 & $2{,}738{,}850$ & $5.513\!\times\!10^{-7}$ & $3.504\!\times\!10^{-7}$\\
+$(6,20,2,10,40)$ & 15 & 1510.812 & $4{,}994{,}322$ & $2.392\!\times\!10^{-5}$ & $2.164\!\times\!10^{-4}$\\
+\bottomrule
+\end{tabular*}
+\smallskip
+\parbox{\textwidth}{\footnotesize
+$^a$ Architecture is $(L,d,H^{(1)},d_{\mathrm{head}},d_{\mathrm{ffn}}^{(1)})$:
+layer count, state width, heads per layer, head width, and FFN width per layer.
+Error entries are rounded upward.
+\par\smallskip
+$^b$ Queries count network evaluations during recovery, excluding validation.
+All experiments use $q_{\mathrm{scale}}=6$ and $q_{\mathrm{cubic}}=8$.
+After accounting for these sampling factors, the measured counts are
+comparable in magnitude to the budgets in Section~\ref{sec:query-counts},
+with differences due to oversampling and implementation-level reductions
+in the required observations.}
+\end{table}
+
+\FloatBarrier

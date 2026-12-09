@@ -1,0 +1,18 @@
+{
+  "L2_d12_h3_r4_ff16": {
+    "ffn_dimension_checks_pass": true,
+    "attention_dimension_checks_pass": true,
+    "all_dimension_checks_pass": true,
+    "ffn_k": 8,
+    "D3": 120,
+    "D4": 330,
+    "target_V3_dimension": 72,
+    "target_W4_dimension": 65,
+    "W4_nullity_lower_bound": 0,
+    "total_heads": 6,
+    "total_ffn_units": 32,
+    "total_heads_le_d": true,
+    "score_solve_necessary_r_squared_le_d_times_d_plus_1_over_2": true,
+    "note": "Only necessary decoder dimension checks, not a success guarantee; numerical ranks are measured during recovery."
+  }
+}

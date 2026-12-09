@@ -1,0 +1,281 @@
+{
+  "scope": "Historical target fingerprints only; no hidden target parameters are recovery input",
+  "fixtures": [
+    {
+      "name": "L2_d12_h3_r4_ff16",
+      "seed": 0,
+      "target_configuration": {
+        "architecture": {
+          "layers": 2,
+          "d_model": 12,
+          "heads": 3,
+          "d_head": 4,
+          "d_ff": 16
+        },
+        "seed": 0,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "fda7d2812834dba538bef1fb9cf1ebcd1b8d906578239fbed26ba87280af5246",
+      "weights_sha256": "ded3c010bed31df7d612993bbba360bbcc6fe3baeb1ecf1bbd9b5c6ec96714bd"
+    },
+    {
+      "name": "L2_d12_h3_r4_ff16",
+      "seed": 1,
+      "target_configuration": {
+        "architecture": {
+          "layers": 2,
+          "d_model": 12,
+          "heads": 3,
+          "d_head": 4,
+          "d_ff": 16
+        },
+        "seed": 1,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "a8a1fa8692d83b8913aca26a10ec5fdab7c6c663ee64033b21de3dccf82c9c67",
+      "weights_sha256": "1da0fe373bae438570d4791b0f7cb9e4f6fb02b4d6ad933fe6f27822fe890b31"
+    },
+    {
+      "name": "L2_d12_h3_r4_ff16",
+      "seed": 2,
+      "target_configuration": {
+        "architecture": {
+          "layers": 2,
+          "d_model": 12,
+          "heads": 3,
+          "d_head": 4,
+          "d_ff": 16
+        },
+        "seed": 2,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "354833fd9de30838d3ad1231482c3fe978e55131723ca26d3f7828260b3a77f1",
+      "weights_sha256": "58745d3499a88f4f17671220dfe3d583b1039a77bb7a96bbfb9a2906d57a2045"
+    },
+    {
+      "name": "L2_d16_h2_r8_ff24",
+      "seed": 0,
+      "target_configuration": {
+        "architecture": {
+          "layers": 2,
+          "d_model": 16,
+          "heads": 2,
+          "d_head": 8,
+          "d_ff": 24
+        },
+        "seed": 0,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "73347c180b124fc5b5d497a7a71c7e09d86e9337ec8ad997caec6e607ec500d3",
+      "weights_sha256": "df33022dd415ea9652b1fedf9079de3e6b6d51d5ee8be736007032cd4261a73c"
+    },
+    {
+      "name": "L2_d16_h2_r8_ff24",
+      "seed": 1,
+      "target_configuration": {
+        "architecture": {
+          "layers": 2,
+          "d_model": 16,
+          "heads": 2,
+          "d_head": 8,
+          "d_ff": 24
+        },
+        "seed": 1,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "05a77cf90bac2cc986021edff9f3790850183f004aa4816b32031c21280e4716",
+      "weights_sha256": "35f44dcc3b8a929b0e4bcc4b2225c27683394f843399bfb04324706396dec800"
+    },
+    {
+      "name": "L2_d16_h2_r8_ff24",
+      "seed": 2,
+      "target_configuration": {
+        "architecture": {
+          "layers": 2,
+          "d_model": 16,
+          "heads": 2,
+          "d_head": 8,
+          "d_ff": 24
+        },
+        "seed": 2,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "64781f261d34b1ba238d0e24e7a8dce1e65d98c577ab4082fd7faf7d77070e13",
+      "weights_sha256": "c2ed92706621e653dd25306490983df72e2eba0f2247738a974674d8012d9508"
+    },
+    {
+      "name": "L3_d12_h3_r4_ff16",
+      "seed": 0,
+      "target_configuration": {
+        "architecture": {
+          "layers": 3,
+          "d_model": 12,
+          "heads": 3,
+          "d_head": 4,
+          "d_ff": 16
+        },
+        "seed": 0,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "409c91067d307812195aa101f2e62fc224ae50309b314cdbeb395b36a2160a83",
+      "weights_sha256": "5f28fadc579a956ca57885b333f0f6ae0597ffe1b67387a722167c362fdbf233"
+    },
+    {
+      "name": "L3_d12_h3_r4_ff16",
+      "seed": 1,
+      "target_configuration": {
+        "architecture": {
+          "layers": 3,
+          "d_model": 12,
+          "heads": 3,
+          "d_head": 4,
+          "d_ff": 16
+        },
+        "seed": 1,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "fc3af1edc8fb464f6f5fc07f45e6a539c773759b9e6c5bfac348d1c13e0095af",
+      "weights_sha256": "5430f7044df4e2540d2c59d0cedc9be0fe1ee4132a9d732ea0874f86984b3231"
+    },
+    {
+      "name": "L3_d12_h3_r4_ff16",
+      "seed": 2,
+      "target_configuration": {
+        "architecture": {
+          "layers": 3,
+          "d_model": 12,
+          "heads": 3,
+          "d_head": 4,
+          "d_ff": 16
+        },
+        "seed": 2,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "2365e65e62a1dcb88a9819b9bcabf62785bb4204b0ba68250c36c086269230a0",
+      "weights_sha256": "8722fc77b00972575bdddecf4508c876c70cc217d7817ff62a3197fc0b30b130"
+    },
+    {
+      "name": "L6_d20_h2_r10_ff40",
+      "seed": 0,
+      "target_configuration": {
+        "architecture": {
+          "layers": 6,
+          "d_model": 20,
+          "heads": 2,
+          "d_head": 10,
+          "d_ff": 40
+        },
+        "seed": 0,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "86c012b26ba17d622ad6fbbe17f11cbbe072648564525f14666da66103fefbac",
+      "weights_sha256": "64889173ebf735b6cc208816b2cf3210371d03e2faeb0fa0669cb9ac1b7c6b54"
+    },
+    {
+      "name": "L6_d20_h2_r10_ff40",
+      "seed": 1,
+      "target_configuration": {
+        "architecture": {
+          "layers": 6,
+          "d_model": 20,
+          "heads": 2,
+          "d_head": 10,
+          "d_ff": 40
+        },
+        "seed": 1,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "7c112a77cd16165b65bf6564584233f5ead8d6e5ec29836e3b4aff373f9e57f7",
+      "weights_sha256": "28ae17481180177fe8d2139eea17c00f8572fca85d2e16852d499fadfb00fd3e"
+    },
+    {
+      "name": "L6_d20_h2_r10_ff40",
+      "seed": 2,
+      "target_configuration": {
+        "architecture": {
+          "layers": 6,
+          "d_model": 20,
+          "heads": 2,
+          "d_head": 10,
+          "d_ff": 40
+        },
+        "seed": 2,
+        "generation": {
+          "distribution": "fan_in_normal",
+          "scale": 0.3,
+          "dtype": "float64",
+          "eps_norm": 0.001,
+          "rope_base": 10000.0
+        }
+      },
+      "target_configuration_sha256": "1cb6a9c69c484849f68181e8476bd7b829a3fa0b058f734e56e56118c28edd87",
+      "weights_sha256": "be34a126c3d148a0b071d70b9a0fb63af2251facfd2abbfaf551e1cd714852bf"
+    }
+  ]
+}

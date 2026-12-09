@@ -1,0 +1,4 @@
+description_as_reported,status_as_reported,elapsed_seconds_as_reported,raw_F_queries_as_reported,source_line
+中断前调用,incomplete_interrupted,1008.591,3814128,325
+最终续跑调用,success,612.594,1338662,326
+两个调用的记录合计,历史累计,1621.184,5152790,327

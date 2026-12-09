@@ -1,0 +1,130 @@
+{
+  "case_count": 6,
+  "status_counts": {
+    "success": 6
+  },
+  "full_network_successes": 6,
+  "rows": [
+    {
+      "architecture": "L3_d12_h3_r4_ff16",
+      "seed": 0,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 2.645638744086071e-09,
+      "raw_queries": 929132,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 929132
+      },
+      "elapsed_seconds": 52.305905959,
+      "weights_sha256": "5f28fadc579a956ca57885b333f0f6ae0597ffe1b67387a722167c362fdbf233",
+      "configuration_sha256": "a509c57d0be157f89e92a91215c37cc32cbb3df7c12fc4d7ac00bec6af677b59",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L3_d12_h3_r4_ff16/seed_0/binary128_mixed/a509c57d0be1/report.json"
+    },
+    {
+      "architecture": "L3_d12_h3_r4_ff16",
+      "seed": 1,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 6.350830826165364e-10,
+      "raw_queries": 929132,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 929132
+      },
+      "elapsed_seconds": 51.895255838,
+      "weights_sha256": "5430f7044df4e2540d2c59d0cedc9be0fe1ee4132a9d732ea0874f86984b3231",
+      "configuration_sha256": "a509c57d0be157f89e92a91215c37cc32cbb3df7c12fc4d7ac00bec6af677b59",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L3_d12_h3_r4_ff16/seed_1/binary128_mixed/a509c57d0be1/report.json"
+    },
+    {
+      "architecture": "L3_d12_h3_r4_ff16",
+      "seed": 2,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 1.044672534906819e-08,
+      "raw_queries": 929132,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 929132
+      },
+      "elapsed_seconds": 52.13770788800001,
+      "weights_sha256": "8722fc77b00972575bdddecf4508c876c70cc217d7817ff62a3197fc0b30b130",
+      "configuration_sha256": "a509c57d0be157f89e92a91215c37cc32cbb3df7c12fc4d7ac00bec6af677b59",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L3_d12_h3_r4_ff16/seed_2/binary128_mixed/a509c57d0be1/report.json"
+    },
+    {
+      "architecture": "L2_d16_h2_r8_ff24",
+      "seed": 0,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 2.998237274153935e-09,
+      "raw_queries": 1311572,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 1311572
+      },
+      "elapsed_seconds": 72.912871693,
+      "weights_sha256": "df33022dd415ea9652b1fedf9079de3e6b6d51d5ee8be736007032cd4261a73c",
+      "configuration_sha256": "0eba404430d970435f513160bf1e91861ff53710f56c5f1c7b6dbc090f015e94",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L2_d16_h2_r8_ff24/seed_0/binary128_mixed/0eba404430d9/report.json"
+    },
+    {
+      "architecture": "L2_d16_h2_r8_ff24",
+      "seed": 1,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 3.543149345364757e-10,
+      "raw_queries": 1311572,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 1311572
+      },
+      "elapsed_seconds": 72.69933793500002,
+      "weights_sha256": "35f44dcc3b8a929b0e4bcc4b2225c27683394f843399bfb04324706396dec800",
+      "configuration_sha256": "0eba404430d970435f513160bf1e91861ff53710f56c5f1c7b6dbc090f015e94",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L2_d16_h2_r8_ff24/seed_1/binary128_mixed/0eba404430d9/report.json"
+    },
+    {
+      "architecture": "L2_d16_h2_r8_ff24",
+      "seed": 2,
+      "status": "success",
+      "ffn": "success",
+      "attention": "success",
+      "order": "success",
+      "heldout": "success",
+      "maximum_relative_error": 1.2393916743887111e-08,
+      "raw_queries": 1311572,
+      "raw_query_counts": {
+        "float64": 0,
+        "mp80": 0,
+        "binary128": 1311572
+      },
+      "elapsed_seconds": 72.76236806500003,
+      "weights_sha256": "c2ed92706621e653dd25306490983df72e2eba0f2247738a974674d8012d9508",
+      "configuration_sha256": "0eba404430d970435f513160bf1e91861ff53710f56c5f1c7b6dbc090f015e94",
+      "report_path": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/original_remaining6/cases/L2_d16_h2_r8_ff24/seed_2/binary128_mixed/0eba404430d9/report.json"
+    }
+  ],
+  "note": "generated_only and selected_stages_completed are not full-network recovery successes; incomplete/resource-limited runs are not mathematical failures."
+}

@@ -1,0 +1,1 @@
+Historical completed cases only: six successful ordered networks and all twelve original float64 target networks. These reports were produced before the toolkit wrapper; their absolute original paths are historical metadata. Use toolkit.py verify --output reference_results for relocated independent evaluation. See validation/known_results.md for incomplete cases.

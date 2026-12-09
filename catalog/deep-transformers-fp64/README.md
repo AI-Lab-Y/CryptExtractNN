@@ -2,6 +2,8 @@
 
 Xiaoen Lin, Ruijie Ma, Jiaming Liu, Yi Chen, Hongbo Yu, Anyu Wang, and Xiaoyun Wang
 
+[arXiv:2612.10685](https://arxiv.org/abs/2612.10685) · [Source Code](code/README.md)
+
 **End-to-end recovery with float64 forward evaluations reached 24 layers at hidden width 32 and 12 layers at hidden width 128.**
 
 ## Abstract

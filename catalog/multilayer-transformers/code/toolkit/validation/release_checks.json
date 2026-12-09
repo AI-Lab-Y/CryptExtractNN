@@ -1,0 +1,71 @@
+{
+  "release_version": "20261121.1",
+  "status": "passed_with_documented_scope",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "new_complete_recovery_test": {
+    "architecture": "L2_d12_h3_r4_ff16",
+    "weight_seeds": [
+      0,
+      1,
+      2
+    ],
+    "precision": "binary128_mixed",
+    "raw_queries_per_case": 668396,
+    "independent_input_count_per_case": 24,
+    "maximum_relative_errors": [
+      2.965779210690322e-10,
+      2.7280383060510733e-12,
+      2.493648573809971e-10
+    ],
+    "end_to_end_success_count": 3,
+    "evidence": "release_smoke_independent_validation.json"
+  },
+  "cli_regressions": {
+    "count": 10,
+    "passed": 10,
+    "command": "python validation/test_cli.py"
+  },
+  "checks": [
+    {
+      "evidence": "generation_checks.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "test_runtime_portability.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "test_runtime_accounting.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "test_release_integration.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "target_resolution_checks.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "export_roundtrip.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "relocation_checks.json",
+      "status": "passed"
+    }
+  ],
+  "historical_reference_rechecks": {
+    "passed": 6,
+    "evidence": "bundled_reference_verification.json"
+  },
+  "limitations": [
+    "Six-layer cases have not completed full recovery; see known_results.md.",
+    "mp80 full recovery and native Windows execution are not release-validated.",
+    "normal/uniform distributions verified for generation only.",
+    "Generation and necessary dimension checks do not certify recovery success.",
+    "Same-output concurrent writers are not supported."
+  ],
+  "packaging": "Pure source distribution plus configs, reference weights/recovered results and validation records. No precompiled native library or probe cache."
+}

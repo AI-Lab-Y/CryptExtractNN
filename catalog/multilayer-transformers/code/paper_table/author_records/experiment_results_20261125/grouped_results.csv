@@ -1,0 +1,8 @@
+structure,layers_L,input_width_d,heads_per_layer,head_width,ffn_units_per_layer,total_heads_H,total_ffn_units_m,local_dimension_k,run_ids,target_count,fresh_cost_run_ids,fresh_elapsed_median_seconds,fresh_elapsed_min_seconds,fresh_elapsed_max_seconds,fresh_recovery_raw_F_queries_per_target,output_default_and_extended_max_relative,output_default_and_extended_max_absolute,parameters_max_absolute,parameters_aggregate_relative_frobenius_max,QK_joint_max_relative_frobenius
+L2_d12_h3_r4_ff16,2,12,3,4,16,6,32,8,M01;M02;M03,3,M01;M02;M03,24.668,24.614,24.896,668376,7.540714e-10,5.29258e-09,3.507803e-09,1.016994e-09,8.734899e-10
+L2_d16_h2_r8_ff24,2,16,2,8,24,4,48,9,M04;M05;M06,3,M04;M05;M06,72.762,72.699,72.913,1311552,4.867488e-08,1.517215e-07,9.445112e-08,2.73663e-08,4.928895e-09
+L3_d12_h3_r4_ff16,3,12,3,4,16,9,48,9,M07;M08;M09,3,M07;M08;M09,52.138,51.895,52.306,929112,1.060796e-08,9.553474e-08,1.61652e-08,2.930012e-09,3.02217e-09
+L6_d20_h2_r10_ff40,6,20,2,10,40,12,240,15,M10;M11;M12,3,M11;M12,1513.85,1510.812,1516.888,4994322,3.43702e-06,2.391985e-05,0.000216363,3.645944e-05,6.651319e-06
+L3_d12_h2_r6_ff18,3,12,2,6,18,6,54,9,M13,1,M13,51.002,51.002,51.002,944376,5.728942e-09,1.940945e-08,3.954585e-09,1.079485e-09,3.076562e-10
+L4_d16_h2_r8_ff24,4,16,2,8,24,8,96,11,M14,1,M14,188.887,188.887,188.887,1645002,2.76784e-09,1.457081e-08,1.555717e-08,3.865711e-09,8.977304e-10
+L5_d20_h2_r10_ff32,5,20,2,10,32,10,160,13,M15,1,M15,609.1,609.1,609.1,2738850,6.83222e-08,5.512353e-07,3.503105e-07,5.221128e-08,8.414512e-09

@@ -1,0 +1,140 @@
+{
+  "scope": "New 24-input evaluation only, no recovery rerun",
+  "seed": 20261208,
+  "lengths": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    11
+  ],
+  "scales": [
+    0.17,
+    0.6,
+    1.7,
+    6.0
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "threadpools_during_test": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "evaluator_sha256": "52bcbeaf23292c0acba4e8b34be5fffc49ce5f035f1538d85ed70543f6ee0f48",
+  "forward_sha256": "662b7639cac00a3096660c322461173289d753de3779ca0dc9bb4bbbeb514624",
+  "source_csv_sha256": "79eb65ebfbe55bbf1277d1d3a7aa38a7bafc14e01ff30a93e03e7be3ebee46d9",
+  "summary": [
+    {
+      "id": "M01",
+      "architecture": "L2_d12_h3_r4_ff16",
+      "target_seed": 0,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 2.574311772346687e-10,
+      "max_absolute_error": 1.4278382920451804e-09,
+      "max_residual_update_relative_error": 2.592640739157775e-10,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.186623
+    },
+    {
+      "id": "M04",
+      "architecture": "L2_d16_h2_r8_ff24",
+      "target_seed": 0,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 3.3001819624070514e-09,
+      "max_absolute_error": 1.117171399833694e-08,
+      "max_residual_update_relative_error": 3.308626757890906e-09,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.183693
+    },
+    {
+      "id": "M13",
+      "architecture": "L3_d12_h2_r6_ff18",
+      "target_seed": 20261122,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 2.2294363986036395e-09,
+      "max_absolute_error": 1.173884611738174e-08,
+      "max_residual_update_relative_error": 2.2179608147145942e-09,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.225341
+    },
+    {
+      "id": "M07",
+      "architecture": "L3_d12_h3_r4_ff16",
+      "target_seed": 0,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 4.0444281773695665e-09,
+      "max_absolute_error": 1.5707687928134817e-08,
+      "max_residual_update_relative_error": 3.957365412106199e-09,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.255822
+    },
+    {
+      "id": "M14",
+      "architecture": "L4_d16_h2_r8_ff24",
+      "target_seed": 20261122,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 1.462880395270303e-09,
+      "max_absolute_error": 6.039670097379712e-09,
+      "max_residual_update_relative_error": 1.3704692119933005e-09,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.36941
+    },
+    {
+      "id": "M15",
+      "architecture": "L5_d20_h2_r10_ff32",
+      "target_seed": 20261122,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 2.985912951481398e-08,
+      "max_absolute_error": 2.449545031257827e-07,
+      "max_residual_update_relative_error": 3.6189210751674694e-08,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.562893
+    },
+    {
+      "id": "M11",
+      "architecture": "L6_d20_h2_r10_ff40",
+      "target_seed": 1,
+      "input_count": 24,
+      "output_threshold": 0.001,
+      "output_pass": true,
+      "max_relative_error": 8.893214429965009e-07,
+      "max_absolute_error": 8.08937413021571e-06,
+      "max_residual_update_relative_error": 8.942716348096428e-07,
+      "posthoc_layer_assignment_correct": true,
+      "seconds": 0.902335
+    }
+  ]
+}

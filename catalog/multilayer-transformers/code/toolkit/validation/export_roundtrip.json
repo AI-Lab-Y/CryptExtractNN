@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "matrices": {
+    "layer_0_head_0_Q": [
+      4,
+      12
+    ],
+    "layer_0_head_0_K": [
+      4,
+      12
+    ],
+    "layer_0_head_0_V": [
+      4,
+      12
+    ],
+    "layer_0_head_0_O": [
+      12,
+      4
+    ],
+    "layer_0_head_1_Q": [
+      4,
+      12
+    ],
+    "layer_0_head_1_K": [
+      4,
+      12
+    ],
+    "layer_0_head_1_V": [
+      4,
+      12
+    ],
+    "layer_0_head_1_O": [
+      12,
+      4
+    ],
+    "layer_0_head_2_Q": [
+      4,
+      12
+    ],
+    "layer_0_head_2_K": [
+      4,
+      12
+    ],
+    "layer_0_head_2_V": [
+      4,
+      12
+    ],
+    "layer_0_head_2_O": [
+      12,
+      4
+    ],
+    "layer_0_gate": [
+      16,
+      12
+    ],
+    "layer_0_up": [
+      16,
+      12
+    ],
+    "layer_0_down": [
+      12,
+      16
+    ],
+    "layer_1_head_0_Q": [
+      4,
+      12
+    ],
+    "layer_1_head_0_K": [
+      4,
+      12
+    ],
+    "layer_1_head_0_V": [
+      4,
+      12
+    ],
+    "layer_1_head_0_O": [
+      12,
+      4
+    ],
+    "layer_1_head_1_Q": [
+      4,
+      12
+    ],
+    "layer_1_head_1_K": [
+      4,
+      12
+    ],
+    "layer_1_head_1_V": [
+      4,
+      12
+    ],
+    "layer_1_head_1_O": [
+      12,
+      4
+    ],
+    "layer_1_head_2_Q": [
+      4,
+      12
+    ],
+    "layer_1_head_2_K": [
+      4,
+      12
+    ],
+    "layer_1_head_2_V": [
+      4,
+      12
+    ],
+    "layer_1_head_2_O": [
+      12,
+      4
+    ],
+    "layer_1_gate": [
+      16,
+      12
+    ],
+    "layer_1_up": [
+      16,
+      12
+    ],
+    "layer_1_down": [
+      12,
+      16
+    ],
+    "layer_2_head_0_Q": [
+      4,
+      12
+    ],
+    "layer_2_head_0_K": [
+      4,
+      12
+    ],
+    "layer_2_head_0_V": [
+      4,
+      12
+    ],
+    "layer_2_head_0_O": [
+      12,
+      4
+    ],
+    "layer_2_head_1_Q": [
+      4,
+      12
+    ],
+    "layer_2_head_1_K": [
+      4,
+      12
+    ],
+    "layer_2_head_1_V": [
+      4,
+      12
+    ],
+    "layer_2_head_1_O": [
+      12,
+      4
+    ],
+    "layer_2_head_2_Q": [
+      4,
+      12
+    ],
+    "layer_2_head_2_K": [
+      4,
+      12
+    ],
+    "layer_2_head_2_V": [
+      4,
+      12
+    ],
+    "layer_2_head_2_O": [
+      12,
+      4
+    ],
+    "layer_2_gate": [
+      16,
+      12
+    ],
+    "layer_2_up": [
+      16,
+      12
+    ],
+    "layer_2_down": [
+      12,
+      16
+    ]
+  },
+  "array_equality": "exact float64",
+  "overwrite_refused": true
+}

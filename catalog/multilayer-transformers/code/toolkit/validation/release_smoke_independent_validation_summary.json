@@ -1,0 +1,27 @@
+{
+  "case_count": 3,
+  "independently_passed": 3,
+  "failed": 0,
+  "incomplete": 0,
+  "cases": [
+    {
+      "case_directory": "/workspace/scratch/2eb4a3ee653e/toolkit_release_smoke/cases/L2_d12_h3_r4_ff16/seed_0/binary128_mixed/07c22787bb23",
+      "status": "passed",
+      "maximum_relative_error": 2.965779210690322e-10,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/workspace/scratch/2eb4a3ee653e/toolkit_release_smoke/cases/L2_d12_h3_r4_ff16/seed_1/binary128_mixed/07c22787bb23",
+      "status": "passed",
+      "maximum_relative_error": 2.7280383060510733e-12,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/workspace/scratch/2eb4a3ee653e/toolkit_release_smoke/cases/L2_d12_h3_r4_ff16/seed_2/binary128_mixed/07c22787bb23",
+      "status": "passed",
+      "maximum_relative_error": 2.493648573809971e-10,
+      "error_goal": 0.001
+    }
+  ],
+  "criteria": "24 new inputs below the declared output error goal; correct layer assignment; exact preserved component pool and assembly. Parameter invariant errors are reported in independent_validation.json."
+}

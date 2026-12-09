@@ -1,0 +1,24 @@
+{
+  "toolkit_version": "20261121.1",
+  "python": "3.12.16",
+  "platform": "Linux-5.10.16.3-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "requested_precision": "binary128_mixed",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "missing_packages": [],
+  "target_weight_dtype": "float64",
+  "recovery_linear_algebra": "float64",
+  "threads": 4,
+  "status": "ready",
+  "g++": "/usr/bin/g++",
+  "binary128": {
+    "significand_bits": 113,
+    "roundoff_probe_passed": true,
+    "library": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/src/_quad_backend_bc6cb672e178ca5d.so",
+    "raw_network_queries": 0
+  }
+}

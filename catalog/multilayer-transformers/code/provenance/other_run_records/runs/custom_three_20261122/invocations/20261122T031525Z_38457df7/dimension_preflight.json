@@ -1,0 +1,50 @@
+{
+  "L3_d12_h2_r6_ff18": {
+    "ffn_dimension_checks_pass": true,
+    "attention_dimension_checks_pass": true,
+    "all_dimension_checks_pass": true,
+    "ffn_k": 9,
+    "D3": 165,
+    "D4": 495,
+    "target_V3_dimension": 117,
+    "target_W4_dimension": 109,
+    "W4_nullity_lower_bound": 63,
+    "total_heads": 6,
+    "total_ffn_units": 54,
+    "total_heads_le_d": true,
+    "score_solve_necessary_r_squared_le_d_times_d_plus_1_over_2": true,
+    "note": "Only necessary decoder dimension checks, not a success guarantee; numerical ranks are measured during recovery."
+  },
+  "L4_d16_h2_r8_ff24": {
+    "ffn_dimension_checks_pass": true,
+    "attention_dimension_checks_pass": true,
+    "all_dimension_checks_pass": true,
+    "ffn_k": 11,
+    "D3": 286,
+    "D4": 1001,
+    "target_V3_dimension": 203,
+    "target_W4_dimension": 193,
+    "W4_nullity_lower_bound": 88,
+    "total_heads": 8,
+    "total_ffn_units": 96,
+    "total_heads_le_d": true,
+    "score_solve_necessary_r_squared_le_d_times_d_plus_1_over_2": true,
+    "note": "Only necessary decoder dimension checks, not a success guarantee; numerical ranks are measured during recovery."
+  },
+  "L5_d20_h2_r10_ff32": {
+    "ffn_dimension_checks_pass": true,
+    "attention_dimension_checks_pass": true,
+    "all_dimension_checks_pass": true,
+    "ffn_k": 13,
+    "D3": 455,
+    "D4": 1820,
+    "target_V3_dimension": 333,
+    "target_W4_dimension": 321,
+    "W4_nullity_lower_bound": 234,
+    "total_heads": 10,
+    "total_ffn_units": 160,
+    "total_heads_le_d": true,
+    "score_solve_necessary_r_squared_le_d_times_d_plus_1_over_2": true,
+    "note": "Only necessary decoder dimension checks, not a success guarantee; numerical ranks are measured during recovery."
+  }
+}

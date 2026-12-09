@@ -1,0 +1,27 @@
+{
+  "case_count": 3,
+  "independently_passed": 3,
+  "failed": 0,
+  "incomplete": 0,
+  "cases": [
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/custom_three_20261122/cases/L3_d12_h2_r6_ff18/seed_20261122/binary128_mixed/1829dcf8870e",
+      "status": "passed",
+      "maximum_relative_error": 2.719975897076687e-09,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/custom_three_20261122/cases/L4_d16_h2_r8_ff24/seed_20261122/binary128_mixed/a88a73a6a582",
+      "status": "passed",
+      "maximum_relative_error": 1.825551868244814e-09,
+      "error_goal": 0.001
+    },
+    {
+      "case_directory": "/mnt/d/Codefield/transformer/Transformer_Recovery_Toolkit_20261121/Transformer_Recovery_Toolkit_20261121/runs/custom_three_20261122/cases/L5_d20_h2_r10_ff32/seed_20261122/binary128_mixed/8a55e73cd4d8",
+      "status": "passed",
+      "maximum_relative_error": 5.1955089735962857e-08,
+      "error_goal": 0.001
+    }
+  ],
+  "criteria": "24 new inputs below the declared output error goal; correct layer assignment; exact preserved component pool and assembly. Parameter invariant errors are reported in independent_validation.json."
+}

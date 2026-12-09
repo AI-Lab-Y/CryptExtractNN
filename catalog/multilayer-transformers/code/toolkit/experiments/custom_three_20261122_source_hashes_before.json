@@ -1,0 +1,94 @@
+[
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\acceptance_regressions.py",
+    "Hash": "27BEF6D9888F634DDDFBCF281095383F297CDFAD273B096FCF34CA541DAE2074"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\attention.py",
+    "Hash": "C827C5030B997574440DED08804922F01F84E78D8A92886407F622D7A338C06E"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\configuration.py",
+    "Hash": "E24683CB2853357F94A77F3FF9376C1E668B40FD4046A0F82A1F616B9173A1D8"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\ffn_cubic_estimators.py",
+    "Hash": "D0B59984354AEB1026BFB56084862A9E72CF119A371B5428C336337A699C6CA9"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\ffn.py",
+    "Hash": "A78FA055DA53F5D4AEB37B752378358B10533C80A4556F7E462F85F9091200CC"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\generate_network.py",
+    "Hash": "7311DF8E1FF827E16B091712D4677671BBB9AD685CB07967B40E3A1C1F94C732"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\known_down_cubics.py",
+    "Hash": "19AE4FED1D99F9E1FC0F4C7F91B5DAF4343D7CBA3701C62BBE0B3E9ACF8F847F"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\model.py",
+    "Hash": "DC838A68F331205212E9EEB8909BBD22A489B6C63FCECB8AA54D1F76F990DFD1"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\order.py",
+    "Hash": "5C27AE8E67370FFED85FC8FCF45F4CCE489CD0263366B63C196CE9AC032B06CF"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\quad_backend.cpp",
+    "Hash": "BC6CB672E178CA5D567C6310EFF5C8CCA13E310BBB7BDAFF78A2EA57CDF3830A"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\quad_backend.py",
+    "Hash": "DE1980D728F01FF6403B6E23E8102BEDCCD0AE94A6377E466422183E4AD03FD9"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\radial.py",
+    "Hash": "D7569B2ADC5B4B452AE021CDCF5DF4BB2B785F953FA592331820E2DAA30F77B5"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\run_suite.py",
+    "Hash": "CA07C3BFE8D72D93499ACD1B7C0A8987743A8596930313227E00A6B8F59F6A54"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\src\\toolkit_config.py",
+    "Hash": "578AA50C54244EB921AE500EBD49CB047ADCCA23E8EAA9EB46CB0F1264115A71"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\check_generation.py",
+    "Hash": "0DBFFEA04342902FE88BD6945E971277BD1059F29F4368869BA2001BA8AC7567"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\independent_forward.py",
+    "Hash": "662B7639CAC00A3096660C322461173289D753DE3779CA0DC9BB4BBBEB514624"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\test_cli.py",
+    "Hash": "41F1B965D883B1D7F111F359B3C574E64AAB855346AF81851511ABAD4C5BE6E1"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\test_release_integration.py",
+    "Hash": "1907699F01D37EB4B55FA3A8BB130FA46AD737AFD677A3471D133D94981A04AA"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\test_runtime_portability.py",
+    "Hash": "C476F17D8A5C2057EEDA02D9E7651B1792479E499E8D826D5AE667977CCFEB73"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\test_target_resolution.py",
+    "Hash": "5B0724C8AF40219C5FF0402C08BF03DDFFEEF790D755BB7CFEFAE9EF677B521A"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\validation\\validate_results.py",
+    "Hash": "52BCBEAF23292C0ACBA4E8B34BE5FFFC49CE5F035F1538D85ED70543F6EE0F48"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\toolkit.py",
+    "Hash": "2F6ACD8093DC979A49D96A99A858789DC1E46BE9CB14FA8C6EB6F67DF311BD98"
+  },
+  {
+    "Path": "D:\\Codefield\\transformer\\Transformer_Recovery_Toolkit_20261121\\Transformer_Recovery_Toolkit_20261121\\export_parameters.py",
+    "Hash": "03BB36B4B8154A6A43E384C94D50B41A7D3AD69DEBB8C0D41728BE51B67A83AA"
+  }
+]

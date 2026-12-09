@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "architectures": [
+    {
+      "name": "L3_d12_h3_r4_ff16",
+      "layers": 3,
+      "d_model": 12,
+      "heads": 3,
+      "d_head": 4,
+      "d_ff": 16,
+      "ffn_k": 9
+    }
+  ],
+  "seeds": [
+    1,
+    0,
+    2
+  ],
+  "precision": "binary128_mixed",
+  "stages": [
+    "ffn",
+    "attention",
+    "order",
+    "heldout"
+  ],
+  "generation": {
+    "distribution": "fan_in_normal",
+    "scale": 0.3,
+    "dtype": "float64",
+    "eps_norm": 0.001,
+    "rope_base": 10000.0
+  },
+  "radial": {
+    "eta": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "mp_dps": 80
+  },
+  "ffn": {
+    "tau": 0.001,
+    "anchor_sampling": "sphere",
+    "query_batch_size": 256,
+    "cubic_estimator": "eight_point",
+    "coordinate_cover": "overlapping_blocks",
+    "gate_scale_measurement": "known_down_joint"
+  },
+  "attention": {
+    "step": 0.001,
+    "derivative": "richardson",
+    "rank_rtol": 1e-10
+  },
+  "order": {
+    "n_sequences": null,
+    "derivative_step": 0.0001,
+    "rank_rtol": 1e-07,
+    "binary_threshold": 0.5
+  },
+  "evaluation": {
+    "n_sequences": 20,
+    "lengths": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "input_scales": [
+      0.3,
+      1.0,
+      3.0
+    ],
+    "max_relative_error_goal": 0.001
+  },
+  "probe_seeds": {
+    "ffn": 10000,
+    "attention": 20000,
+    "order": 30000,
+    "evaluation": 40000
+  },
+  "resources": {
+    "stage_timeout_seconds": 14400,
+    "stage_raw_query_budget": 60000000,
+    "max_dense_bytes": 5368709120,
+    "progress_interval_seconds": 30
+  }
+}

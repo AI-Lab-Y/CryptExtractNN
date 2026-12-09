@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "access_policy": "generation and evaluation only; never passed to recovery",
+  "target_configuration": {
+    "architecture": {
+      "layers": 3,
+      "d_model": 12,
+      "heads": 3,
+      "d_head": 4,
+      "d_ff": 16
+    },
+    "seed": 0,
+    "generation": {
+      "distribution": "fan_in_normal",
+      "scale": 0.3,
+      "dtype": "float64",
+      "eps_norm": 0.001,
+      "rope_base": 10000.0
+    }
+  },
+  "target_configuration_sha256": "409c91067d307812195aa101f2e62fc224ae50309b314cdbeb395b36a2160a83",
+  "weights_sha256": "5f28fadc579a956ca57885b333f0f6ae0597ffe1b67387a722167c362fdbf233",
+  "npz_sha256": "a675a69d17535553006fa6fba16fd45a6e484361f9a7345122ead9db678087fe",
+  "weight_hash_format": "sorted key NUL shape NUL float64 NUL C-order little-endian f8 bytes; includes public RoPE",
+  "standard_deviation_by_parameter": {
+    "Q": 0.28867513459481287,
+    "K": 0.28867513459481287,
+    "V": 0.28867513459481287,
+    "O": 0.28867513459481287,
+    "gate": 0.28867513459481287,
+    "up": 0.28867513459481287,
+    "down": 0.25
+  },
+  "distribution_by_parameter": {
+    "Q": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.28867513459481287,
+      "fan_in": 12,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "K": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.28867513459481287,
+      "fan_in": 12,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "V": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.28867513459481287,
+      "fan_in": 12,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "O": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.28867513459481287,
+      "fan_in": 12,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "gate": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.28867513459481287,
+      "fan_in": 12,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "up": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.28867513459481287,
+      "fan_in": 12,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    },
+    "down": {
+      "distribution": "normal",
+      "mean": 0.0,
+      "parameter_multiplier": 1.0,
+      "standard_deviation": 0.25,
+      "fan_in": 16,
+      "gain": 1.0,
+      "legacy_scale_ignored": true
+    }
+  },
+  "random_generator": "numpy.random.Generator(numpy.random.PCG64(seed))",
+  "sampling_semantics": "Independent distribution samples represented as float64; not uniformly sampled float64 bit patterns. RoPE constants are deterministic.",
+  "draw_order": "layer; head; Q,K,V,O; gate matrix,up matrix,down matrix",
+  "rope_angles": [
+    1.0,
+    0.01
+  ],
+  "array_shapes": {
+    "layer_0_head_0_Q": [
+      4,
+      12
+    ],
+    "layer_0_head_0_K": [
+      4,
+      12
+    ],
+    "layer_0_head_0_V": [
+      4,
+      12
+    ],
+    "layer_0_head_0_O": [
+      12,
+      4
+    ],
+    "layer_0_head_1_Q": [
+      4,
+      12
+    ],
+    "layer_0_head_1_K": [
+      4,
+      12
+    ],
+    "layer_0_head_1_V": [
+      4,
+      12
+    ],
+    "layer_0_head_1_O": [
+      12,
+      4
+    ],
+    "layer_0_head_2_Q": [
+      4,
+      12
+    ],
+    "layer_0_head_2_K": [
+      4,
+      12
+    ],
+    "layer_0_head_2_V": [
+      4,
+      12
+    ],
+    "layer_0_head_2_O": [
+      12,
+      4
+    ],
+    "layer_0_gate": [
+      16,
+      12
+    ],
+    "layer_0_up": [
+      16,
+      12
+    ],
+    "layer_0_down": [
+      12,
+      16
+    ],
+    "layer_1_head_0_Q": [
+      4,
+      12
+    ],
+    "layer_1_head_0_K": [
+      4,
+      12
+    ],
+    "layer_1_head_0_V": [
+      4,
+      12
+    ],
+    "layer_1_head_0_O": [
+      12,
+      4
+    ],
+    "layer_1_head_1_Q": [
+      4,
+      12
+    ],
+    "layer_1_head_1_K": [
+      4,
+      12
+    ],
+    "layer_1_head_1_V": [
+      4,
+      12
+    ],
+    "layer_1_head_1_O": [
+      12,
+      4
+    ],
+    "layer_1_head_2_Q": [
+      4,
+      12
+    ],
+    "layer_1_head_2_K": [
+      4,
+      12
+    ],
+    "layer_1_head_2_V": [
+      4,
+      12
+    ],
+    "layer_1_head_2_O": [
+      12,
+      4
+    ],
+    "layer_1_gate": [
+      16,
+      12
+    ],
+    "layer_1_up": [
+      16,
+      12
+    ],
+    "layer_1_down": [
+      12,
+      16
+    ],
+    "layer_2_head_0_Q": [
+      4,
+      12
+    ],
+    "layer_2_head_0_K": [
+      4,
+      12
+    ],
+    "layer_2_head_0_V": [
+      4,
+      12
+    ],
+    "layer_2_head_0_O": [
+      12,
+      4
+    ],
+    "layer_2_head_1_Q": [
+      4,
+      12
+    ],
+    "layer_2_head_1_K": [
+      4,
+      12
+    ],
+    "layer_2_head_1_V": [
+      4,
+      12
+    ],
+    "layer_2_head_1_O": [
+      12,
+      4
+    ],
+    "layer_2_head_2_Q": [
+      4,
+      12
+    ],
+    "layer_2_head_2_K": [
+      4,
+      12
+    ],
+    "layer_2_head_2_V": [
+      4,
+      12
+    ],
+    "layer_2_head_2_O": [
+      12,
+      4
+    ],
+    "layer_2_gate": [
+      16,
+      12
+    ],
+    "layer_2_up": [
+      16,
+      12
+    ],
+    "layer_2_down": [
+      12,
+      16
+    ],
+    "rope_angles": [
+      2
+    ],
+    "R": [
+      4,
+      4
+    ]
+  },
+  "numpy_version": "2.3.5"
+}

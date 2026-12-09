@@ -1,0 +1,281 @@
+{
+  "extensions": [
+    {
+      "case": "1. Full d_head=d + Unknown RoPE + Gains",
+      "prec_mode": 1,
+      "time_s": 8.999,
+      "queries": 230346,
+      "E_out": 1.1532774735201201e-11,
+      "E_param": 2.8557795017647436e-11,
+      "E_param_attn": 2.8557795017647436e-11,
+      "E_param_ffn": 1.1980416658730064e-12,
+      "E_unemb": 0.0,
+      "E_rope": 1.8562928971732617e-13,
+      "peak_rss_mb": 96.5
+    },
+    {
+      "case": "2. Beyond H<=d & 2*dh<=d+1 (L=2,d=8,H=10,dh=6)",
+      "prec_mode": 1,
+      "time_s": 42.487,
+      "queries": 241506,
+      "E_out": 3.953310789839293e-08,
+      "E_param": 1.3641480963166863e-06,
+      "E_param_attn": 1.3641480963166863e-06,
+      "E_param_ffn": 2.258491810236407e-09,
+      "E_unemb": 0.0,
+      "E_rope": 0.0,
+      "peak_rss_mb": 99.8
+    },
+    {
+      "case": "3. Triple-Barrier Breaker (d=7,H=10>7,2dh=12>8,m=24>10)",
+      "prec_mode": 1,
+      "time_s": 38.669,
+      "queries": 284778,
+      "E_out": 4.362761518716951e-07,
+      "E_param": 7.704108988482172e-06,
+      "E_param_attn": 7.704108988482172e-06,
+      "E_param_ffn": 3.48832247532016e-08,
+      "E_unemb": 0.0,
+      "E_rope": 0.0,
+      "peak_rss_mb": 103.0
+    },
+    {
+      "case": "4. Final RMSNorm + Gain + Logits (V=24)",
+      "prec_mode": 1,
+      "time_s": 5.982,
+      "queries": 182400,
+      "E_out": 1.5233840855444214e-09,
+      "E_param": 5.518115714364669e-09,
+      "E_param_attn": 5.518115714364669e-09,
+      "E_param_ffn": 7.464223683584237e-11,
+      "E_unemb": 7.496697707054523e-12,
+      "E_rope": 0.0,
+      "peak_rss_mb": 85.7
+    },
+    {
+      "case": "5. GQA (H=4, H_kv=2) Auto-Discovery + Gains",
+      "prec_mode": 1,
+      "time_s": 9.321,
+      "queries": 43867,
+      "E_out": 2.8121061035335515e-11,
+      "E_param": 1.153868597891794e-10,
+      "E_param_attn": 1.153868597891794e-10,
+      "E_param_ffn": 1.5631940186722204e-12,
+      "E_unemb": 0.0,
+      "E_rope": 0.0,
+      "peak_rss_mb": 90.2
+    },
+    {
+      "case": "6. Full Additive Biases (all 7 proj biases)",
+      "prec_mode": 1,
+      "time_s": 7.263,
+      "queries": 84792,
+      "E_out": 9.103516703135028e-06,
+      "E_param": 1.4714012037564395e-05,
+      "E_param_attn": 1.4714012037564395e-05,
+      "E_param_ffn": 8.25945888460744e-07,
+      "E_unemb": 0.0,
+      "E_rope": 0.0,
+      "peak_rss_mb": 86.6
+    },
+    {
+      "case": "7. Exact MPFR binary128 Verification (2,12,3,4,16)",
+      "prec_mode": 2,
+      "time_s": 6.504,
+      "queries": 63327,
+      "E_out": 1.0591438837082023e-10,
+      "E_param": 2.8847674249377064e-10,
+      "E_param_attn": 2.8847674249377064e-10,
+      "E_param_ffn": 8.471112700192407e-12,
+      "E_unemb": 0.0,
+      "E_rope": 0.0,
+      "peak_rss_mb": 93.7
+    }
+  ],
+  "appendix_c": {
+    "cubic_3_to_4": [
+      {
+        "k": 3,
+        "m_max": 1,
+        "p": 1009,
+        "boundary_V3": 5,
+        "expected_V3": 5,
+        "boundary_W4": 3,
+        "expected_W4": 3,
+        "boundary_ok": true,
+        "control_W4": 6,
+        "control_gt": true
+      },
+      {
+        "k": 4,
+        "m_max": 5,
+        "p": 1009,
+        "boundary_V3": 14,
+        "expected_V3": 14,
+        "boundary_W4": 11,
+        "expected_W4": 11,
+        "boundary_ok": true,
+        "control_W4": 19,
+        "control_gt": true
+      },
+      {
+        "k": 5,
+        "m_max": 10,
+        "p": 1009,
+        "boundary_V3": 25,
+        "expected_V3": 25,
+        "boundary_W4": 21,
+        "expected_W4": 21,
+        "boundary_ok": true,
+        "control_W4": 30,
+        "control_gt": true
+      },
+      {
+        "k": 6,
+        "m_max": 17,
+        "p": 1009,
+        "boundary_V3": 40,
+        "expected_V3": 40,
+        "boundary_W4": 35,
+        "expected_W4": 35,
+        "boundary_ok": true,
+        "control_W4": 42,
+        "control_gt": true
+      },
+      {
+        "k": 7,
+        "m_max": 27,
+        "p": 1009,
+        "boundary_V3": 61,
+        "expected_V3": 61,
+        "boundary_W4": 55,
+        "expected_W4": 55,
+        "boundary_ok": true,
+        "control_W4": 63,
+        "control_gt": true
+      },
+      {
+        "k": 8,
+        "m_max": 40,
+        "p": 1009,
+        "boundary_V3": 88,
+        "expected_V3": 88,
+        "boundary_W4": 81,
+        "expected_W4": 81,
+        "boundary_ok": true,
+        "control_W4": 90,
+        "control_gt": true
+      },
+      {
+        "k": 9,
+        "m_max": 56,
+        "p": 1009,
+        "boundary_V3": 121,
+        "expected_V3": 121,
+        "boundary_W4": 113,
+        "expected_W4": 113,
+        "boundary_ok": true,
+        "control_W4": 117,
+        "control_gt": true
+      },
+      {
+        "k": 10,
+        "m_max": 77,
+        "p": 1009,
+        "boundary_V3": 164,
+        "expected_V3": 164,
+        "boundary_W4": 155,
+        "expected_W4": 155,
+        "boundary_ok": true,
+        "control_W4": 175,
+        "control_gt": true
+      },
+      {
+        "k": 11,
+        "m_max": 101,
+        "p": 1009,
+        "boundary_V3": 213,
+        "expected_V3": 213,
+        "boundary_W4": 203,
+        "expected_W4": 203,
+        "boundary_ok": true,
+        "control_W4": 220,
+        "control_gt": true
+      },
+      {
+        "k": 12,
+        "m_max": 130,
+        "p": 1009,
+        "boundary_V3": 272,
+        "expected_V3": 272,
+        "boundary_W4": 261,
+        "expected_W4": 261,
+        "boundary_ok": true,
+        "control_W4": 285,
+        "control_gt": true
+      }
+    ],
+    "quintic_5_to_6": [
+      {
+        "k": 3,
+        "m_max": 2,
+        "p": 65521,
+        "boundary_V5": 11,
+        "expected_V5": 11,
+        "boundary_W6": 5,
+        "expected_W6": 5,
+        "boundary_ok": true,
+        "control_W6": 10,
+        "control_gt": true
+      },
+      {
+        "k": 4,
+        "m_max": 11,
+        "p": 65521,
+        "boundary_V5": 42,
+        "expected_V5": 42,
+        "boundary_W6": 32,
+        "expected_W6": 32,
+        "boundary_ok": true,
+        "control_W6": 36,
+        "control_gt": true
+      },
+      {
+        "k": 5,
+        "m_max": 32,
+        "p": 65521,
+        "boundary_V5": 99,
+        "expected_V5": 99,
+        "boundary_W6": 79,
+        "expected_W6": 79,
+        "boundary_ok": true,
+        "control_W6": 85,
+        "control_gt": true
+      },
+      {
+        "k": 6,
+        "m_max": 73,
+        "p": 65521,
+        "boundary_V5": 202,
+        "expected_V5": 202,
+        "boundary_W6": 167,
+        "expected_W6": 167,
+        "boundary_ok": true,
+        "control_W6": 174,
+        "control_gt": true
+      },
+      {
+        "k": 7,
+        "m_max": 145,
+        "p": 65521,
+        "boundary_V5": 374,
+        "expected_V5": 374,
+        "boundary_W6": 318,
+        "expected_W6": 318,
+        "boundary_ok": true,
+        "control_W6": 322,
+        "control_gt": true
+      }
+    ]
+  }
+}

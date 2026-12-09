@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "scope": "Generator only, no black-box queries or recovery",
+  "legacy_cases": [
+    {
+      "architecture": "L2_d12_h3_r4_ff16",
+      "seed": 0,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L2_d12_h3_r4_ff16",
+      "seed": 1,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L2_d12_h3_r4_ff16",
+      "seed": 2,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L2_d16_h2_r8_ff24",
+      "seed": 0,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L2_d16_h2_r8_ff24",
+      "seed": 1,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L2_d16_h2_r8_ff24",
+      "seed": 2,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L3_d12_h3_r4_ff16",
+      "seed": 0,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L3_d12_h3_r4_ff16",
+      "seed": 1,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L3_d12_h3_r4_ff16",
+      "seed": 2,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L6_d20_h2_r10_ff40",
+      "seed": 0,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L6_d20_h2_r10_ff40",
+      "seed": 1,
+      "weights_and_config_match": true
+    },
+    {
+      "architecture": "L6_d20_h2_r10_ff40",
+      "seed": 2,
+      "weights_and_config_match": true
+    }
+  ],
+  "distribution_checks": [
+    {
+      "distribution": "fan_in_normal",
+      "repeat_identical": true,
+      "different_seed_changes_weights": true,
+      "selective_multiplier_verified": true
+    },
+    {
+      "distribution": "normal",
+      "repeat_identical": true,
+      "different_seed_changes_weights": true,
+      "selective_multiplier_verified": true
+    },
+    {
+      "distribution": "uniform",
+      "repeat_identical": true,
+      "different_seed_changes_weights": true,
+      "selective_multiplier_verified": true
+    },
+    {
+      "distribution": "uniform_scale_normal",
+      "repeat_identical": true,
+      "different_seed_changes_weights": true,
+      "selective_multiplier_verified": true
+    }
+  ],
+  "metadata_roundtrip_and_stale_target_guard": true,
+  "rejected_invalid_generation_cases": 11,
+  "nonfinite_other_options_rejected": true,
+  "numpy_version": "2.3.5"
+}

@@ -1,0 +1,19 @@
+﻿Transformer 参数恢复工具包 20261121.1
+
+请先打开 README.md。推荐 Python 3.12 + Linux/WSL。
+
+安装依赖后：
+python toolkit.py doctor
+python toolkit.py run --output runs/quickstart --threads 4 --verify
+
+默认运行两层、12维、3头、每头4维、FFN16的三个随机样本。
+
+原六层、20维、2头、每头10维、FFN40：
+python toolkit.py run --config examples/main_6layers.json --output runs/main6 --threads 4 --verify
+
+只生成网络、不恢复：
+python toolkit.py generate --distribution uniform --scale 0.3 --count 3 --output runs/generated
+
+参数种子和网络规模都可配置；详见 README.md 第2至4节。
+六层旧实验未完成；不要把未完成当作成功或数学失败。
+Windows原生可选mp80，但慢，且完整恢复未验证；推荐WSL默认后端。

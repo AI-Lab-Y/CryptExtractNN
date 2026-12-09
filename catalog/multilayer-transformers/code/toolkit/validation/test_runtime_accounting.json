@@ -1,0 +1,36 @@
+{
+  "scope": "runtime implementation checks, not full network recovery experiment",
+  "validated_source_sha256": {
+    "ffn.py": "a78fa055da53f5d4aeb37b752378358b10533c80a4556f7e462f85f9091200cc",
+    "run_suite.py": "f7bd5889c3d8db1249a1e7e27b3754e0eda5f15c42fc39fa9fe37664949d84ca",
+    "configuration.py": "e24683cb2853357f94a77f3ff9376c1e668b40fd4046a0f82a1f616b9173a1d8",
+    "generate_network.py": "7311df8e1ff827e16b091712d4677671bbb9ad685cb07967b40e3a1c1f94c732",
+    "model.py": "dc838a68f331205212e9eeb8909bbd22a489b6c63fcecb8aa54d1f76f990dfd1",
+    "radial.py": "d7569b2adc5b4b452ae021cdcf5df4bb2b785f953fa592331820e2daa30f77b5",
+    "quad_backend.py": "4922d314e05f6f0da7ad01123655db2e6f4c49e5a34f4d3140649694be2c2a61",
+    "quad_backend.cpp": "bc6cb672e178ca5d567c6310eff5c8cca13e310bbb7bdaff78a2ea57cdf3830a"
+  },
+  "test_script_sha256": "c476f17d8a5c2057eeda02d9e7651b1792479e499e8d826d5ae667977ccfeb73",
+  "accounting": {
+    "status": "pass",
+    "scope": "artificial recovery interruption and terminal-stage reuse",
+    "invocation_new_raw_queries": [
+      6,
+      6,
+      0
+    ],
+    "selected_stage_raw_queries": [
+      6,
+      6,
+      6
+    ],
+    "preserved_history_invocations": 2,
+    "preserved_history_raw_queries": 12,
+    "preserved_reused_stage_seconds": true,
+    "caught_interrupt_has_terminal_incomplete_report": true,
+    "resume_with_skip_existing_retries_incomplete": true,
+    "external_interrupt_history_marked_lower_bound": true,
+    "historical_snapshot_immutable": true,
+    "query_accounting_explicitly_non_cumulative": true
+  }
+}

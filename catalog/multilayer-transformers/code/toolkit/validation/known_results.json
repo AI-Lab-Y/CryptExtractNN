@@ -1,0 +1,347 @@
+{
+  "scope": "Read-only historical snapshot plus independent posthoc reevaluation; no new raw network queries",
+  "independent_evaluation_seed": 20261121,
+  "completed_independent_count": 6,
+  "planned_count": 12,
+  "runtime_state_not_inferred_from_stale_running_flags": true,
+  "raw_queries_added": 0,
+  "cases": [
+    {
+      "architecture": {
+        "name": "L6_d20_h2_r10_ff40",
+        "layers": 6,
+        "d_model": 20,
+        "heads": 2,
+        "d_head": 10,
+        "d_ff": 40,
+        "ffn_k": 15
+      },
+      "seed": 0,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "running",
+      "weights_sha256": "64889173ebf735b6cc208816b2cf3210371d03e2faeb0fa0669cb9ac1b7c6b54",
+      "report_sha256": "62e8ef1ce9d17f1e6b6b93857c13ff5cd25d2f40e27bc43ba6bb131add98cf50",
+      "stage_statuses": {
+        "ffn": "running"
+      },
+      "status": "incomplete_after_environment_interruption",
+      "note": "Archived running flag does not establish a currently active process or a numerical failure; no complete recovery claim."
+    },
+    {
+      "architecture": {
+        "name": "L6_d20_h2_r10_ff40",
+        "layers": 6,
+        "d_model": 20,
+        "heads": 2,
+        "d_head": 10,
+        "d_ff": 40,
+        "ffn_k": 15
+      },
+      "seed": 1,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "running",
+      "weights_sha256": "28ae17481180177fe8d2139eea17c00f8572fca85d2e16852d499fadfb00fd3e",
+      "report_sha256": "dda1a773a27585ff046e62516ef035d6132c35d8135df12296a5b9cc43c3e729",
+      "stage_statuses": {
+        "ffn": "running"
+      },
+      "status": "incomplete_after_environment_interruption",
+      "note": "Archived running flag does not establish a currently active process or a numerical failure; no complete recovery claim."
+    },
+    {
+      "architecture": {
+        "name": "L6_d20_h2_r10_ff40",
+        "layers": 6,
+        "d_model": 20,
+        "heads": 2,
+        "d_head": 10,
+        "d_ff": 40,
+        "ffn_k": 15
+      },
+      "seed": 2,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "running",
+      "weights_sha256": "be34a126c3d148a0b071d70b9a0fb63af2251facfd2abbfaf551e1cd714852bf",
+      "report_sha256": "8df7c977d66de479c2341f72ca32824a981479011104a5e625259aa9cf0f3172",
+      "stage_statuses": {
+        "ffn": "running"
+      },
+      "status": "incomplete_after_environment_interruption",
+      "note": "Archived running flag does not establish a currently active process or a numerical failure; no complete recovery claim."
+    },
+    {
+      "architecture": {
+        "name": "L2_d12_h3_r4_ff16",
+        "layers": 2,
+        "d_model": 12,
+        "heads": 3,
+        "d_head": 4,
+        "d_ff": 16,
+        "ffn_k": 8
+      },
+      "seed": 0,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "success",
+      "weights_sha256": "ded3c010bed31df7d612993bbba360bbcc6fe3baeb1ecf1bbd9b5c6ec96714bd",
+      "report_sha256": "c431f7a80222b4a2294cd5ed5429d10a0409c2f9a5891294d87655fceb0615be",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "success",
+        "order": "success",
+        "heldout": "success"
+      },
+      "status": "independently_verified_success",
+      "independent_input_count": 24,
+      "maximum_relative_error": 2.9637800609867884e-10,
+      "posthoc_layer_assignment_correct": true,
+      "parameter_invariants": {
+        "ffn": {
+          "maximum_gate_relative_error": 2.4110598322448003e-11,
+          "maximum_down_up_outer_product_relative_error": 2.492423434904588e-11
+        },
+        "attention": {
+          "maximum_OV_relative_error": 2.8910497847535407e-11,
+          "maximum_score_matrix_relative_error": 9.267248282063991e-10
+        }
+      }
+    },
+    {
+      "architecture": {
+        "name": "L2_d12_h3_r4_ff16",
+        "layers": 2,
+        "d_model": 12,
+        "heads": 3,
+        "d_head": 4,
+        "d_ff": 16,
+        "ffn_k": 8
+      },
+      "seed": 1,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "success",
+      "weights_sha256": "1da0fe373bae438570d4791b0f7cb9e4f6fb02b4d6ad933fe6f27822fe890b31",
+      "report_sha256": "8b3d8b6765a6810580ac367c94c8ba610c8044d91ddaf9c3b4262691a8ad3eb5",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "success",
+        "order": "success",
+        "heldout": "success"
+      },
+      "status": "independently_verified_success",
+      "independent_input_count": 24,
+      "maximum_relative_error": 2.6180688914432553e-12,
+      "posthoc_layer_assignment_correct": true,
+      "parameter_invariants": {
+        "ffn": {
+          "maximum_gate_relative_error": 1.0604062966179902e-11,
+          "maximum_down_up_outer_product_relative_error": 1.1915704984197816e-11
+        },
+        "attention": {
+          "maximum_OV_relative_error": 6.40951674710383e-13,
+          "maximum_score_matrix_relative_error": 1.23112296481704e-11
+        }
+      }
+    },
+    {
+      "architecture": {
+        "name": "L2_d12_h3_r4_ff16",
+        "layers": 2,
+        "d_model": 12,
+        "heads": 3,
+        "d_head": 4,
+        "d_ff": 16,
+        "ffn_k": 8
+      },
+      "seed": 2,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "success",
+      "weights_sha256": "58745d3499a88f4f17671220dfe3d583b1039a77bb7a96bbfb9a2906d57a2045",
+      "report_sha256": "720b6ae76593bece62ed7e0a56abbd9ac64d2bfdf4b1da686ef5bde679bb8061",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "success",
+        "order": "success",
+        "heldout": "success"
+      },
+      "status": "independently_verified_success",
+      "independent_input_count": 24,
+      "maximum_relative_error": 2.4928339434049476e-10,
+      "posthoc_layer_assignment_correct": true,
+      "parameter_invariants": {
+        "ffn": {
+          "maximum_gate_relative_error": 3.971603132482814e-11,
+          "maximum_down_up_outer_product_relative_error": 5.309377128395411e-11
+        },
+        "attention": {
+          "maximum_OV_relative_error": 8.08645201758541e-12,
+          "maximum_score_matrix_relative_error": 4.5092140010269433e-10
+        }
+      }
+    },
+    {
+      "architecture": {
+        "name": "L3_d12_h3_r4_ff16",
+        "layers": 3,
+        "d_model": 12,
+        "heads": 3,
+        "d_head": 4,
+        "d_ff": 16,
+        "ffn_k": 9
+      },
+      "seed": 0,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "success",
+      "weights_sha256": "5f28fadc579a956ca57885b333f0f6ae0597ffe1b67387a722167c362fdbf233",
+      "report_sha256": "c01897f19a38478ccc3cfa586eb8113c0ac31d3c79a94dd90868c6d1614c7d8e",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "success",
+        "order": "success",
+        "heldout": "success"
+      },
+      "status": "independently_verified_success",
+      "independent_input_count": 24,
+      "maximum_relative_error": 2.4049373674605996e-09,
+      "posthoc_layer_assignment_correct": true,
+      "parameter_invariants": {
+        "ffn": {
+          "maximum_gate_relative_error": 2.0421441719811835e-09,
+          "maximum_down_up_outer_product_relative_error": 1.3017953276028977e-09
+        },
+        "attention": {
+          "maximum_OV_relative_error": 1.8645027876291758e-10,
+          "maximum_score_matrix_relative_error": 7.52797478933918e-09
+        }
+      }
+    },
+    {
+      "architecture": {
+        "name": "L3_d12_h3_r4_ff16",
+        "layers": 3,
+        "d_model": 12,
+        "heads": 3,
+        "d_head": 4,
+        "d_ff": 16,
+        "ffn_k": 9
+      },
+      "seed": 1,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "success",
+      "weights_sha256": "5430f7044df4e2540d2c59d0cedc9be0fe1ee4132a9d732ea0874f86984b3231",
+      "report_sha256": "efe0755675a4bb2ac89a6d7784339d2090bd4f172703e0333de4572af2a5b9cc",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "success",
+        "order": "success",
+        "heldout": "success"
+      },
+      "status": "independently_verified_success",
+      "independent_input_count": 24,
+      "maximum_relative_error": 2.1547275059621153e-09,
+      "posthoc_layer_assignment_correct": true,
+      "parameter_invariants": {
+        "ffn": {
+          "maximum_gate_relative_error": 9.277113500931016e-09,
+          "maximum_down_up_outer_product_relative_error": 1.0495540947419577e-08
+        },
+        "attention": {
+          "maximum_OV_relative_error": 4.588771343921364e-12,
+          "maximum_score_matrix_relative_error": 1.0085894780136235e-10
+        }
+      }
+    },
+    {
+      "architecture": {
+        "name": "L3_d12_h3_r4_ff16",
+        "layers": 3,
+        "d_model": 12,
+        "heads": 3,
+        "d_head": 4,
+        "d_ff": 16,
+        "ffn_k": 9
+      },
+      "seed": 2,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "running",
+      "weights_sha256": "8722fc77b00972575bdddecf4508c876c70cc217d7817ff62a3197fc0b30b130",
+      "report_sha256": "0ca530afb3c7443fc0e3f1ae18048a459c840ae12a8718c63af00cf69a530913",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "running"
+      },
+      "status": "incomplete_after_environment_interruption",
+      "note": "Archived running flag does not establish a currently active process or a numerical failure; no complete recovery claim."
+    },
+    {
+      "architecture": {
+        "name": "L2_d16_h2_r8_ff24",
+        "layers": 2,
+        "d_model": 16,
+        "heads": 2,
+        "d_head": 8,
+        "d_ff": 24,
+        "ffn_k": 9
+      },
+      "seed": 0,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "success",
+      "weights_sha256": "df33022dd415ea9652b1fedf9079de3e6b6d51d5ee8be736007032cd4261a73c",
+      "report_sha256": "dc5b1b36df68386fc85482b93ed518686a5988133585ee6c2bf7192ce5d51711",
+      "stage_statuses": {
+        "ffn": "success",
+        "attention": "success",
+        "order": "success",
+        "heldout": "success"
+      },
+      "status": "independently_verified_success",
+      "independent_input_count": 24,
+      "maximum_relative_error": 2.0235475535803236e-09,
+      "posthoc_layer_assignment_correct": true,
+      "parameter_invariants": {
+        "ffn": {
+          "maximum_gate_relative_error": 1.5048050586852205e-08,
+          "maximum_down_up_outer_product_relative_error": 1.7758541709404837e-08
+        },
+        "attention": {
+          "maximum_OV_relative_error": 9.446262850365478e-13,
+          "maximum_score_matrix_relative_error": 3.2082287994965375e-11
+        }
+      }
+    },
+    {
+      "architecture": {
+        "name": "L2_d16_h2_r8_ff24",
+        "layers": 2,
+        "d_model": 16,
+        "heads": 2,
+        "d_head": 8,
+        "d_ff": 24,
+        "ffn_k": 9
+      },
+      "seed": 1,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "saved_report_status": "running",
+      "weights_sha256": "35f44dcc3b8a929b0e4bcc4b2225c27683394f843399bfb04324706396dec800",
+      "report_sha256": "0409d60333d72e7c7df834da31d0f0a420deefeae09eec8b7728a49c578c5db6",
+      "stage_statuses": {
+        "ffn": "running"
+      },
+      "status": "incomplete_after_environment_interruption",
+      "note": "Archived running flag does not establish a currently active process or a numerical failure; no complete recovery claim."
+    },
+    {
+      "architecture": {
+        "name": "L2_d16_h2_r8_ff24",
+        "layers": 2,
+        "d_model": 16,
+        "heads": 2,
+        "d_head": 8,
+        "d_ff": 24,
+        "ffn_k": 9
+      },
+      "seed": 2,
+      "scope": "historical final-protocol snapshot, not a new toolkit recovery run",
+      "status": "not_started_or_no_record",
+      "note": "No report exists for this planned case; not counted as failure or success."
+    }
+  ]
+}

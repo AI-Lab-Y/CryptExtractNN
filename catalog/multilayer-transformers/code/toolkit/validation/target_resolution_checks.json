@@ -1,0 +1,12 @@
+{
+  "scope": "Relocated independent evaluator test; no new recovery or raw queries",
+  "raw_queries_added": 0,
+  "checks": {
+    "hashed_target_selected_inside_supplied_tree": true,
+    "relocated_full_network_error": 2.9637800609867884e-10,
+    "relocated_layer_assignment_correct": true,
+    "ambiguous_duplicate_rejected": true,
+    "absolute_report_path_not_used_as_fallback": true,
+    "escaping_symlink_rejected": true
+  }
+}

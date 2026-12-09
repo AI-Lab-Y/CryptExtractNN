@@ -63,8 +63,8 @@ export const categoryMeta: Record<ArchitectureCategory, CategoryMeta> = {
     id: 'decoder-only',
     label: { zh: 'Decoder-only', en: 'Decoder-only' },
     description: {
-      zh: '因果自回归解码器架构（如 Gemma 1–4、Pythia、GPT-2、LLaMA / DeepSeek、Qwen2.5 等）',
-      en: 'Causal autoregressive decoder architectures (e.g., Gemma 1–4, Pythia, GPT-2, LLaMA / DeepSeek, Qwen2.5)',
+      zh: '因果自回归解码器架构（如 Gemma 1–4、Pythia、GPT-2、LLaMA/DeepSeek/Baichuan、Qwen2.5 等）',
+      en: 'Causal autoregressive decoder architectures (e.g., Gemma 1–4, Pythia, GPT-2, LLaMA/DeepSeek/Baichuan, Qwen2.5)',
     },
   },
   'encoder-only': {
@@ -148,7 +148,8 @@ const MULTILAYER_PAPER_URL = 'https://eprint.iacr.org/2026/3082.pdf'
 
 const DEEP_FP64_REPORT_URL =
   'https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/deep-transformers-fp64/README.md'
-const DEEP_FP64_SOURCE = 'Lin et al. · Deep Transformers (Float64)'
+const DEEP_FP64_SOURCE = 'Lin et al. · arXiv:2612.10685'
+const DEEP_FP64_PAPER_URL = 'https://arxiv.org/abs/2612.10685'
 
 export const extractionResults: ExtractionResult[] = [
   {
@@ -974,7 +975,7 @@ export const extractionResults: ExtractionResult[] = [
     scenario: 'scenario-3',
     status: 'experiment',
     isRealModel: false,
-    model: 'LLaMA / DeepSeek style (2–5L, d=12–20, RoPE+SwiGLU)',
+    model: 'LLaMA/DeepSeek/Baichuan style (2–5L, d=12–20, RoPE+SwiGLU)',
     title: {
       zh: 'M01：2–5 层无偏置因果 Transformer 全层投影权重黑盒恢复',
       en: 'M01: Full-Layer Black-Box Recovery of 2–5-Layer Bias-Free Causal Transformers',
@@ -1007,7 +1008,7 @@ export const extractionResults: ExtractionResult[] = [
     scenario: 'scenario-3',
     status: 'experiment',
     isRealModel: false,
-    model: 'LLaMA / DeepSeek style (6L, d=20, 2×10, FFN=40)',
+    model: 'LLaMA/DeepSeek/Baichuan style (6L, d=20, 2×10, FFN=40)',
     title: {
       zh: 'M02：6 层因果 Transformer 全层 24,000 投影权重恢复（ePrint 2026/3082）',
       en: 'M02: 6-Layer Causal Transformer Full Recovery of 24,000 Weights (ePrint 2026/3082)',
@@ -1040,7 +1041,7 @@ export const extractionResults: ExtractionResult[] = [
     scenario: 'scenario-3',
     status: 'experiment',
     isRealModel: false,
-    model: 'LLaMA / DeepSeek style (12–24L, d=32, 4×8, FFN=48)',
+    model: 'LLaMA/DeepSeek/Baichuan style (12–24L, d=32, 4×8, FFN=48)',
     title: {
       zh: 'D01：12–24 层深度因果 Transformer Float64 端到端全层恢复（最高 208.9k 权重）',
       en: 'D01: Float64 End-to-End Recovery of 12–24-Layer Deep Causal Transformers (d=32)',
@@ -1065,6 +1066,7 @@ export const extractionResults: ExtractionResult[] = [
     source: DEEP_FP64_SOURCE,
     sourceShort: 'D01',
     paperUrl: DEEP_FP64_REPORT_URL,
+    articleUrl: DEEP_FP64_PAPER_URL,
   },
   {
     id: 'deep-fp64-d02-8-to-12-layers-d128',
@@ -1072,7 +1074,7 @@ export const extractionResults: ExtractionResult[] = [
     scenario: 'scenario-3',
     status: 'experiment',
     isRealModel: false,
-    model: 'LLaMA / DeepSeek style (8–12L, d=128, 8×16, FFN=256)',
+    model: 'LLaMA/DeepSeek/Baichuan style (8–12L, d=128, 8×16, FFN=256)',
     title: {
       zh: 'D02：8–12 层宽深度因果 Transformer Float64 全层恢复（最高 197 万参数）',
       en: 'D02: Float64 End-to-End Recovery of 8–12-Layer Wide Transformers (up to 1.97M Weights)',
@@ -1097,6 +1099,7 @@ export const extractionResults: ExtractionResult[] = [
     source: DEEP_FP64_SOURCE,
     sourceShort: 'D02',
     paperUrl: DEEP_FP64_REPORT_URL,
+    articleUrl: DEEP_FP64_PAPER_URL,
   },
   {
     id: "lp-pythia14m-real-fp32-e2e",

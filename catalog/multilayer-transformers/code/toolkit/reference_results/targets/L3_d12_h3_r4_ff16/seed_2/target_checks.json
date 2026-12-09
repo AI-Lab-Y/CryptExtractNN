@@ -1,0 +1,486 @@
+{
+  "access_policy": "posthoc evaluation only; not proof of all genericity assumptions",
+  "all_public_shapes_match": true,
+  "all_weights_finite": true,
+  "all_weights_float64": true,
+  "head_matrix_spectra": [
+    {
+      "layer": 0,
+      "head": 0,
+      "parameter": "Q",
+      "singular_values": [
+        1.2926084882434765,
+        1.001818479184401,
+        0.8222010659598149,
+        0.5059958305560356
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 0,
+      "parameter": "K",
+      "singular_values": [
+        1.3398722009378696,
+        1.0131424023035314,
+        0.7593191424603264,
+        0.6215077879357637
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 0,
+      "parameter": "V",
+      "singular_values": [
+        1.2910439923274104,
+        1.194511674161689,
+        0.5440059960962123,
+        0.3866168454197877
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 0,
+      "parameter": "O",
+      "singular_values": [
+        1.1721947433685749,
+        0.9909693516562599,
+        0.8849351146486399,
+        0.6347773836417531
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "parameter": "Q",
+      "singular_values": [
+        1.4649854086085252,
+        1.3098681106964176,
+        1.1874539829376614,
+        0.6599457570959407
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "parameter": "K",
+      "singular_values": [
+        1.2850762562594014,
+        1.0962222630402636,
+        0.9774706127418279,
+        0.7604198552941822
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "parameter": "V",
+      "singular_values": [
+        1.3089816042769575,
+        1.2534002932935593,
+        0.8113367240689247,
+        0.5701577866056381
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "parameter": "O",
+      "singular_values": [
+        1.277375436230945,
+        1.0392315887313817,
+        0.8479420718493139,
+        0.601313415552524
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "parameter": "Q",
+      "singular_values": [
+        1.3491526045486353,
+        1.0896209323186856,
+        0.9470499607264665,
+        0.6529943840619024
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "parameter": "K",
+      "singular_values": [
+        1.4003357391317954,
+        1.226360493024464,
+        0.8661670019091627,
+        0.5918578829821529
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "parameter": "V",
+      "singular_values": [
+        1.0453399595211637,
+        0.9905723476862766,
+        0.8270560107864747,
+        0.5286359387007893
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 0,
+      "head": 2,
+      "parameter": "O",
+      "singular_values": [
+        1.2276757026188387,
+        0.9800045684578532,
+        0.6383443007887425,
+        0.5403950358978203
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "parameter": "Q",
+      "singular_values": [
+        1.546604393036949,
+        0.9733818965699007,
+        0.7776382588054782,
+        0.5413935464747994
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "parameter": "K",
+      "singular_values": [
+        1.1838526185378084,
+        1.081245177953975,
+        0.8975012299167826,
+        0.3213170138422595
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "parameter": "V",
+      "singular_values": [
+        1.2264014641996879,
+        1.094870002604598,
+        0.9479929384298037,
+        0.7010034077382076
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "parameter": "O",
+      "singular_values": [
+        1.4831263989331567,
+        1.2575329692292219,
+        0.8133757761714484,
+        0.7976950986522008
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "parameter": "Q",
+      "singular_values": [
+        1.386600338397192,
+        1.1389554952049923,
+        0.9492671574118525,
+        0.4546356413087205
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "parameter": "K",
+      "singular_values": [
+        1.7277366340201628,
+        1.1196453884951638,
+        0.9469341503488032,
+        0.5646179530811593
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "parameter": "V",
+      "singular_values": [
+        1.1803530025228113,
+        1.0564026752428204,
+        0.9028634428003793,
+        0.4765613000501785
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "parameter": "O",
+      "singular_values": [
+        1.3391959443340709,
+        0.9466291671420607,
+        0.6945460724815476,
+        0.4873294968516849
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "parameter": "Q",
+      "singular_values": [
+        1.4560856272249625,
+        1.270297765271875,
+        0.8809070089495958,
+        0.5638143861847547
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "parameter": "K",
+      "singular_values": [
+        1.2327718679131285,
+        0.9704852060424101,
+        0.7500915453716058,
+        0.3063740092889608
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "parameter": "V",
+      "singular_values": [
+        1.118549784424777,
+        0.9947444152622091,
+        0.681271866126131,
+        0.425733988150475
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 1,
+      "head": 2,
+      "parameter": "O",
+      "singular_values": [
+        1.315079156619611,
+        1.067174454415326,
+        0.8072285007647062,
+        0.5538589844324362
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "parameter": "Q",
+      "singular_values": [
+        1.4364351831765083,
+        1.0953881049853158,
+        0.7706112938203824,
+        0.6725011486523169
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "parameter": "K",
+      "singular_values": [
+        1.2383063485383916,
+        1.0774746526944543,
+        0.7708948826353834,
+        0.5173628777162471
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "parameter": "V",
+      "singular_values": [
+        1.1032911088176918,
+        1.00095714764725,
+        0.7819563940649935,
+        0.7176272811059672
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 0,
+      "parameter": "O",
+      "singular_values": [
+        1.1538046135630347,
+        0.8745033522862417,
+        0.6893762206229069,
+        0.5025148199690103
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "parameter": "Q",
+      "singular_values": [
+        1.6247951260371605,
+        1.3177208941046912,
+        0.9464612709730313,
+        0.542106642374311
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "parameter": "K",
+      "singular_values": [
+        1.430220846182702,
+        1.212613380418064,
+        1.180696214719529,
+        0.8118983152288942
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "parameter": "V",
+      "singular_values": [
+        1.7617759958289523,
+        1.0744195456525167,
+        0.7862187242056407,
+        0.3848549505417424
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 1,
+      "parameter": "O",
+      "singular_values": [
+        1.2411608110321977,
+        1.1000390104328868,
+        0.8777468244590535,
+        0.5176885067848106
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "parameter": "Q",
+      "singular_values": [
+        1.3166351201759596,
+        0.9582307638459069,
+        0.8518526425171585,
+        0.6192369730047685
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "parameter": "K",
+      "singular_values": [
+        1.4547864709889515,
+        1.0660130317412513,
+        0.828984425158522,
+        0.5279994020895501
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "parameter": "V",
+      "singular_values": [
+        1.2035463509905633,
+        0.9266567646078153,
+        0.7586356282122165,
+        0.37016456403213954
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    },
+    {
+      "layer": 2,
+      "head": 2,
+      "parameter": "O",
+      "singular_values": [
+        1.0699296434495373,
+        0.8509838019676019,
+        0.6111312114682782,
+        0.40318536030829477
+      ],
+      "rank": 4,
+      "expected_rank": 4
+    }
+  ],
+  "all_head_matrices_full_rank": true,
+  "minimum_gate_norm": 0.4077797355003022,
+  "minimum_up_norm": 0.6413674062200928,
+  "minimum_down_norm": 0.43286785916155857,
+  "maximum_distinct_absolute_gate_cosine": 0.8286651249171747,
+  "minimum_gate_up_plane_singular_value": 0.40502796811796976,
+  "rope_orthogonality_error": 3.3138549101579957e-17,
+  "attention_total_heads_le_d": true,
+  "eq37_necessary_dimension_r_squared_le_symmetric_dimension": true,
+  "not_checked": "Paper genericity is not certified by these empirical finite-precision checks."
+}

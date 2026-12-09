@@ -1,0 +1,5 @@
+{
+  "status": "user_interrupted",
+  "completed_case_count": 1,
+  "note": "Any unfinished case remains incomplete. Reuse the same command/output to resume checkpoints."
+}

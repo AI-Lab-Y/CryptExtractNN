@@ -1,0 +1,226 @@
+[
+  {
+    "id": "M01",
+    "architecture": "L2_d12_h3_r4_ff16",
+    "target_seed": 0,
+    "target_npz_sha256": "de6218279ea7236f62bedb0c9a531c2dfb1f23c968531f25115fefa080a469c1",
+    "weights_sha256": "ded3c010bed31df7d612993bbba360bbcc6fe3baeb1ecf1bbd9b5c6ec96714bd",
+    "report_sha256": "758792e7c32cf7672916a5c94fd92395a7a6c66d5e58663a68f353a9f675b179",
+    "saved_network_sha256": "348c76d89d30f7c3d0051280f118ae7ac982ed76d968b72f7e112686a7c59a7d",
+    "ffn_components_sha256": "4429fa6f3cced269d6f79fd63fe33cf9fd15408bbb6db470d4aa2a980a23b603",
+    "attention_components_sha256": "b23adc363b7c4de0cbd253affd8a168df31b5aed2ada215622da4ee4382eb311",
+    "recovery_queries": 668376,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 3.638298685444021e-10,
+    "independent_count": 24,
+    "independent_seed": 20261121,
+    "independent_max_relative_error": 3.8598901948970133e-10,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      72001,
+      72050
+    ],
+    "extended_max_relative_error": 7.540714473946633e-10,
+    "extended_max_residual_update_relative_error": 7.714953634437377e-10,
+    "extended_max_absolute_error": 5.292579902116401e-09,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 2.727472109908129e-11,
+      "down_up_outer_product": 3.310306277577598e-11,
+      "OV": 3.279195921223273e-11,
+      "Q_transpose_R_minus_lag_K": 8.734898923890085e-10
+    }
+  },
+  {
+    "id": "M04",
+    "architecture": "L2_d16_h2_r8_ff24",
+    "target_seed": 0,
+    "target_npz_sha256": "b98ecc2ee5c8aaac29adab604d7c21b2dc93ef1f75c22c02a175f846e0c81da5",
+    "weights_sha256": "df33022dd415ea9652b1fedf9079de3e6b6d51d5ee8be736007032cd4261a73c",
+    "report_sha256": "edfd0ade4e8cf61b0056f052aca5ee6d121350c9a5127aab2167970df0abe90d",
+    "saved_network_sha256": "14b5c7ac6bb84da06803e5c4773a4b579c627d9afa0f06265298adf304019c75",
+    "ffn_components_sha256": "4bfcaf11319e3b90d098018f71bb8464d85a2eb4b21aec9deaa0c98ec2f3219f",
+    "attention_components_sha256": "005940d282c7c1f9905e0e60859189948b309bde611a1f100b8e6aa862c33752",
+    "recovery_queries": 1311552,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 2.998237274153935e-09,
+    "independent_count": 24,
+    "independent_seed": 20261121,
+    "independent_max_relative_error": 3.744422982947896e-09,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      72001,
+      72050
+    ],
+    "extended_max_relative_error": 8.033963886889092e-09,
+    "extended_max_residual_update_relative_error": 7.96724869435519e-09,
+    "extended_max_absolute_error": 4.520480034742036e-08,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 1.1286319218399746e-08,
+      "down_up_outer_product": 1.752742389027084e-08,
+      "OV": 2.4953090919956215e-13,
+      "Q_transpose_R_minus_lag_K": 1.8587961078928314e-11
+    }
+  },
+  {
+    "id": "M13",
+    "architecture": "L3_d12_h2_r6_ff18",
+    "target_seed": 20261122,
+    "target_npz_sha256": "ef2bab178e8169f6e50e6bac033e9efa8bb64ba33729213022857a66023de5f4",
+    "weights_sha256": "c7a2c252cbada867f15f3256ccbdd827df99d2ea974806e033c6866f8fb1ea35",
+    "report_sha256": "8e95e80bd3d5164265502ac142927082ff9ba2d48ddea1a896edbfd58b6b1a18",
+    "saved_network_sha256": "96e66e882d89ddf79d26abd914591133067a1dbeafcc2a285b2afdbf13566c4a",
+    "ffn_components_sha256": "436726551e50c603160e845b171bf27da58afa0e136f2942c2e6f25e5ba31a01",
+    "attention_components_sha256": "1aba11d9b01002683e9665202b99dea1de443dd2e8931744d2efa84f169016a2",
+    "recovery_queries": 944376,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 3.2965062128632655e-09,
+    "independent_count": 24,
+    "independent_seed": 82000000,
+    "independent_max_relative_error": 2.719975897076687e-09,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      82000001,
+      82000050
+    ],
+    "extended_max_relative_error": 5.728941865209317e-09,
+    "extended_max_residual_update_relative_error": 5.981700958279086e-09,
+    "extended_max_absolute_error": 1.9409450269236572e-08,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 5.47268748983748e-09,
+      "down_up_outer_product": 6.190529040279206e-09,
+      "OV": 3.013824272563742e-12,
+      "Q_transpose_R_minus_lag_K": 3.076562347755802e-10
+    }
+  },
+  {
+    "id": "M07",
+    "architecture": "L3_d12_h3_r4_ff16",
+    "target_seed": 0,
+    "target_npz_sha256": "a675a69d17535553006fa6fba16fd45a6e484361f9a7345122ead9db678087fe",
+    "weights_sha256": "5f28fadc579a956ca57885b333f0f6ae0597ffe1b67387a722167c362fdbf233",
+    "report_sha256": "a66a89f7e190ceb0447ed55ee81bbef4d3bd423a49e49bdfe98fa1526e181499",
+    "saved_network_sha256": "71d79e1d587626c9c29fbbabae913945426ebfa922778a3146fd89f01816c528",
+    "ffn_components_sha256": "28c4a8700da30ba3735d56dde79beef1b16d619705a1ec0f79a285c0ebabf458",
+    "attention_components_sha256": "eb85d299c7b98deb60b39f17b72e88dc6d7f8151770dfc433fcac04a6a3521ce",
+    "recovery_queries": 929112,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 2.645638744086071e-09,
+    "independent_count": 24,
+    "independent_seed": 20261121,
+    "independent_max_relative_error": 2.0720617517793277e-09,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      72001,
+      72050
+    ],
+    "extended_max_relative_error": 8.980881257504524e-09,
+    "extended_max_residual_update_relative_error": 8.858045083962705e-09,
+    "extended_max_absolute_error": 4.3559364115708377e-08,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 3.6955510933725893e-09,
+      "down_up_outer_product": 2.384449004280061e-09,
+      "OV": 1.0278804905944137e-10,
+      "Q_transpose_R_minus_lag_K": 3.022169860285728e-09
+    }
+  },
+  {
+    "id": "M14",
+    "architecture": "L4_d16_h2_r8_ff24",
+    "target_seed": 20261122,
+    "target_npz_sha256": "e6b2327fd5dc2320a57648f510340ebf3c5bc0565e05663021e17695110566e9",
+    "weights_sha256": "06356fc8939523ddbe9640503b90d3da1cea5b5182ca0f35675462b8b659066c",
+    "report_sha256": "f4e045909c8ada43e0b5cd65fd0272d1ea958e966a1a3685054c276d178700fb",
+    "saved_network_sha256": "3a0fb9da0ea3beff58f302606e896cdd4408e72b66be60ee66e12d577f64f59d",
+    "ffn_components_sha256": "25b223110767773bc73d5ab01aad677ad31f2ca5e04039d186aa58de069e5120",
+    "attention_components_sha256": "b9302574061a24c422c41cfdbdf0a7976257bec6887a30490eb78ea80510d13c",
+    "recovery_queries": 1645002,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 2.767839582265361e-09,
+    "independent_count": 24,
+    "independent_seed": 82000000,
+    "independent_max_relative_error": 1.825551868244814e-09,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      82000001,
+      82000050
+    ],
+    "extended_max_relative_error": 2.376066340903282e-09,
+    "extended_max_residual_update_relative_error": 2.590248652943622e-09,
+    "extended_max_absolute_error": 1.4570808337666108e-08,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 5.2599074241921e-09,
+      "down_up_outer_product": 3.685004087305427e-09,
+      "OV": 2.7701389936135094e-11,
+      "Q_transpose_R_minus_lag_K": 8.977304329268943e-10
+    }
+  },
+  {
+    "id": "M15",
+    "architecture": "L5_d20_h2_r10_ff32",
+    "target_seed": 20261122,
+    "target_npz_sha256": "934c1385ed2935339600b92357914dae4abf6aa01c2ef97209cc372c7b7f6ffb",
+    "weights_sha256": "e06c8b52d0097672766d79fbed0178c798bbe2c932b31bd73da346cf57a60cd8",
+    "report_sha256": "f34a6eb3add74f462c9b138777859575ba20bc08b902ca4f573462ea9d9b5f25",
+    "saved_network_sha256": "d52f7895f78a9e13a57554ec83c6f381715cf280ebce8b25ed3e61576eed9f0a",
+    "ffn_components_sha256": "d918b9e0914ccc63f93aa85b2e7ba58ce64fc12cffcb00c7ec0d448c2f1b7407",
+    "attention_components_sha256": "732ac2481fdb49fa4fe205027973b78adc6c0257ebeefd74cdb092b625b0ca60",
+    "recovery_queries": 2738850,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 3.147835266898127e-08,
+    "independent_count": 24,
+    "independent_seed": 82000000,
+    "independent_max_relative_error": 5.1955089735962857e-08,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      82000001,
+      82000050
+    ],
+    "extended_max_relative_error": 6.832219526250685e-08,
+    "extended_max_residual_update_relative_error": 7.357134641790786e-08,
+    "extended_max_absolute_error": 5.512352569958523e-07,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 1.862027399600745e-07,
+      "down_up_outer_product": 1.1398817359391112e-07,
+      "OV": 2.580656807187837e-10,
+      "Q_transpose_R_minus_lag_K": 8.41451162275035e-09
+    }
+  },
+  {
+    "id": "M11",
+    "architecture": "L6_d20_h2_r10_ff40",
+    "target_seed": 1,
+    "target_npz_sha256": "749f2862dc8fbbabff86139fe5f461138d51c7cbdbeba426cf3a3ae391aa46d9",
+    "weights_sha256": "28ae17481180177fe8d2139eea17c00f8572fca85d2e16852d499fadfb00fd3e",
+    "report_sha256": "35fc6d40bee2d73bade870903ef1d08d6d4cffdaac50e105fc17371228f31bf5",
+    "saved_network_sha256": "405781daa49a5fc6f37d02686bcd65e3d9784c4e598cd724bc65ed5c23f62ef5",
+    "ffn_components_sha256": "f424daed43d52afd3841cb452a7272c8c7fa9b3c8afab603e120717c50f5d6a5",
+    "attention_components_sha256": "087f4990e3a439587c35be47c8b93fd96bb5b62d8bf4a9c6079cb437f4de4ad1",
+    "recovery_queries": 4994322,
+    "internal_heldout_count": 20,
+    "internal_heldout_max_relative_error": 5.226158411260103e-07,
+    "independent_count": 24,
+    "independent_seed": 20261121,
+    "independent_max_relative_error": 9.742686280297413e-07,
+    "extended_count": 1200,
+    "extended_seed_range": [
+      72001,
+      72050
+    ],
+    "extended_max_relative_error": 2.2037852387841437e-06,
+    "extended_max_residual_update_relative_error": 2.2115071193458414e-06,
+    "extended_max_absolute_error": 2.3919851952936e-05,
+    "extended_inputs_above_1e_3": 0,
+    "independent_parameter_maxima": {
+      "signed_gate": 6.759956144947281e-08,
+      "down_up_outer_product": 4.0061302851944416e-08,
+      "OV": 1.320748043784706e-07,
+      "Q_transpose_R_minus_lag_K": 6.651318945706787e-06
+    }
+  }
+]
