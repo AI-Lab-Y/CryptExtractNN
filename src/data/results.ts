@@ -151,6 +151,11 @@ const DEEP_FP64_REPORT_URL =
 const DEEP_FP64_SOURCE = 'Lin et al. · arXiv:2612.10685'
 const DEEP_FP64_PAPER_URL = 'https://arxiv.org/abs/2612.10685'
 
+const GPT2_FP64_REPORT_URL =
+  'https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/gpt2-small-fp64-extraction/README.md'
+const GPT2_FP64_SOURCE = 'Tang & Wang · arXiv:2612.10948'
+const GPT2_FP64_PAPER_URL = 'https://arxiv.org/abs/2612.10948'
+
 export const extractionResults: ExtractionResult[] = [
   {
     id: 'gemma-s01-linear-head',
@@ -1544,6 +1549,50 @@ export const extractionResults: ExtractionResult[] = [
     source: "Low-Precision Transformer Extraction Catalog",
     sourceShort: "LP12",
     paperUrl: "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP12_t5_dualstack_fp32_e2e.md",
+  },
+  {
+    id: 'gpt2-small-g01-full-canonical-fp64-logits',
+    category: 'decoder-only',
+    scenario: 'scenario-2',
+    status: 'experiment',
+    isRealModel: true,
+    model: 'GPT-2 small (124M, 12L, d=768, V=50,257)',
+    title: {
+      zh: 'G01：从末位置 logits 恢复预训练 GPT-2 small（124M）的全部规范参数',
+      en: 'G01: Recovering All Canonical Parameters of Pretrained GPT-2 small (124M) from Final-Position Logits',
+    },
+    component: {
+      zh: '全部 12 层规范参数、1,024 个位置向量和 50,257 个词元的输出读出',
+      en: 'Canonical parameters of all 12 blocks, 1,024 position vectors & 50,257-token readout',
+    },
+    metric: {
+      zh: '144 头 + 36,864 神经元全归层 / WikiText-103 Top-1 100% (204,800/204,800)',
+      en: '144 heads + 36,864 neurons exact block / WikiText-103 Top-1 100% (204,800/204,800)',
+    },
+    condition: {
+      zh: '嵌入后连续向量 + 末位置 50,257 维 FP64 logits · 750,623,012 次查询（单卡 A100 ~15h）',
+      en: 'Continuous post-lookup inputs + 50,257 final-position FP64 logits · 750,623,012 queries (~15h on 1×A100)',
+    },
+    summary: {
+      zh: '在公开预训练 GPT-2 small（124M）上，嵌入查表后输入连续向量并仅读取末位置 50,257 个 FP64 logits，完整恢复全部 12 层规范参数，144 个注意力头和 36,864 个 GELU 神经元均归入原层，同时覆盖子层偏置、1,024 个位置向量和全部 50,257 个词元的输出读出。',
+      en: 'On public pretrained GPT-2 small (124M), using continuous inputs after token lookup and only the 50,257 final-position FP64 logits, recovers all canonical parameters across all 12 blocks (all 144 heads and 36,864 GELU neurons assigned to their original blocks), plus sublayer biases, 1,024 position vectors, and the readout for all 50,257 tokens.',
+    },
+    evidence: {
+      zh: [
+        '层内匹配后最大相对误差：注意力头 5.5 × 10⁻⁷、GELU 神经元 8.7 × 10⁻⁵、输出层 6.2 × 10⁻¹³、位置向量 2.8 × 10⁻⁴；全部 144 个头与 36,864 个神经元均正确归层（750,623,012 次查询，单张 NVIDIA A100 约 15 小时）。',
+        'WikiText-103 测试集 200 段 × 1,024 词元（204,800 个位置）首选词元全部一致；困惑度 29.019883 vs 29.019876（相对差 2.2 × 10⁻⁷），logits 相对误差中位数 7.1 × 10⁻⁷、最大值 9.5 × 10⁻³；复用原输入词嵌入表的一次 80 词元续写完全一致。',
+        '与站内条目关系：LP08 在原生 FP32 下报告同一预训练模型的部分恢复（约 52% 规范自由度），LP10 在 1–6 层随机权重 GPT-2 类模型上报告完整恢复；本条目记录真实预训练 GPT-2 small 在 FP64 输出下全部 12 层的完整恢复，较低精度、受限输出及更大模型仍待验证。',
+      ],
+      en: [
+        'After within-block matching, max relative errors are 5.5 × 10⁻⁷ for heads, 8.7 × 10⁻⁵ for GELU neurons, 6.2 × 10⁻¹³ for the output layer, and 2.8 × 10⁻⁴ for position vectors; all 144 heads and 36,864 neurons are assigned to their correct blocks (750,623,012 queries, ~15h on one NVIDIA A100).',
+        'Top-1 next-token predictions match at all 204,800 WikiText-103 test positions (200 sequences × 1,024 tokens); perplexity is 29.019883 vs. 29.019876 (rel. diff 2.2 × 10⁻⁷), median/max rel. logit error is 7.1 × 10⁻⁷ / 9.5 × 10⁻³, and an 80-token continuation matches using the original input token embeddings.',
+        'Related results: LP08 reports native FP32 partial recovery (~52% of canonical DoFs) on the same pretrained model, and LP10 reports full recovery on 1–6-block randomly weighted GPT-2-style models; this achieves full 12-block recovery of pretrained GPT-2 small with FP64 outputs, leaving lower precision, restricted outputs, and larger models open.',
+      ],
+    },
+    source: GPT2_FP64_SOURCE,
+    sourceShort: 'G01',
+    paperUrl: GPT2_FP64_REPORT_URL,
+    articleUrl: GPT2_FP64_PAPER_URL,
   },
 ]
 
