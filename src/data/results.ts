@@ -1098,6 +1098,7 @@ export const extractionResults: ExtractionResult[] = [
     source: "Low-Precision Transformer Extraction Catalog",
     sourceShort: "LP01",
     paperUrl: "https://github.com/AI-Lab-Y/CryptExtractNN/blob/main/catalog/low-precision-extraction/scenarios/LP01_pythia14m_real_fp32_e2e.md",
+    articleUrl: "https://arxiv.org/pdf/2612.13092",
   },
   {
     id: "lp-pythia70m-real-fp64-e2e",
