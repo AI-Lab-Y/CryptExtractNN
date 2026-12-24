@@ -62,8 +62,8 @@ const copy = {
     queries: '区分性查询',
     recovery: '参数恢复',
     evidence: '证据归档',
-    workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
-    workflowTitle: '大模型通用推理流程与威胁场景',
+    workflowLabel: 'INFERENCE WORKFLOW & ACCESS SCENARIOS',
+    workflowTitle: 'Transformer 典型推理流程与三类访问场景',
     realModelBadge: '真实模型',
     styleModelBadge: '目标架构 & 缩减模型',
     modelScope: '模型类型',
@@ -183,8 +183,8 @@ const copy = {
     queries: 'Differential queries',
     recovery: 'Parameter recovery',
     evidence: 'Evidence archive',
-    workflowLabel: 'INFERENCE WORKFLOW & THREAT SCENARIOS',
-    workflowTitle: 'General LLM Inference Workflow & Threat Scenarios',
+    workflowLabel: 'INFERENCE WORKFLOW & ACCESS SCENARIOS',
+    workflowTitle: 'Typical Transformer Inference Workflow & Three Access Scenarios',
     realModelBadge: 'Real Model',
     styleModelBadge: 'Target Arch. & Reduced Model',
     modelScope: 'Model type',
@@ -585,15 +585,7 @@ function App() {
               <h2 id="workflow-title">{t.workflowTitle}</h2>
             </div>
             <div className="workflow-card">
-              {lang === 'zh' ? (
-                <img
-                  className="workflow-img"
-                  src="./workflow-zh.jpg"
-                  alt="大模型通用推理工作流程与不同威胁场景下的攻击者访问边界"
-                />
-              ) : (
-                <InferenceWorkflowDiagram />
-              )}
+              <InferenceWorkflowDiagram lang={lang} />
             </div>
           </div>
         </section>
